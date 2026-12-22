@@ -68,6 +68,7 @@ export type Database = {
           matutino_inicio: string
           matutino_ultimo: string
           max_pendientes_cct: number
+          recibir_solicitudes: boolean
           vespertino_inicio: string
           vespertino_ultimo: string
         }
@@ -83,6 +84,7 @@ export type Database = {
           matutino_inicio?: string
           matutino_ultimo?: string
           max_pendientes_cct?: number
+          recibir_solicitudes?: boolean
           vespertino_inicio?: string
           vespertino_ultimo?: string
         }
@@ -97,6 +99,7 @@ export type Database = {
           matutino_inicio?: string
           matutino_ultimo?: string
           max_pendientes_cct?: number
+          recibir_solicitudes?: boolean
           vespertino_inicio?: string
           vespertino_ultimo?: string
         }

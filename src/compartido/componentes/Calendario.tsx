@@ -1,11 +1,12 @@
-import { ESTADOS, type Estado } from '../estados'
 import { diaDeLaSemana, diasDelMes, fechaLarga, MESES, partes, sumarMeses } from '../fechas'
 
+// clase: color del día. nombre: lo que dicen los lectores de pantalla después de la fecha. marcada: solo si se puede seleccionar.
+type DiaCalendario = { clase: string; nombre?: string; detalle?: string; marcada?: boolean }
 type Props = {
   mes: string // 'AAAA-MM'
   desde: string // primer y último día del calendario
   hasta: string
-  dia: (fecha: string) => { estado: Estado; detalle?: string; atenuado?: boolean }
+  dia: (fecha: string) => DiaCalendario | null // null: no se puede elegir
   alCambiarMes: (mes: string) => void
   alElegir: (fecha: string) => void
 }
@@ -27,11 +28,11 @@ export function Calendario({ mes, desde, hasta, dia, alCambiarMes, alElegir }: P
         <div className="grid">
           {fechas.map((fecha, i) => {
             const lugar = i === 0 ? { gridColumnStart: huecos + 1 } : undefined
-            if (fecha < desde || fecha > hasta) return <span key={fecha} className="day off" style={lugar} aria-hidden="true">{i + 1}</span>
-            const { estado, detalle, atenuado } = dia(fecha)
+            const d = fecha < desde || fecha > hasta ? null : dia(fecha)
+            if (!d) return <span key={fecha} className="day off" style={lugar} aria-hidden="true">{i + 1}</span>
             return (
-              <button key={fecha} type="button" className={`day s-${estado}${atenuado ? ' lock' : ''}`} style={lugar} aria-label={`${fechaLarga(fecha)}: ${ESTADOS[estado]}${detalle ? `, ${detalle}` : ''}`} onClick={() => alElegir(fecha)}>
-                <span>{i + 1}</span>{detalle && <i>{detalle}</i>}
+              <button key={fecha} type="button" className={`day ${d.clase}`} style={lugar} aria-pressed={d.marcada} aria-label={fechaLarga(fecha) + (d.nombre ? `: ${d.nombre}` : '')} onClick={() => alElegir(fecha)}>
+                <span>{i + 1}</span>{d.detalle && <i>{d.detalle}</i>}
               </button>
             )
           })}

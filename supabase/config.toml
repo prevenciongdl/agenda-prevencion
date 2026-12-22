@@ -1,0 +1,3 @@
+# La llaman docentes sin cuenta: la función revisa la clave pública y la verificación anti-robots
+[functions.enviar_solicitud]
+verify_jwt = false

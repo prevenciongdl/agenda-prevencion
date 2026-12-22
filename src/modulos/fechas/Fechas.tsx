@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { Calendario } from '../../compartido/componentes/Calendario'
 import { Titulo } from '../../compartido/componentes/Titulo'
+import { ESTADOS } from '../../compartido/estados'
 import { hoy } from '../../compartido/fechas'
 import { CargaSep } from './CargaSep'
 import { useCalendario } from './datos'
 import { FormularioHorario } from './FormularioHorario'
 import { PanelDia } from './PanelDia'
-import { estadoDelDia, motivoDelDia, type CalendarioEscolar } from './reglas'
+import { estadoDelDia, motivoDelDia, tieneVisita, type CalendarioEscolar } from './reglas'
 
 export default function Fechas() {
   const consulta = useCalendario()
@@ -43,7 +44,8 @@ function DiasElegibles({ calendario }: { calendario: CalendarioEscolar }) {
       <div className="big">
         <Calendario mes={mes} desde={desde} hasta={hasta} alCambiarMes={setMes} alElegir={setElegido} dia={(fecha) => {
           const estado = estadoDelDia(calendario, fecha), motivo = motivoDelDia(calendario, fecha)
-          return { estado, detalle: motivo === 'FIN DE SEMANA' ? '' : motivo, atenuado: estado !== 'activa' && estado !== 'inactiva' }
+          const detalle = motivo === 'FIN DE SEMANA' ? '' : motivo
+          return { clase: `s-${estado}${tieneVisita(calendario, fecha) ? ' lock' : ''}`, nombre: ESTADOS[estado] + (detalle && `, ${detalle}`), detalle }
         }} />
       </div>
       {elegido && <PanelDia key={elegido} fecha={elegido} calendario={calendario} alCerrar={() => setElegido('')} />}

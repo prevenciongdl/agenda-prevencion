@@ -14,8 +14,8 @@ Sitio web donde los docentes de preescolares, primarias y CDC del municipio de G
 |---|---|
 | Prototipo navegable, revisado y corregido en tres rondas | Terminada |
 | [1. Repositorio y publicación](etapas/ETAPA_1_PUBLICACION.md) | En curso: publicado, falta verificar en Android y iOS |
-| [2. Base de datos en Supabase](etapas/ETAPA_2_BASE_DE_DATOS.md) | En curso: creada en Supabase; acceso del personal listo; faltan `enviar_solicitud` y la carga de información |
-| [3. React y conexión a Supabase, por bloques](etapas/ETAPA_3_CONEXION.md) | En curso: listos el acceso, los administradores y las fechas |
+| [2. Base de datos en Supabase](etapas/ETAPA_2_BASE_DE_DATOS.md) | En curso: creada en Supabase; acceso del personal listo; falta la carga de información |
+| [3. React y conexión a Supabase, por bloques](etapas/ETAPA_3_CONEXION.md) | En curso: listos el acceso, los administradores, las fechas y la parte pública (solicitudes cerradas hasta terminar la agenda) |
 | 4. Migración a React | Unida a la etapa 3 |
 | [5. Pruebas](etapas/ETAPA_5_PRUEBAS.md) | Pendiente |
 | [6. Lanzamiento y operación](etapas/ETAPA_6_LANZAMIENTO.md) | Pendiente |

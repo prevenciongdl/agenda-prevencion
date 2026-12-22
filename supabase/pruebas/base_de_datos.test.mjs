@@ -38,6 +38,7 @@ before(async () => {
   await db.exec(`insert into public.perfiles (id, correo, nombre, rol, activo) values
     ('${SUPER}','super@prueba.mx','Titular','super',true),('${ADMIN}','admin@prueba.mx','Instructora Uno','admin',true),('${BAJA}','baja@prueba.mx','Anterior','admin',false)`)
   await fijarAhora('2027-03-01 08:00') // lunes
+  await db.exec('update public.configuracion set recibir_solicitudes = true')
 })
 
 // Ejecuta como lo haría la página: con el rol y la cuenta indicados
@@ -358,4 +359,34 @@ test('restablecer contraseñas: solo el super, solo a administradores, y queda e
   mal((await jefa(sql(SUPER)))[0].r, /No se encontró/)
   bien((await jefa(sql(ADMIN)))[0].r)
   assert.equal((await fila(`select realizado_por p from bitacora where accion = 'CONTRASEÑA RESTABLECIDA'`)).p, SUPER)
+})
+
+test('interruptor: cerrado de inicio y, cerrado, no guarda nada', async () => {
+  const abierto = async () => (await docente('select public.horario_publico() x'))[0].x.recibe_solicitudes
+  assert.match((await fila(`select column_default d from information_schema.columns where table_name = 'configuracion' and column_name = 'recibir_solicitudes'`)).d, /false/)
+  assert.equal(await abierto(), true)
+  await db.exec('update public.configuracion set recibir_solicitudes = false')
+  const antes = (await fila('select count(*)::int n from solicitudes')).n
+  assert.equal(await abierto(), false)
+  mal(await pedir(datos(), ses('2027-11-03')), /todavía no están abiertas/)
+  assert.equal((await fila('select count(*)::int n from solicitudes')).n, antes)
+  await db.exec('update public.configuracion set recibir_solicitudes = true')
+})
+
+test('repetir el mismo envío devuelve el mismo folio y no duplica', async () => {
+  const clave = '11111111-2222-3333-4444-555555555555', d = datos({ clave }), s = ses('2027-11-04')
+  const r = bien(await pedir(d, s))
+  assert.deepEqual(await pedir(d, s), r)
+  assert.equal((await fila('select count(*)::int n from solicitudes where cct = $1', [d.cct])).n, 1)
+  mal(await pedir(datos({ clave: 'no-es-clave' }), s), /ya está ocupado/)
+  // Un envío rechazado no se recuerda: se puede corregir y repetir
+  const otra = '99999999-2222-3333-4444-555555555555', d2 = datos({ clave: otra })
+  mal(await pedir(d2, s), /ya está ocupado/); bien(await pedir(d2, ses('2027-11-09')))
+  await negado(docente('select * from privado.envios')); await negado(admin('select * from privado.envios'))
+})
+
+test('el catálogo público no muestra actividades del personal ni talleres deshabilitados', async () => {
+  const t = await docente('select id from public.talleres order by orden')
+  assert.ok(t.length > 0 && t.every(x => !['marcha', 'agrupamientos', 'visita'].includes(x.id)))
+  await negado(docente('select actualizado_por from public.talleres'))
 })

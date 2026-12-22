@@ -2,6 +2,7 @@
 import { avisar as toast } from '../compartido/avisar'
 import { descargarExcel } from '../compartido/excel'
 import { fechaCorta as fC } from '../compartido/fechas'
+import { ILUSTRACIONES as ART } from '../compartido/ilustraciones'
 import { navegar as go, seccion } from '../compartido/navegacion'
 import { restaurarSesion, salir, sesion } from '../compartido/sesion'
 import { normalizar as norm } from '../compartido/texto'
@@ -31,13 +32,6 @@ const rng=(a,b,t)=>{for(let d=pd(a);d<=pd(b);d.setDate(d.getDate()+1))INH[ymd(d)
 rng('2027-01-01','2027-01-08','VACACIONES DE INVIERNO (EJEMPLO)');rng('2027-03-22','2027-04-02','VACACIONES DE SEMANA SANTA (EJEMPLO)');rng('2027-07-12','2027-08-27','VACACIONES DE VERANO (EJEMPLO)');rng('2027-12-18','2027-12-31','VACACIONES DE INVIERNO (EJEMPLO)');
 Object.assign(INH,{'2027-02-01':'DIA FESTIVO: DIA DE LA CONSTITUCION','2027-03-15':'DIA FESTIVO: NATALICIO DE BENITO JUAREZ','2027-05-01':'DIA FESTIVO: DIA DEL TRABAJO','2027-05-05':'SUSPENSION DE CLASES SEP (EJEMPLO)','2027-09-16':'DIA FESTIVO: INDEPENDENCIA','2027-11-01':'SUSPENSION DE CLASES SEP (EJEMPLO)','2027-11-02':'DIA DE MUERTOS (EJEMPLO)','2027-11-15':'DIA FESTIVO: REVOLUCION MEXICANA'});
 ['2027-02-26','2027-03-26','2027-04-30','2027-05-28','2027-06-25'].forEach(k=>INH[k]='CONSEJO TECNICO ESCOLAR (EJEMPLO)');
-
-/* Ilustraciones */
-const ART={
-teatrino:`<svg viewBox="0 0 400 300" role="img" aria-label="Teatrino con títeres"><rect width="400" height="300" fill="#ffd23f"/><rect x="60" y="40" width="280" height="230" rx="14" fill="#14182b"/><rect x="82" y="62" width="236" height="140" fill="#2346d8"/><path d="M82 62h72c-14 50-14 96 0 140H82z" fill="#ff5a4e"/><path d="M318 62h-72c14 50 14 96 0 140h72z" fill="#ff5a4e"/><path d="M82 62h236v22H82z" fill="#e5484d"/><circle cx="176" cy="150" r="24" fill="#ffd9b5"/><circle cx="168" cy="146" r="3" fill="#14182b"/><circle cx="184" cy="146" r="3" fill="#14182b"/><path d="M168 158q8 7 16 0" stroke="#14182b" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M152 140q24-34 48 0" fill="#7a3e12"/><circle cx="232" cy="146" r="22" fill="#c98b5b"/><circle cx="225" cy="142" r="3" fill="#14182b"/><circle cx="239" cy="142" r="3" fill="#14182b"/><path d="M225 154q7 6 14 0" stroke="#14182b" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M210 136q22-26 44 0z" fill="#3cb371"/><rect x="156" y="172" width="40" height="30" rx="8" fill="#ffd23f"/><rect x="212" y="166" width="40" height="36" rx="8" fill="#fff"/><rect x="60" y="202" width="280" height="68" fill="#14182b"/><text x="200" y="246" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="30" fill="#ffd23f">TEATRINO</text></svg>`,
-bullying:`<svg viewBox="0 0 400 300" role="img" aria-label="Niña y niño tomados de la mano"><rect width="400" height="300" fill="#ffd23f"/><circle cx="200" cy="92" r="40" fill="#ff5a4e"/><path d="M200 132l-36-38a22 22 0 0 1 36-24 22 22 0 0 1 36 24z" fill="#fff"/><circle cx="140" cy="150" r="30" fill="#ffd9b5"/><path d="M110 144q30-46 60 0" fill="#14182b"/><path d="M108 290v-74q0-30 32-30t32 30v74z" fill="#2346d8"/><circle cx="260" cy="150" r="30" fill="#c98b5b"/><path d="M232 140q28-34 56 0" fill="#7a3e12"/><path d="M228 290v-74q0-30 32-30t32 30v74z" fill="#3cb371"/><path d="M170 226q30 18 60 0" stroke="#ffd9b5" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="131" cy="148" r="3.5" fill="#14182b"/><circle cx="149" cy="148" r="3.5" fill="#14182b"/><circle cx="251" cy="148" r="3.5" fill="#14182b"/><circle cx="269" cy="148" r="3.5" fill="#14182b"/><path d="M132 162q8 7 16 0M252 162q8 7 16 0" stroke="#14182b" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
-pasi:`<svg viewBox="0 0 400 300" role="img" aria-label="Mano de cinco dedos sobre un escudo"><rect width="400" height="300" fill="#ffd23f"/><path d="M200 26l120 40v76c0 70-50 118-120 136-70-18-120-66-120-136V66z" fill="#2346d8"/><g fill="#ffd9b5"><rect x="128" y="120" width="30" height="80" rx="15" transform="rotate(-28 143 160)"/><rect x="160" y="70" width="28" height="110" rx="14"/><rect x="192" y="58" width="28" height="122" rx="14"/><rect x="224" y="68" width="28" height="112" rx="14"/><rect x="256" y="88" width="26" height="96" rx="13"/><rect x="158" y="150" width="124" height="90" rx="40"/></g><g fill="#ff5a4e"><circle cx="174" cy="86" r="7"/><circle cx="206" cy="74" r="7"/><circle cx="238" cy="84" r="7"/><circle cx="269" cy="102" r="7"/><circle cx="133" cy="140" r="7"/></g></svg>`
-};
 
 /* Escuelas de ejemplo */
 const SC=[
@@ -174,7 +168,7 @@ function wireCal(box,key,render,onDay){
 
 
 /* Navegación */
-const PUB=['inicio','registro','aviso','folio','acceso'],ADM=['agenda','estadisticas','fechas','solicitudes','historial','catalogo'],SUP=['administradores'],REAL=['contrasena'];
+const PUB=['inicio','registro','aviso','folio','acceso'],ADM=['agenda','actividad','estadisticas','fechas','solicitudes','historial','catalogo'],SUP=['administradores'],REAL=['contrasena'];
 let curView='inicio';
 function renderNav(v){
   const L=state.role==='docente'?[['inicio','Talleres'],['registro','Solicitar visita'],['aviso','Aviso de privacidad'],['acceso','Acceso del personal']]
@@ -185,7 +179,6 @@ function renderNav(v){
 }
 function route(){
   let v=location.hash.slice(1)||'inicio';
-  const aTalleres=v==='talleres';
   if(![...PUB,...ADM,...SUP,...REAL].includes(v))v='inicio';
   if(REAL.includes(v)&&!state.real)v='acceso';
   if(v==='acceso'&&state.real)v='agenda';
@@ -198,23 +191,16 @@ function route(){
   $$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);
   renderNav(v);
   (R[v]||(()=>{}))();
-  if(aTalleres)$('#talleres').scrollIntoView();else window.scrollTo(0,0);
+  if(location.hash!=='#talleres')window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);
 const R={};
 
-/* ===== Público ===== */
+/* ===== Imágenes de talleres ===== */
 const pic=t=>t.img?`<img src="${esc(t.img)}" alt="">`:ART[t.id]||esc(t.corto);
-const pubT=()=>state.talleres.filter(t=>t.activo&&!t.admin);
-R.inicio=()=>{
-  $('#heroArt').innerHTML=ART.teatrino;
-  $('#catalogo').innerHTML=pubT().map(t=>`<article class="card"><div class="pic">${pic(t)}</div><div class="body"><span class="tag">${esc(t.corto)}</span><h3>${esc(t.nombre)}</h3><p>${esc(t.desc)}</p><p class="dur">Duración: ${esc(t.dur)}</p><a class="btn pri" href="#registro" data-pick="${t.id}">Solicitar este taller</a></div></article>`).join('')+'<p class="hint" style="grid-column:1/-1">Descripciones de ejemplo: se sustituyen por las cartas descriptivas oficiales desde la sección de talleres.</p>';
-  $$('.hm').forEach(e=>e.textContent=ventana('MATUTINO'));$$('.hv').forEach(e=>e.textContent=ventana('VESPERTINO'));$$('.hd').forEach(e=>e.textContent=`${state.horario.dur} minutos`);
-};
-$('#catalogo').addEventListener('click',e=>{const a=e.target.closest('[data-pick]');if(a)reg.taller=a.dataset.pick});
 
-/* ===== Registro ===== */
-const reg={step:1,mode:'docente',fechas:[],taller:'',espera:null,omitir:false,preset:''};
+/* ===== Registro del personal ===== */
+const reg={step:1,mode:'personal',fechas:[],taller:'',espera:null,omitir:false,preset:''};
 const F=id=>$('#'+id);
 const num=id=>Math.max(0,parseInt(F(id).value,10)||0);
 const personal=()=>reg.mode==='personal';
@@ -364,9 +350,9 @@ $('#form').addEventListener('submit',e=>{
   $('#folioBox').innerHTML=`<h1>${reg.espera?'Lista de espera':'Folio'}</h1><div class="box warn"><b>Folio de prueba, sin validez.</b> Este sitio está en desarrollo: no se apartó ninguna fecha.</div>${html}<p style="margin-top:20px"><a class="btn pri" href="#${per?'agenda':'inicio'}">${per?'Volver a la agenda':'Volver al inicio'}</a></p>`;
   resetReg();save();go('folio');
 });
-function resetReg(){$('#form').reset();F('tipo').innerHTML='<option value="">Primero elige el nivel</option>';tipoUI();F('padresBox').hidden=true;Object.assign(reg,{step:1,mode:'docente',fechas:[],taller:'',espera:null,omitir:false,preset:''});$$('.err').forEach(x=>x.innerHTML='');regUI()}
-function startPersonal(preset){resetReg();reg.mode='personal';reg.preset=preset||'';go('registro')}
-R.registro=()=>{if(!isAdm()&&personal())resetReg();regUI();step(reg.step)};
+function resetReg(){$('#form').reset();F('tipo').innerHTML='<option value="">Primero elige el nivel</option>';tipoUI();F('padresBox').hidden=true;Object.assign(reg,{step:1,mode:'personal',fechas:[],taller:'',espera:null,omitir:false,preset:''});$$('.err').forEach(x=>x.innerHTML='');regUI()}
+function startPersonal(preset){resetReg();reg.mode='personal';reg.preset=preset||'';go('actividad')}
+R.actividad=()=>{regUI();step(reg.step)};
 
 /* ===== Sesión =====
    Entrar, contraseña y administradores ya son de React. Aquí solo se refleja quién entró. */

@@ -143,6 +143,8 @@ Una baja tiene efecto inmediato, aunque la persona tenga la sesión abierta, por
 
 Primer y último inicio de cada turno, primera y última fecha del calendario (01/01/2027 y 31/12/2027) y anticipación mínima **(D5)**. Abrir 2028 será cambiar una fecha.
 
+`recibir_solicitudes` es el interruptor de la parte pública. Está apagado de inicio; mientras lo esté, `crear_solicitud` no guarda nada. No afecta a lo que registra el personal.
+
 ### `bitacora`: registro de cambios
 
 `id`, `tabla`, `registro_id`, `folio`, `accion`, `detalle`, `realizado_por`, `realizado_en`.
@@ -152,6 +154,10 @@ La llena la base de datos sola. Nadie, ni el super administrador, puede editarla
 ### Tabla interna `contador_folios`
 
 `prefijo`, `anio`, `ultimo`. Evita que dos solicitudes simultáneas reciban el mismo folio. El año es el del calendario (27), aunque se registre en diciembre de 2026.
+
+### Tabla interna `envios`
+
+`clave`, `respuesta`, `creado_en`. Si se corta la conexión después de guardar, repetir el envío devuelve el mismo folio en lugar de duplicar la solicitud. Cada registro se borra a los dos días.
 
 ## Colores del calendario
 
@@ -174,7 +180,7 @@ La vista `agenda`, solo para el personal, calcula el estado con la hora de Guada
 
 | Función | Recibe | Devuelve |
 |---|---|---|
-| `horario_publico` | — | Horarios por turno, para los textos de la página |
+| `horario_publico` | — | Horarios por turno, anticipación y si ya se reciben solicitudes |
 | `fechas_disponibles` | Turno | Solo las fechas libres; las horas salen de `horario_publico` |
 | `revisar_regla` | CCT y taller | Fecha de la última visita y desde cuándo puede repetirse |
 | `crear_solicitud` | Datos y sesiones | Folio, o la lista de errores |
@@ -213,7 +219,7 @@ Si dos escuelas eligen el mismo día al mismo tiempo, la primera lo obtiene y la
 ### Funciones de servidor (Edge Functions)
 
 - **`administrar_personal`**: crea la cuenta de acceso y después llama a `registrar_administrador`. Solo la puede usar el super administrador. Hace falta porque crear cuentas requiere la clave secreta, que nunca debe estar en la página. También restablece contraseñas y lo anota en la bitácora. La contraseña temporal se muestra una sola vez y la página pide cambiarla al entrar.
-- **`enviar_solicitud`** **(D1)**, pendiente: comprueba la verificación anti-robots y después llama a `crear_solicitud`. El público no puede llamar a `crear_solicitud` directamente.
+- **`enviar_solicitud`** **(D1)**: comprueba la verificación anti-robots (Cloudflare Turnstile) y después llama a `crear_solicitud`. Sin la clave secreta configurada, rechaza todo. El público no puede llamar a `crear_solicitud` directamente.
 
 ## Permisos
 
@@ -227,7 +233,7 @@ Si dos escuelas eligen el mismo día al mismo tiempo, la primera lo obtiene y la
 | `perfiles` | — | Ver | Ver; altas y bajas |
 
 - Todas las tablas tendrán RLS activado. Supabase ya no abre las tablas nuevas automáticamente: cada permiso se escribe en la migración.
-- Las funciones auxiliares y `contador_folios` van en un esquema privado, fuera del alcance de la página.
+- Las funciones auxiliares, `contador_folios` y `envios` van en un esquema privado, fuera del alcance de la página.
 - El Excel se genera en el navegador del personal con lo que ya tiene permiso de ver.
 
 ## Dónde se cumple cada regla
