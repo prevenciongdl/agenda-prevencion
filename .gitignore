@@ -1,0 +1,70 @@
+# ---------------------------------------------
+# Credenciales y variables de entorno
+# Nunca se suben al repositorio.
+# ---------------------------------------------
+.env
+.env.*
+!.env.example
+
+# ---------------------------------------------
+# Contexto privado para Claude Code (no se publica)
+# ---------------------------------------------
+CLAUDE.local.md
+contexto/
+.claude/settings.local.json
+.claude/launch.json
+
+# ---------------------------------------------
+# Dependencias de Node
+# ---------------------------------------------
+node_modules/
+
+# ---------------------------------------------
+# Archivos generados por Vite (se construyen en GitHub Actions)
+# ---------------------------------------------
+dist/
+dist-ssr/
+*.local
+.vite/
+
+# ---------------------------------------------
+# Supabase CLI (archivos locales y temporales)
+# ---------------------------------------------
+supabase/.branches/
+supabase/.temp/
+supabase/.env
+
+# ---------------------------------------------
+# Datos reales que no deben publicarse
+# (archivos de escuelas, historial, exportaciones de Excel, respaldos)
+# ---------------------------------------------
+datos-privados/
+*.xlsx
+*.xls
+*.csv
+!public/plantillas/*.xlsx
+*.sql.gz
+*.dump
+
+# ---------------------------------------------
+# Registros y depuración
+# ---------------------------------------------
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------------------------------------------
+# Editores y sistema operativo
+# ---------------------------------------------
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini

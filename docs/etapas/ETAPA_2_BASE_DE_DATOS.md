@@ -1,0 +1,30 @@
+# Etapa 2. Base de datos en Supabase
+
+Anterior: [Etapa 1](ETAPA_1_PUBLICACION.md) · [Volver al plan](../PLAN_DE_DESARROLLO.md) · Siguiente: [Etapa 3](ETAPA_3_CONEXION.md)
+
+**Objetivo:** crear en Supabase las tablas, los permisos y las funciones que hacen cumplir las reglas. Diseño completo: [BASE_DE_DATOS.md](../BASE_DE_DATOS.md).
+
+## Tareas
+
+- [x] Confirmar las decisiones pendientes del diseño
+- [x] Crear tablas, restricciones y permisos (RLS) en archivos de migración SQL dentro del repositorio
+- [x] Funciones `fechas_disponibles` y `crear_solicitud` con todas las validaciones
+- [x] Funciones del personal y una prueba por cada regla
+- [ ] Aplicar las migraciones en el proyecto de Supabase y comprobar los permisos ahí
+- [ ] Funciones de servidor: `enviar_solicitud` (anti-robots) y `administrar_personal`
+- [ ] Usuarios del personal en Supabase Auth y sus perfiles
+- [ ] Cargar el catálogo de talleres con sus cartas descriptivas oficiales
+- [ ] Importar el historial 2025 y 2026
+- [ ] Cargar el calendario SEP 2027
+
+## Necesita de la responsable
+
+- [ ] Acceso al proyecto de Supabase: solo la URL y la clave pública (publicable; antes `anon`)
+- [ ] Cartas descriptivas, imágenes y duración oficial de cada taller
+- [ ] Archivo del historial de escuelas atendidas en 2025 y 2026
+- [ ] Calendario SEP 2027
+- [ ] Correos del super administrador y de los administradores
+
+## Terminada cuando
+
+Cada regla tiene una prueba que intenta romperla y la base de datos la rechaza, y una consulta sin sesión no obtiene datos de ninguna escuela.
