@@ -10,20 +10,24 @@ Anterior: [Etapa 1](ETAPA_1_PUBLICACION.md) · [Volver al plan](../PLAN_DE_DESAR
 - [x] Crear tablas, restricciones y permisos (RLS) en archivos de migración SQL dentro del repositorio
 - [x] Funciones `fechas_disponibles` y `crear_solicitud` con todas las validaciones
 - [x] Funciones del personal y una prueba por cada regla
-- [ ] Aplicar las migraciones en el proyecto de Supabase y comprobar los permisos ahí
-- [ ] Funciones de servidor: `enviar_solicitud` (anti-robots) y `administrar_personal`
-- [ ] Usuarios del personal en Supabase Auth y sus perfiles
+- [x] Aplicar las migraciones en el proyecto de Supabase y comprobar los permisos del público
+- [ ] Comprobar los permisos del personal con una cuenta real
+- [x] Cerrar el registro público de cuentas en Supabase Auth
+- [x] Función de servidor `administrar_personal`, acceso del personal y pantalla de administradores
+- [ ] Función de servidor `enviar_solicitud` (anti-robots)
+- [x] Cuenta del super administrador
+- [ ] Cuentas de los administradores (se dan de alta desde la página)
 - [ ] Cargar el catálogo de talleres con sus cartas descriptivas oficiales
 - [ ] Importar el historial 2025 y 2026
 - [ ] Cargar el calendario SEP 2027
 
 ## Necesita de la responsable
 
-- [ ] Acceso al proyecto de Supabase: solo la URL y la clave pública (publicable; antes `anon`)
+- [x] Acceso al proyecto de Supabase: solo la URL y la clave pública (publicable)
 - [ ] Cartas descriptivas, imágenes y duración oficial de cada taller
 - [ ] Archivo del historial de escuelas atendidas en 2025 y 2026
 - [ ] Calendario SEP 2027
-- [ ] Correos del super administrador y de los administradores
+- [ ] Variables públicas de Supabase en GitHub (ver el README)
 
 ## Terminada cuando
 

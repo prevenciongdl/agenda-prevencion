@@ -2,7 +2,7 @@
 
 [Volver al plan](PLAN_DE_DESARROLLO.md) · Etapa: [2. Base de datos en Supabase](etapas/ETAPA_2_BASE_DE_DATOS.md) · Reglas que aplica: [REGLAS_DEL_SISTEMA.md](REGLAS_DEL_SISTEMA.md)
 
-**Estado: escrita y probada localmente.** Las migraciones están en `supabase/migrations/`. Todavía no se crea nada en Supabase. Lo marcado con **(D1)** a **(D6)** viene de una [decisión aprobada](#decisiones-aprobadas).
+**Estado: creada en Supabase el 21/12/2026.** Las migraciones están en `supabase/migrations/`. Lo marcado con **(D1)** a **(D6)** viene de una [decisión aprobada](#decisiones-aprobadas).
 
 ## Ideas principales
 
@@ -210,10 +210,10 @@ Si dos escuelas eligen el mismo día al mismo tiempo, la primera lo obtiene y la
 | `guardar_taller` | Edita textos, imagen y duración. Solo el super administrador |
 | `registrar_administrador`, `cambiar_acceso` | Alta y baja de administradores. Solo el super administrador |
 
-### Funciones de servidor (Edge Functions), pendientes
+### Funciones de servidor (Edge Functions)
 
-- **`administrar_personal`**: crea la cuenta de acceso y después llama a `registrar_administrador`. Solo la puede usar el super administrador. Hace falta porque crear cuentas requiere la clave secreta, que nunca debe estar en la página.
-- **`enviar_solicitud`** **(D1)**: comprueba la verificación anti-robots y después llama a `crear_solicitud`. El público no puede llamar a `crear_solicitud` directamente.
+- **`administrar_personal`**: crea la cuenta de acceso y después llama a `registrar_administrador`. Solo la puede usar el super administrador. Hace falta porque crear cuentas requiere la clave secreta, que nunca debe estar en la página. También restablece contraseñas y lo anota en la bitácora. La contraseña temporal se muestra una sola vez y la página pide cambiarla al entrar.
+- **`enviar_solicitud`** **(D1)**, pendiente: comprueba la verificación anti-robots y después llama a `crear_solicitud`. El público no puede llamar a `crear_solicitud` directamente.
 
 ## Permisos
 
@@ -275,4 +275,4 @@ Los pasos 1 a 5 ya están en `supabase/migrations/`, salvo el calendario SEP, qu
 
 ## Pruebas
 
-`npm run probar:bd` crea un PostgreSQL temporal en la computadora, aplica las migraciones y prueba cada regla. No se conecta a Supabase ni usa datos reales. Falta repetir la comprobación en el proyecto real de Supabase.
+`npm run probar:bd` crea un PostgreSQL temporal en la computadora, aplica las migraciones y prueba cada regla. No se conecta a Supabase ni usa datos reales. En el proyecto real ya se comprobó lo que puede ver y hacer el público; falta comprobar al personal con una cuenta real.

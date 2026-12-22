@@ -349,3 +349,13 @@ test('imágenes del catálogo: solo el super administrador las sube', async () =
   const s = `insert into storage.objects (bucket_id, name) values ('talleres','a.png')`
   await assert.rejects(docente(s), /row-level security/); await assert.rejects(admin(s), /row-level security/); await jefa(s)
 })
+
+test('restablecer contraseñas: solo el super, solo a administradores, y queda en la bitácora', async () => {
+  const sql = id => `select public.anotar_restablecimiento('${id}') r`
+  await negado(docente('select public.soy_super()'))
+  assert.equal((await admin('select public.soy_super() s'))[0].s, false); assert.equal((await jefa('select public.soy_super() s'))[0].s, true)
+  await negado(admin(sql(ADMIN)))
+  mal((await jefa(sql(SUPER)))[0].r, /No se encontró/)
+  bien((await jefa(sql(ADMIN)))[0].r)
+  assert.equal((await fila(`select realizado_por p from bitacora where accion = 'CONTRASEÑA RESTABLECIDA'`)).p, SUPER)
+})
