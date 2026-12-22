@@ -1,23 +1,24 @@
-import type { TallerDelPersonal } from '../../compartido/catalogo'
-import { todas } from '../../compartido/consultas'
-import type { Celdas } from '../../compartido/excel'
-import { fechaCorta, partes } from '../../compartido/fechas'
-import { nombreCompleto } from '../../compartido/publico'
-import { supabase } from '../../compartido/supabase'
+import { useQuery } from '@tanstack/react-query'
+import { TODO, useCambio } from '../../compartido/cambios'
+import { llamar, todas } from '../../compartido/consultas'
+import { supabase, type Resultado } from '../../compartido/supabase'
+import type { Database, Json } from '../../compartido/tipos-bd'
 
-// Hojas de Excel del historial y los talleres. Sus pantallas se conectan en los bloques 4 y 5.
-export async function filasDeHistorial(talleres: TallerDelPersonal[]): Promise<Celdas[]> {
+export type VisitaAnterior = Pick<Database['public']['Tables']['historial_visitas']['Row'], 'id' | 'cct' | 'escuela' | 'nivel' | 'turno' | 'taller_id' | 'fecha'>
+export async function leerHistorial(): Promise<VisitaAnterior[]> {
   const bd = await supabase()
-  const filas = await todas((a, b) => bd.from('historial_visitas').select('cct,escuela,nivel,turno,taller_id,fecha').order('fecha').order('id').range(a, b))
-  return filas.map((h) => {
-    const t = talleres.find((x) => x.id === h.taller_id)
-    return {
-      CCT: h.cct, ESCUELA: h.escuela ?? '', NIVEL: h.nivel ?? '', TURNO: h.turno ?? '', TALLER: t ? nombreCompleto(t) : h.taller_id, FECHA: fechaCorta(h.fecha),
-      'PUEDE REPETIR DESDE': fechaCorta(`${partes(h.fecha).anio + 2}${h.fecha.slice(4)}`),
-    }
-  })
+  return todas((a, b) => bd.from('historial_visitas').select('id,cct,escuela,nivel,turno,taller_id,fecha').order('fecha', { ascending: false }).order('id').range(a, b))
 }
-export const filasDeTalleres = (talleres: TallerDelPersonal[]): Celdas[] => talleres.map((t) => ({
-  NOMBRE: t.nombre, CORTO: t.corto, DURACION: t.duracion ? `${t.duracion} MINUTOS` : 'INDEFINIDA', DESCRIPCION: t.descripcion,
-  ESTADO: t.activo ? 'HABILITADO' : 'DESHABILITADO', 'VISIBLE PARA': t.soloPersonal ? 'SOLO PERSONAL' : 'ESCUELAS Y PERSONAL',
-}))
+export const useHistorial = () => useQuery({ queryKey: ['historial'], queryFn: leerHistorial })
+
+export type FilaHistorial = { cct: string; escuela: string; nivel: string; turno: string; taller: string; fecha: string }
+// fila: posición de la fila rechazada, contando desde 1
+export type Rechazada = { fila: number; motivo: string }
+export type Carga = { agregadas: number; repetidas: number; rechazadas: Rechazada[] }
+async function cargarHistorial(filas: FilaHistorial[]): Promise<Resultado<Carga>> {
+  const { r, data } = await llamar((bd) => bd.rpc('cargar_historial', { p_filas: filas }))
+  if (!r.ok) return r
+  const d = data as { agregadas?: Json; repetidas?: Json; rechazadas?: Json }
+  return { ok: true, agregadas: Number(d.agregadas ?? 0), repetidas: Number(d.repetidas ?? 0), rechazadas: Array.isArray(d.rechazadas) ? d.rechazadas as Rechazada[] : [] }
+}
+export const useCargarHistorial = () => useCambio(TODO, cargarHistorial)

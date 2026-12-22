@@ -1,7 +1,7 @@
 import { estadoDelDia, motivoDelDia, type CalendarioEscolar, type Horario } from '../../compartido/calendario'
 import { ESTADOS } from '../../compartido/estados'
 import { fechaCorta, nombreDelDia, sumarDias } from '../../compartido/fechas'
-import type { Celdas, Fila } from '../../compartido/excel'
+import { campo, leerFecha, type Celdas, type Fila } from '../../compartido/excel'
 import { normalizar } from '../../compartido/texto'
 
 export const HORARIO_NO_VALIDO = 'Revisa los horarios: en múltiplos de 30 minutos y cada primer inicio antes del último.'
@@ -13,16 +13,7 @@ export function horarioValido(h: Horario) {
 // ===== Calendario SEP en Excel =====
 export type FilaSep = { fecha: string; desde: string; hasta: string; motivo: string }
 
-// Acepta fechas de Excel (número de días), DD/MM/AAAA y AAAA-MM-DD. Lo que no se entiende se deja igual y la base de datos lo rechaza.
-export function leerFecha(valor: unknown) {
-  if (typeof valor === 'number') return new Date(Date.UTC(1899, 11, 30 + Math.floor(valor))).toISOString().slice(0, 10)
-  const texto = String(valor ?? '').trim()
-  const m = texto.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/)
-  return m ? `${m[3]}-${m[2]?.padStart(2, '0')}-${m[1]?.padStart(2, '0')}` : texto
-}
-
 export function filasSep(filas: Fila[]): FilaSep[] | null {
-  const campo = (celdas: Celdas, nombre: string) => celdas[Object.keys(celdas).find((k) => normalizar(k).replace(/\s+/g, '') === nombre) ?? '']
   const lista = filas.map(({ celdas }) => ({
     fecha: leerFecha(campo(celdas, 'FECHA')), desde: leerFecha(campo(celdas, 'DESDE')), hasta: leerFecha(campo(celdas, 'HASTA')),
     motivo: String(campo(celdas, 'MOTIVO') ?? ''),

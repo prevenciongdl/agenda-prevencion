@@ -10,8 +10,8 @@ Anterior: [Etapa 2](ETAPA_2_BASE_DE_DATOS.md) · [Volver al plan](../PLAN_DE_DES
 - [x] **1. Fechas y horarios:** calendario compartido, días y motivos, horarios y calendario SEP
 - [x] **2. Parte pública:** talleres, horarios y fechas reales en la página, formulario, folio y `enviar_solicitud` con protección anti-robots. Las solicitudes siguen cerradas; lo que falta está en "Abrir las solicitudes en línea"
 - [x] **3. Agenda:** panel del día con el botón "Registrar actividad este día" (también en Fechas), notas, reagendar, cancelar, registro del personal, solicitudes y lista de espera
-- [ ] **4. Información:** estadísticas, historial y sus descargas a Excel e imagen. "Descargar todo" ya entrega los datos reales, todavía sin estadísticas
-- [ ] **5. Cierre:** edición de talleres (incluye la duración de cada uno), aviso, `HashRouter`, y borrar `src/prototipo`, el selector de rol, la fecha simulada y los datos de ejemplo
+- [x] **4. Información:** estadísticas con descarga a Excel e imagen, carga y consulta del historial, y "Descargar todo" con las estadísticas
+- [ ] **5. Cierre:** edición de talleres (incluye la duración de cada uno), aviso, `HashRouter`, y borrar `src/prototipo`, el selector de rol y los datos de ejemplo de los talleres
 
 ## Necesita de la responsable
 

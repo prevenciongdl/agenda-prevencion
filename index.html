@@ -12,13 +12,12 @@
 </head>
 <body>
 <div id="proto"><div class="wrap">
-  <span><b>Sitio en desarrollo</b> · las solicitudes en línea todavía no están abiertas<span id="protoReal" hidden> · Estadísticas, Historial y Talleres todavía muestran datos de ejemplo; lo demás es real</span></span>
+  <span><b>Sitio en desarrollo</b> · las solicitudes en línea todavía no están abiertas<span id="protoReal" hidden> · Talleres todavía muestra datos de ejemplo; lo demás es real</span></span>
   <span class="roles" role="group" aria-label="Ver como">
     <button type="button" data-role="docente">Docente</button>
     <button type="button" data-role="admin">Administrador</button>
     <button type="button" data-role="super">Super administrador</button>
   </span>
-  <label>Simular fecha de hoy <input type="date" id="hoy" min="2026-12-01" max="2027-12-31"></label>
 </div></div>
 <header><div class="wrap">
   <a class="logo" href="#inicio">
@@ -70,38 +69,13 @@
 <!-- ===== AGENDA ===== -->
 <section class="view" id="v-agenda" hidden></section>
 <!-- ===== ESTADÍSTICAS ===== -->
-<section class="view" id="v-estadisticas" hidden>
-<div class="wrap adm">
-  <div class="box warn"><b>Datos de ejemplo.</b> Esta sección todavía no usa la información real.</div>
-  <div class="bar"><h1 style="margin:0" id="estTitle">Estadísticas</h1><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri sm" type="button" id="pngAll">Descargar gráficas (imagen)</button><button class="btn sun sm" type="button" data-xl="est">Descargar en Excel</button></span></div>
-  <div class="filters">
-    <label>Desde<select id="desde"></select></label>
-    <label>Hasta<select id="hasta"></select></label>
-    <label class="chk" style="min-height:46px"><input type="checkbox" id="incEx"> Incluir exhibiciones realizadas</label>
-  </div>
-  <p class="hint">Cuenta solo visitas atendidas (casillas verdes) dentro del periodo. Cada visita cuenta por separado, aunque sea la misma escuela.</p>
-  <div class="kpis" id="kpis"></div>
-  <div class="charts" id="charts"></div>
-</div>
-</section>
+<section class="view" id="v-estadisticas" hidden></section>
 <!-- ===== FECHAS Y HORARIOS ===== -->
 <section class="view" id="v-fechas" hidden></section>
 <!-- ===== SOLICITUDES ===== -->
 <section class="view" id="v-solicitudes" hidden></section>
 <!-- ===== HISTORIAL ===== -->
-<section class="view" id="v-historial" hidden>
-<div class="wrap adm">
-  <div class="box warn"><b>Datos de ejemplo.</b> Esta sección todavía no usa la información real.</div>
-  <div class="bar"><h1 style="margin:0">Historial 2025–2026</h1><button class="btn sun sm" type="button" data-xl="his">Descargar en Excel</button></div>
-  <p class="hint">Escuelas atendidas en años anteriores. Se usa para revisar el criterio de dos años, taller por taller.</p>
-  <div class="box">
-    <label>Cargar archivo Excel (columnas CCT, ESCUELA, NIVEL, TURNO, TALLER, FECHA)<input type="file" id="hfile" accept=".xlsx,.xls,.csv"></label>
-    <p><button class="btn sm" type="button" data-xl="plantilla">Descargar plantilla</button></p>
-    <p id="hmsg" class="hint"></p>
-  </div>
-  <div class="scroll" style="margin-top:16px"><table class="stack" id="tHis"></table></div>
-</div>
-</section>
+<section class="view" id="v-historial" hidden></section>
 <!-- ===== CATÁLOGO ===== -->
 <section class="view" id="v-catalogo" hidden>
 <div class="wrap adm">

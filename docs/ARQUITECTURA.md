@@ -74,6 +74,7 @@ src/
 │   ├── calendario.ts      Días, horarios y visitas; lo usan la agenda y las fechas
 │   ├── catalogo.ts        Todos los talleres, para el personal
 │   ├── publico.ts         Lo que puede leer el público
+│   ├── descargar.ts       Entregar un archivo creado en la página
 │   ├── sesiones.ts        Repartir asistentes y elegir fechas
 │   ├── sesion.ts          Quién entró y con qué rol
 │   ├── tipos-bd.ts        Generado desde la base de datos; no se edita a mano
