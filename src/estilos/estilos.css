@@ -90,7 +90,6 @@ dl.rev{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:4px 1
 .aviso{padding-block:36px 64px;max-width:760px}
 .aviso h2{font-size:24px;margin-top:1.4em}
 .draft{background:var(--sun);color:#141830;border-radius:12px;padding:10px 14px;font-weight:700}
-.blank{background:light-dark(#eef0f6,#232a55);border-radius:6px;padding:0 6px;font-weight:700}
 
 .login{padding-block:48px 72px;max-width:460px}
 .login form{display:grid;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:24px}

@@ -31,7 +31,7 @@ La página ya tiene el formulario, pero la base de datos rechaza los envíos mie
 - [ ] Guardar la clave del sitio (pública) en GitHub, en **Settings › Secrets and variables › Actions › Variables**, como `VITE_TURNSTILE_SITE_KEY`, y volver a publicar la página
 - [ ] Guardar la clave secreta en Supabase, en **Edge Functions › Secrets**, como `TURNSTILE_SECRET_KEY`. No se comparte por chat ni se escribe en el código
 - [x] Terminar el bloque 3, para que el personal vea y atienda las solicitudes
-- [ ] Completar el aviso de privacidad
+- [x] Completar los datos del aviso de privacidad (22/12/2026). Falta su aprobación, en la [etapa 6](ETAPA_6_LANZAMIENTO.md)
 - [ ] Encender el interruptor en Supabase: `update public.configuracion set recibir_solicitudes = true;`. Con esto desaparecen solas la franja "Sitio en desarrollo" y la nota "Descripciones de ejemplo"
 
 ## Terminada cuando
