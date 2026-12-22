@@ -1,4 +1,5 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
+import { useCambio } from '../../compartido/cambios'
 import { diaLocal } from '../../compartido/fechas'
 import { comoResultado, falla, SIN_RED, supabase, type Resultado } from '../../compartido/supabase'
 
@@ -35,12 +36,6 @@ async function cambiarAcceso({ id, activo }: { id: string; activo: boolean }): P
 
 export const useAdministradores = () => useQuery({ queryKey: LISTA, queryFn: listarAdministradores })
 
-// Después de cada cambio se vuelve a consultar la lista.
-function useCambio<D, R>(hacer: (datos: D) => Promise<R>) {
-  const cache = useQueryClient()
-  // gcTime 0: la contraseña temporal no se queda en memoria
-  return useMutation({ mutationFn: hacer, gcTime: 0, onSettled: () => cache.invalidateQueries({ queryKey: LISTA }) })
-}
-export const useAlta = () => useCambio((d: { nombre: string; correo: string }) => administrarPersonal({ accion: 'alta', ...d }))
-export const useRestablecer = () => useCambio((id: string) => administrarPersonal({ accion: 'restablecer', id }))
-export const useCambiarAcceso = () => useCambio(cambiarAcceso)
+export const useAlta = () => useCambio(LISTA, (d: { nombre: string; correo: string }) => administrarPersonal({ accion: 'alta', ...d }))
+export const useRestablecer = () => useCambio(LISTA, (id: string) => administrarPersonal({ accion: 'restablecer', id }))
+export const useCambiarAcceso = () => useCambio(LISTA, cambiarAcceso)

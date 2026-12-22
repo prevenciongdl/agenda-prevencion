@@ -69,11 +69,13 @@ src/
 │   ├── solicitudes/       Incluye la lista de espera
 │   └── talleres/
 ├── compartido/
-│   ├── componentes/       Calendario, aviso breve, tabla, botón
+│   ├── componentes/       Calendario, panel lateral, errores
 │   ├── supabase.ts        Conexión única
 │   ├── sesion.ts          Quién entró y con qué rol
 │   ├── tipos-bd.ts        Generado desde la base de datos; no se edita a mano
 │   ├── fechas.ts
+│   ├── estados.ts         Estados de un día en el calendario
+│   ├── cambios.ts         Guardar y volver a consultar
 │   ├── texto.ts           Mayúsculas sin acentos, conservando la Ñ
 │   └── excel.ts
 └── estilos/

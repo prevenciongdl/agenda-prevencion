@@ -8,7 +8,7 @@ Unidad de Prevención Estudiantil · Dirección de Vinculación Ciudadana, Preve
 
 ## Estado
 
-En desarrollo. La página está publicada con datos de ejemplo y todavía no guarda solicitudes. El acceso del personal y los administradores ya usan Supabase; las demás secciones se conectan por bloques (etapa 3 del plan).
+En desarrollo. La página está publicada con datos de ejemplo y todavía no guarda solicitudes. El acceso del personal, los administradores y las fechas y horarios ya usan Supabase; las demás secciones se conectan por bloques (etapa 3 del plan).
 
 - [Plan de desarrollo por etapas](docs/PLAN_DE_DESARROLLO.md)
 - [Reglas del sistema](docs/REGLAS_DEL_SISTEMA.md)

@@ -1,7 +1,7 @@
 // Pruebas del lector del calendario SEP con calendarios dibujados, sin el PDF original.
 import { test } from 'vitest'
 import assert from 'node:assert/strict'
-import { leerImagen, periodos, cicloDelNombre } from './lector-sep.js'
+import { leerImagen, periodos, cicloDelNombre } from './lector-sep'
 
 const C = { verde: [31, 91, 78], guinda: [105, 28, 50], rosa: [200, 120, 140], gris: [152, 153, 155], azul: [0, 158, 226], dorado: [196, 152, 80], negro: [0, 0, 0], tinta: [20, 20, 20], raro: [120, 60, 200] }
 const HOY = new Date(2026, 11, 21)
