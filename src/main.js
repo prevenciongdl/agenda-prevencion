@@ -1,5 +1,6 @@
 import './styles.css'
 import * as cuentas from './personal.js'
+import { leerPdf, periodos } from './calendario-sep.js'
 
 // El acceso y los administradores ya usan Supabase (personal.js).
 // Lo demás: datos de ejemplo en memoria, sin base de datos.
@@ -588,13 +589,48 @@ wireCal($('#calF'),'f',renderF,openDay);
 $('#saveH').addEventListener('click',()=>{const v=['hmi','hmf','hvi','hvf'].map(i=>F(i).value),du=parseInt(F('hdur').value,10);if(v.some(x=>!x)||v[0]>v[1]||v[2]>v[3]||v.some(x=>toMin(x)%30)||!(du>0)){toast('Revisa los horarios: en múltiplos de 30 minutos y cada primer inicio antes del último.');return}[state.horario.mi,state.horario.mf,state.horario.vi,state.horario.vf]=v;state.horario.dur=du;save();toast('Horario guardado')});
 const parseFecha=fe=>{if(typeof fe==='number'){const p=XLSX.SSF.parse_date_code(fe);return ymd(new Date(p.y,p.m-1,p.d))}const s=String(fe).trim();let m;if(m=s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/))return `${m[3]}-${pad(m[2])}-${pad(m[1])}`;if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;return ''};
 const getter=r=>key=>{const kk=Object.keys(r).find(x=>norm(x).replace(/\s+/g,'')===key);return kk?r[kk]:''};
-async function readXl(f){const wb=XLSX.read(await f.arrayBuffer());return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''})}
+/* raw: en un CSV deja las fechas como texto; si no, 04/10 se leería como 10 de abril */
+async function readXl(f){const wb=XLSX.read(await f.arrayBuffer(),{raw:true});return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''})}
+const desactivar=(k,t)=>{state.over[k]='inactiva';state.motivos[k]={texto:norm(t||'CALENDARIO SEP'),por:quien(),cuando:stamp()}};
+/* PDF de la SEP: primero se revisa y después se aplica */
+let sep=null;
+const cerrarSep=()=>{sep=null;$('#sepRev').hidden=true;$('#sepRev').innerHTML=''};
+const contarSep=()=>{const n=$$('#sepRev [data-p]:checked').reduce((s,c)=>s+sep.lista[+c.dataset.p].dias.length,0),b=$('#sepOk');b.disabled=!n;b.textContent=`Marcar ${n} ${n===1?'día como inactivo':'días como inactivos'}`};
+async function revisarPdf(f){
+  cerrarSep();$('#sepMsg').textContent='Leyendo el calendario…';
+  const r=await leerPdf(f);
+  if(!r.ok){$('#sepMsg').textContent=r.error+' Puedes cargar las fechas con la plantilla de Excel.';return}
+  const lista=periodos(r.dias.filter(d=>d.fecha.startsWith('2027-')));
+  $('#sepMsg').textContent='';
+  if(!lista.length){$('#sepMsg').textContent=`El archivo es del ciclo ${r.ciclo} y no tiene fechas de 2027, que es el año de esta agenda.`;return}
+  sep={...r,lista};
+  const conVisita=lista.flatMap(p=>p.dias).filter(activeCita);
+  $('#sepRev').innerHTML=`<h4 style="margin:0 0 6px">Revisa las fechas del ciclo ${esc(r.ciclo)}</h4>
+    <p>Se contaron <b>${r.clases} días de clases</b> en todo el ciclo. Compáralos con el número que aparece en el título del PDF: si no coincide, revisa las fechas una por una.</p>
+    ${r.dudosos.length?`<p class="err">No se reconoció el color de estos días; revísalos en el PDF y márcalos a mano si hace falta: ${r.dudosos.map(fC).join(', ')}.</p>`:''}
+    ${conVisita.length?`<p class="err">Ya hay visitas agendadas en: ${conVisita.map(fC).join(', ')}. Si los marcas como inactivos, la visita no se cancela; tendrás que reagendarla.</p>`:''}
+    <p class="hint">Solo se muestran las fechas de 2027, sin sábados ni domingos. Quita la marca de las que no quieras aplicar.</p>
+    <div class="sepL">${lista.map((p,i)=>`<label><input type="checkbox" data-p="${i}" checked><span><b>${p.desde===p.hasta?fC(p.desde):`${fC(p.desde)} al ${fC(p.hasta)}`}</b><br>${esc(p.motivo)}${p.dias.length>1?` · ${p.dias.length} días`:''}</span></label>`).join('')}</div>
+    <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri sm" type="button" id="sepOk"></button><button class="btn sm" type="button" id="sepNo">Cancelar</button></p>`;
+  $('#sepRev').hidden=false;contarSep();$('#sepRev').focus();
+}
+$('#sepRev').addEventListener('change',contarSep);
+$('#sepRev').addEventListener('click',e=>{
+  if(e.target.id==='sepNo'){cerrarSep();$('#sepMsg').textContent='No se aplicó ningún cambio.'}
+  if(e.target.id!=='sepOk')return;
+  /* El calendario real sustituye a los días de ejemplo de ese periodo */
+  for(const k in INH)if(k>=sep.desde&&k<=sep.hasta&&INH[k].includes('(EJEMPLO)'))delete INH[k];
+  let n=0;$$('#sepRev [data-p]:checked').forEach(c=>{const p=sep.lista[+c.dataset.p];p.dias.forEach(k=>{desactivar(k,p.motivo);n++})});
+  cerrarSep();save();renderF();$('#sepMsg').textContent=`Se marcaron ${n} ${n===1?'día como inactivo':'días como inactivos'}.`;
+});
 $('#sepFile').addEventListener('change',async e=>{
   const f=e.target.files[0];if(!f)return;
+  if(/\.pdf$/i.test(f.name)||f.type==='application/pdf'){await revisarPdf(f);e.target.value='';return}
+  cerrarSep();
   if(!await cargarXlsx()){$('#sepMsg').textContent='No se pudo cargar la herramienta de Excel. Revisa tu conexión e intenta de nuevo.';return}
   try{
     const rows=await readXl(f);let n=0,bad=0;
-    const mark=(k,t)=>{if(!k.startsWith('2027-'))return;state.over[k]='inactiva';state.motivos[k]={texto:norm(t||'CALENDARIO SEP'),por:quien(),cuando:stamp()};n++};
+    const mark=(k,t)=>{if(!k.startsWith('2027-'))return;desactivar(k,t);n++};
     rows.forEach(r=>{const g=getter(r),mo=String(g('MOTIVO'));const a=parseFecha(g('FECHA'))||parseFecha(g('DESDE')),b=parseFecha(g('HASTA'))||a;if(!a){bad++;return}for(let d=pd(a);d<=pd(b);d.setDate(d.getDate()+1))mark(ymd(d),mo)});
     const ocup=Object.keys(state.motivos).filter(k=>activeCita(k)&&state.over[k]==='inactiva').length;
     $('#sepMsg').textContent=`Se desactivaron ${n} días${bad?` y se omitieron ${bad} filas sin fecha`:''}.${ocup?` Atención: ${ocup} días desactivados ya tenían una visita agendada; revísalos en la agenda.`:''}`;

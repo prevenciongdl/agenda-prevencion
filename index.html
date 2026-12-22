@@ -257,10 +257,12 @@
   </div>
   <div class="box">
     <h3 style="margin-top:0">Calendario escolar SEP</h3>
-    <p class="hint">Sube el calendario de la SEP en Excel con las columnas FECHA y MOTIVO. Cada fecha se marca como inactiva y su motivo queda visible solo para el personal. También puedes indicar un rango con las columnas DESDE, HASTA y MOTIVO.</p>
-    <div class="g2"><label>Archivo del calendario SEP<input type="file" id="sepFile" accept=".xlsx,.xls,.csv"></label></div>
-    <p><button class="btn sm" type="button" data-xl="plantillaSep">Descargar plantilla</button></p>
-    <p id="sepMsg" class="hint"></p>
+    <p class="hint">Sube el PDF que publica la SEP: el sistema reconoce los días sin alumnos y te los muestra para que los revises antes de aplicarlos. Cada fecha se marca como inactiva y su motivo queda visible solo para el personal.</p>
+    <p class="hint">Si el PDF no se reconoce, usa un Excel con las columnas FECHA y MOTIVO, o DESDE, HASTA y MOTIVO para un rango.</p>
+    <div class="g2"><label>Archivo del calendario SEP<input type="file" id="sepFile" accept=".pdf,.xlsx,.xls,.csv"></label></div>
+    <p><button class="btn sm" type="button" data-xl="plantillaSep">Descargar plantilla de Excel</button></p>
+    <p id="sepMsg" class="hint" role="status"></p>
+    <div id="sepRev" tabindex="-1" hidden></div>
   </div>
   <h3>Días elegibles</h3>
   <p class="hint">Toca un día para activarlo, desactivarlo o escribir el motivo por el que está inactivo (por ejemplo, personal en capacitación). Fines de semana, festivos y vacaciones vienen inactivos por defecto con un calendario de ejemplo.</p>

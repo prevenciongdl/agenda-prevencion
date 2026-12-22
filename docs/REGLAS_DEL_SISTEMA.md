@@ -79,5 +79,5 @@
 - Toda la información se descarga en Excel: solicitudes, bitácora, lista de espera, historial, fechas, estadísticas, talleres, horarios y administradores.
 - Carga de archivos en Excel:
   - Historial de escuelas atendidas en 2025 y 2026, para la regla de dos años.
-  - Calendario SEP, para desactivar días con su motivo.
+  - Calendario SEP, para desactivar días con su motivo. También se lee del PDF oficial: suspensiones, vacaciones, receso, consejo técnico y registro de calificaciones. El personal revisa las fechas antes de aplicarlas.
 
