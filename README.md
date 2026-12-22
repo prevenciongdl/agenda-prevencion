@@ -1,2 +1,85 @@
 # agenda-prevencion
-Agenda de actividades para prevención del delito en escuelas primarias y preescolares
+
+Agenda de actividades para prevención del delito en escuelas primarias, preescolares y CDC del municipio de Guadalajara.
+
+Sitio web donde los docentes solicitan un taller de prevención y eligen la fecha y hora de la visita. El personal de Prevención Estudiantil administra la agenda, registra actividades, consulta estadísticas y descarga la información en Excel.
+
+Unidad de Prevención Estudiantil · Dirección de Vinculación Ciudadana, Prevención Social y Atención a Víctimas · Policía de Guadalajara
+
+## Estado
+
+En desarrollo, etapa 1 del plan: repositorio y publicación. La página ya funciona con Vite y datos de ejemplo; todavía no guarda información.
+
+- [Plan de desarrollo por etapas](docs/PLAN_DE_DESARROLLO.md)
+- [Reglas del sistema](docs/REGLAS_DEL_SISTEMA.md)
+- [Diseño de la base de datos](docs/BASE_DE_DATOS.md)
+
+## Talleres
+
+- Aprendiendo a cuidarme; Teatrino
+- Convivencia sin violencia; Bullying
+- Buscando a tu persona de confianza: Los 5 dedos de mi escudo protector; PASI
+
+Actividades que solo registra el personal: marcha exploratoria, exhibición de agrupamientos y visita al plantel.
+
+## Roles
+
+| Rol | Acceso |
+|---|---|
+| Docente | Formulario público, sin cuenta; recibe un folio |
+| Administrador | Correo y contraseña |
+| Super administrador | Correo y contraseña; además administra a los administradores y el catálogo |
+
+## Tecnología
+
+- **Página:** HTML, CSS y JavaScript con Vite; se migrará a React por bloques.
+- **Base de datos e inicio de sesión:** Supabase (PostgreSQL y Supabase Auth).
+- **Publicación:** GitHub Pages, de forma automática con GitHub Actions. Dirección prevista: `https://prevenciongdl.github.io/agenda-prevencion/`
+- **Excel:** SheetJS.
+
+## Estructura prevista
+
+```
+agenda-prevencion/
+├── docs/
+│   ├── PLAN_DE_DESARROLLO.md   Índice del plan
+│   ├── REGLAS_DEL_SISTEMA.md
+│   ├── BASE_DE_DATOS.md
+│   └── etapas/                 Un archivo por etapa
+├── public/              Imágenes y archivos estáticos
+├── src/                 Código de la página (JavaScript y, después, React)
+├── supabase/
+│   └── migrations/      Tablas, permisos y funciones en SQL
+├── .github/workflows/   Publicación automática en GitHub Pages
+├── index.html
+├── vite.config.js
+└── README.md
+```
+
+## Uso local
+
+Requiere Node.js LTS.
+
+```bash
+npm install
+npm run dev
+npm run probar:bd   # prueba las reglas de la base de datos
+```
+
+Las claves de Supabase van en un archivo `.env` (copia de `.env.example`), que no se sube al repositorio:
+
+```
+VITE_SUPABASE_URL=https://xxxx.supabase.co
+VITE_SUPABASE_ANON_KEY=sb_publishable_xxxx
+```
+
+## Seguridad
+
+- Nunca subir al repositorio la clave `service_role` de Supabase ni contraseñas.
+- La clave pública (`anon`) puede estar en la página, porque los permisos (RLS) de Supabase controlan qué puede ver o modificar cada rol.
+- Las reglas importantes (un día por escuela, turnos, límite de 100 y regla de dos años) se validan en la base de datos, no solo en la página.
+- El repositorio es público por GitHub Pages; ningún dato de escuelas o personas se guarda en el código.
+
+## Privacidad
+
+El sitio recaba el nombre y el teléfono del director o directora del plantel, y solo cifras totales de asistentes. No recaba datos que identifiquen a niñas, niños, adolescentes, docentes ni familias. El aviso de privacidad está en revisión por el área jurídica y la Unidad de Transparencia.

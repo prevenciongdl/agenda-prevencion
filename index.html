@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agenda de talleres de prevención</title>
+<meta name="description" content="Solicitud de talleres de prevención para preescolares, primarias y CDC de Guadalajara.">
+<!-- Quitar en la etapa 6, al lanzar el sitio. -->
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="proto"><div class="wrap">
+  <span><b>Sitio en desarrollo</b> · las solicitudes no se guardan y los folios no son válidos</span>
+  <span class="roles" role="group" aria-label="Ver como">
+    <button type="button" data-role="docente">Docente</button>
+    <button type="button" data-role="admin">Administrador</button>
+    <button type="button" data-role="super">Super administrador</button>
+  </span>
+  <label>Simular fecha de hoy <input type="date" id="hoy" min="2026-12-01" max="2027-12-31"></label>
+</div></div>
+<header><div class="wrap">
+  <a class="logo" href="#inicio">
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3 39 9v12c0 10-7 17-17 20C12 38 5 31 5 21V9z" fill="#ffd23f"/><path d="M15 22l5 5 9-11" stroke="#2346d8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Prevención Estudiantil<small>Talleres para preescolar, primaria menor y CDC</small></span>
+  </a>
+  <nav id="nav"></nav>
+</div></header>
+<main>
+<!-- ===== INICIO / CATÁLOGO ===== -->
+<section class="view" id="v-inicio">
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Pide un taller de prevención para tu escuela</h1>
+    <p>Elige uno de nuestros talleres, aparta el día y la hora que mejor le acomoden a tu plantel y recibe tu folio al momento. Visitamos escuelas del municipio de Guadalajara.</p>
+    <div class="ctas"><a class="btn sun" href="#registro">Solicitar visita</a><a class="btn" href="#talleres">Ver talleres</a></div>
+  </div>
+  <div class="art" id="heroArt"></div>
+</div></div>
+<div class="wrap" id="talleres"><div class="cards" id="catalogo"></div></div>
+<div class="how"><div class="wrap">
+  <h2>Cómo funciona</h2>
+  <ol>
+    <li><b>1. Datos del plantel</b>CCT, nivel, turno, dirección y contacto del director o directora.</li>
+    <li><b>2. Asistentes</b>Grupos, niñas, niños y adolescentes, docentes y, si asistirán, madres y padres de familia.</li>
+    <li><b>3. Taller, fecha y hora</b>Eliges el taller, un día disponible y la hora de inicio.</li>
+    <li><b>4. Folio</b>Revisas tus datos, aceptas el aviso de privacidad y recibes tu folio.</li>
+  </ol>
+</div></div>
+<div class="wrap rules">
+  <h2>Antes de solicitar</h2>
+  <ul>
+    <li>Atendemos solo planteles ubicados en el municipio de Guadalajara.</li>
+    <li>Turno matutino: martes, miércoles o jueves, con inicio cada 30 minutos <span class="hm"></span>. Turno vespertino: lunes o viernes, con inicio cada 30 minutos <span class="hv"></span>. Cada visita dura <span class="hd"></span>.</li>
+    <li>Atendemos una escuela por día y un taller por visita.</li>
+    <li>Cada sesión es para un máximo de 100 niñas, niños y adolescentes. Si son más, el sistema te pedirá elegir más de una fecha.</li>
+    <li>Si tu plantel recibió el mismo taller en los últimos dos años, tu solicitud de ese taller pasa a lista de espera. Puedes pedir cualquier otro taller.</li>
+    <li>Los colegios registran cada nivel (preescolar y primaria) por separado.</li>
+  </ul>
+</div>
+</section>
+<!-- ===== REGISTRO ===== -->
+<section class="view" id="v-registro" hidden>
+<div class="wrap regw">
+  <h1 id="regTitle">Solicitar visita</h1>
+  <p class="hint">Escribe en mayúsculas y sin acentos: el sistema lo convierte por ti mientras escribes.</p>
+  <ol id="steps"><li>Plantel</li><li>Asistentes</li><li>Taller, fecha y hora</li><li>Confirmar</li></ol>
+  <form id="form" novalidate>
+    <fieldset id="f1">
+      <legend>1. Datos del plantel</legend>
+      <div class="g2">
+        <label>CCT<input id="cct" class="up" maxlength="10" placeholder="14EPR0000X" autocomplete="off"></label>
+        <label>Nivel educativo<select id="nivel"><option value="">Selecciona</option><option>PREESCOLAR</option><option>PRIMARIA</option><option>CDC</option></select></label>
+        <label id="ltipo">Tipo de escuela<select id="tipo"><option value="">Primero elige el nivel</option></select></label>
+        <label id="lnum" hidden><span id="lnumT">Número de escuela urbana</span><input id="numurb" inputmode="numeric" maxlength="4"></label>
+        <label class="w">Nombre de la escuela<input id="nombre" class="up"></label>
+        <label>Turno<select id="turno"><option value="">Selecciona</option><option>MATUTINO</option><option>VESPERTINO</option></select></label>
+      </div>
+      <p class="hint" id="hcol" hidden>Los colegios registran cada nivel por separado: haz una solicitud para preescolar y otra para primaria.</p>
+      <h3>Dirección exacta del plantel</h3>
+      <div class="g2">
+        <label>Calle y número<input id="calle" class="up"></label>
+        <label>Cruces<input id="cruces" class="up" placeholder="ENTRE ... Y ..."></label>
+        <label>Colonia<input id="colonia" class="up"></label>
+        <label>Municipio<select id="mun"><option value="">Selecciona</option><option>GUADALAJARA</option><option>ZAPOPAN</option><option>SAN PEDRO TLAQUEPAQUE</option><option>TONALA</option><option>TLAJOMULCO DE ZUÑIGA</option><option>EL SALTO</option><option>OTRO</option></select></label>
+      </div>
+      <h3>Dirección escolar</h3>
+      <div class="g2">
+        <label>Nombre del director o directora<input id="director" class="up"></label>
+        <label>Teléfono a 10 dígitos<input id="tel" type="tel" inputmode="numeric" maxlength="10" placeholder="3300000000"></label>
+      </div>
+      <p><label class="chk"><input type="checkbox" id="wa"> Confirmo que este número tiene WhatsApp</label></p>
+      <div class="err" id="e1" role="alert"></div>
+      <div class="fnav"><span></span><button type="button" class="btn pri" data-go="2">Continuar</button></div>
+    </fieldset>
+    <fieldset id="f2" hidden>
+      <legend>2. Asistentes</legend>
+      <h3>Grupos por grado que recibirán el taller</h3>
+      <p class="hint" id="hgr"></p>
+      <div class="g3">
+        <label>1.º<input id="g1" type="number" min="0" inputmode="numeric" value="0"></label>
+        <label>2.º<input id="g2" type="number" min="0" inputmode="numeric" value="0"></label>
+        <label>3.º<input id="g3" type="number" min="0" inputmode="numeric" value="0"></label>
+        <label class="alta" hidden>4.º<input id="g4" type="number" min="0" inputmode="numeric" value="0"></label>
+        <label class="alta" hidden>5.º<input id="g5" type="number" min="0" inputmode="numeric" value="0"></label>
+        <label class="alta" hidden>6.º<input id="g6" type="number" min="0" inputmode="numeric" value="0"></label>
+      </div>
+      <h3>Niñas, niños y adolescentes</h3>
+      <div class="g2">
+        <label>Niñas<input id="ninas" type="number" min="0" inputmode="numeric" value="0"></label>
+        <label>Niños<input id="ninos" type="number" min="0" inputmode="numeric" value="0"></label>
+      </div>
+      <h3>Docentes presentes</h3>
+      <div class="g2">
+        <label>Mujeres de 18 a 59 años<input id="dm" type="number" min="0" inputmode="numeric" value="0"></label>
+        <label>Hombres de 18 a 59 años<input id="dh" type="number" min="0" inputmode="numeric" value="0"></label>
+        <label>Mujeres adultas mayores, 60 a 100 años<input id="am" type="number" min="0" inputmode="numeric" value="0"></label>
+        <label>Hombres adultos mayores, 60 a 100 años<input id="ah" type="number" min="0" inputmode="numeric" value="0"></label>
+      </div>
+      <h3>Madres y padres de familia</h3>
+      <p><label class="chk"><input type="checkbox" id="hayPadres"> Asistirán madres y padres de familia a la actividad</label></p>
+      <div class="g2" id="padresBox" hidden>
+        <label>Mujeres de 18 a 59 años<input id="pm" type="number" min="0" inputmode="numeric" value="0"></label>
+        <label>Hombres de 18 a 59 años<input id="ph" type="number" min="0" inputmode="numeric" value="0"></label>
+        <label>Mujeres adultas mayores, 60 a 100 años<input id="pam" type="number" min="0" inputmode="numeric" value="0"></label>
+        <label>Hombres adultos mayores, 60 a 100 años<input id="pah" type="number" min="0" inputmode="numeric" value="0"></label>
+      </div>
+      <div class="box info" id="sum2"></div>
+      <div class="err" id="e2" role="alert"></div>
+      <div class="fnav"><button type="button" class="btn" data-go="1">Regresar</button><button type="button" class="btn pri" data-go="3">Continuar</button></div>
+    </fieldset>
+    <fieldset id="f3" hidden>
+      <legend>3. Taller, fecha y hora</legend>
+      <div class="topts" id="topts"></div>
+      <div id="espera"></div>
+      <div id="calbox">
+        <h3 id="calTitle">Elige la fecha</h3>
+        <p class="hint" id="calHint"></p>
+        <div id="calReg"></div>
+        <div id="sel"></div>
+      </div>
+      <div class="err" id="e3" role="alert"></div>
+      <div class="fnav"><button type="button" class="btn" data-go="2">Regresar</button><button type="button" class="btn pri" data-go="4">Continuar</button></div>
+    </fieldset>
+    <fieldset id="f4" hidden>
+      <legend>4. Revisa y confirma</legend>
+      <div id="review"></div>
+      <p id="avisoP"><label class="chk"><input type="checkbox" id="acepto"> He leído y acepto el <a href="#aviso">aviso de privacidad</a></label></p>
+      <div class="err" id="e4" role="alert"></div>
+      <div class="fnav"><button type="button" class="btn" data-go="3">Regresar</button><button type="submit" class="btn pri" id="enviar">Enviar solicitud</button></div>
+    </fieldset>
+  </form>
+</div>
+</section>
+<!-- ===== FOLIO ===== -->
+<section class="view" id="v-folio" hidden>
+<div class="wrap folio" id="folioBox"></div>
+</section>
+<!-- ===== AVISO DE PRIVACIDAD ===== -->
+<section class="view" id="v-aviso" hidden>
+<article class="wrap aviso">
+  <p class="draft">Borrador para revisión del área jurídica y de la Unidad de Transparencia antes de publicarse. Los espacios sombreados deben completarse.</p>
+  <h1>Aviso de privacidad integral</h1>
+  <p>Registro de solicitudes de talleres de prevención en planteles de educación preescolar, primaria y CDC.</p>
+  <h2>Responsable del tratamiento</h2>
+  <p>La Comisaría de la Policía de Guadalajara, a través de la Dirección de Vinculación Ciudadana, Prevención Social y Atención a Víctimas, unidad de Prevención Estudiantil, con domicilio en <span class="blank">domicilio oficial</span>, es responsable del tratamiento de los datos personales que se recaban en este sitio.</p>
+  <h2>Datos personales que se recaban</h2>
+  <p>Del director o directora del plantel: nombre completo y número telefónico con WhatsApp.</p>
+  <p>Del plantel (datos institucionales, no personales): CCT, nivel educativo, tipo de escuela, número de escuela urbana o de CDC, nombre, turno, dirección, número de grupos por grado y cantidades totales de asistentes (niñas, niños y adolescentes, docentes y, en su caso, madres y padres de familia) por sexo y rango de edad.</p>
+  <p>No se recaban nombres, fotografías ni ningún otro dato que identifique en lo individual a niñas, niños, adolescentes, docentes, madres o padres de familia. Tampoco se recaban datos personales sensibles.</p>
+  <h2>Finalidades</h2>
+  <p>Los datos se usan para: registrar y agendar la visita; verificar que el plantel cumpla los criterios de atención (ubicación en Guadalajara y plazo de dos años entre talleres iguales); contactar al director o directora para confirmar, reagendar o cancelar la visita; administrar la lista de espera; y elaborar estadísticas e informes de actividades de la Dirección, siempre con cifras agregadas que no identifican a ninguna persona.</p>
+  <h2>Fundamento legal</h2>
+  <p>El tratamiento se realiza conforme a la Ley de Protección de Datos Personales en Posesión de Sujetos Obligados del Estado de Jalisco y sus Municipios, la Ley de Transparencia y Acceso a la Información Pública del Estado de Jalisco y sus Municipios y <span class="blank">reglamento municipal aplicable</span>.</p>
+  <h2>Transferencias</h2>
+  <p>Los datos personales no se transfieren a terceros, salvo las excepciones previstas en la ley o cuando lo requiera una autoridad competente mediante solicitud fundada y motivada.</p>
+  <h2>Conservación</h2>
+  <p>Los datos se conservan durante <span class="blank">plazo de conservación</span>, tiempo necesario para verificar el criterio de dos años entre talleres y para la integración de informes. Después se suprimen o se conservan únicamente como cifras estadísticas.</p>
+  <h2>Derechos ARCO</h2>
+  <p>Puedes solicitar el acceso, rectificación, cancelación u oposición al tratamiento de tus datos personales, así como revocar tu consentimiento, ante la Unidad de Transparencia del Ayuntamiento de Guadalajara, ubicada en <span class="blank">domicilio de la Unidad de Transparencia</span>, al correo <span class="blank">correo de la Unidad de Transparencia</span>, o mediante la Plataforma Nacional de Transparencia.</p>
+  <h2>Cambios a este aviso</h2>
+  <p>Cualquier cambio a este aviso se publicará en esta misma página.</p>
+  <h2>Consentimiento</h2>
+  <p>Al marcar la casilla de aceptación en el formulario de solicitud, otorgas tu consentimiento para el tratamiento de tus datos conforme a este aviso.</p>
+  <p class="hint">Fecha de última actualización: <span class="blank">fecha de publicación</span></p>
+  <p><a class="btn pri" href="#registro">Volver a la solicitud</a></p>
+</article>
+</section>
+<!-- ===== ACCESO ===== -->
+<section class="view" id="v-acceso" hidden>
+<div class="wrap login">
+  <h1>Acceso del personal</h1>
+  <form id="loginF" novalidate>
+    <label>Correo electrónico<input id="lmail" type="email" autocomplete="username" placeholder="admin1@ejemplo.mx"></label>
+    <label>Contraseña<input id="lpass" type="password" autocomplete="current-password"></label>
+    <p class="hint">Solo letras minúsculas y números, mínimo 8 caracteres. Cuentas de ejemplo: superadmin@ejemplo.mx y admin1@ejemplo.mx con cualquier contraseña válida.</p>
+    <div class="err" id="le" role="alert"></div>
+    <button class="btn pri" type="submit">Entrar</button>
+  </form>
+</div>
+</section>
+<!-- ===== AGENDA ===== -->
+<section class="view" id="v-agenda" hidden>
+<div class="wrap adm">
+  <div class="bar"><h1 style="margin:0">Agenda 2027</h1><a class="btn sm" href="#registro" id="btnEx">Registrar actividad</a></div>
+  <div class="counts" id="counts"></div>
+  <div class="legend" id="legend"></div>
+  <div class="cols">
+    <div><div id="calAg" class="big"></div></div>
+    <aside class="side"><h3 style="margin-top:0">Visitas del mes</h3><ul id="mesList"></ul></aside>
+  </div>
+</div>
+</section>
+<!-- ===== ESTADÍSTICAS ===== -->
+<section class="view" id="v-estadisticas" hidden>
+<div class="wrap adm">
+  <div class="bar"><h1 style="margin:0" id="estTitle">Estadísticas</h1><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri sm" type="button" id="pngAll">Descargar gráficas (imagen)</button><button class="btn sun sm" type="button" data-xl="est">Descargar en Excel</button></span></div>
+  <div class="filters">
+    <label>Desde<select id="desde"></select></label>
+    <label>Hasta<select id="hasta"></select></label>
+    <label class="chk" style="min-height:46px"><input type="checkbox" id="incEx"> Incluir exhibiciones realizadas</label>
+  </div>
+  <p class="hint">Cuenta solo visitas atendidas (casillas verdes) dentro del periodo. Cada visita cuenta por separado, aunque sea la misma escuela.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="charts" id="charts"></div>
+</div>
+</section>
+<!-- ===== FECHAS Y HORARIOS ===== -->
+<section class="view" id="v-fechas" hidden>
+<div class="wrap adm">
+  <h1>Fechas y horarios</h1>
+  <div class="box">
+    <h3 style="margin-top:0">Horario de atención</h3>
+    <p class="hint">Las escuelas eligen la hora de inicio cada 30 minutos entre el primer y el último horario.</p>
+    <div class="g2">
+      <label>Matutino, primer inicio<input type="time" id="hmi" step="1800"></label><label>Matutino, último inicio<input type="time" id="hmf" step="1800"></label>
+      <label>Vespertino, primer inicio<input type="time" id="hvi" step="1800"></label><label>Vespertino, último inicio<input type="time" id="hvf" step="1800"></label>
+      <label>Duración de cada visita, en minutos<input type="number" id="hdur" min="15" step="5"></label>
+    </div>
+    <p><button class="btn pri sm" type="button" id="saveH">Guardar horario</button></p>
+  </div>
+  <div class="box">
+    <h3 style="margin-top:0">Calendario escolar SEP</h3>
+    <p class="hint">Sube el calendario de la SEP en Excel con las columnas FECHA y MOTIVO. Cada fecha se marca como inactiva y su motivo queda visible solo para el personal. También puedes indicar un rango con las columnas DESDE, HASTA y MOTIVO.</p>
+    <div class="g2"><label>Archivo del calendario SEP<input type="file" id="sepFile" accept=".xlsx,.xls,.csv"></label></div>
+    <p><button class="btn sm" type="button" data-xl="plantillaSep">Descargar plantilla</button></p>
+    <p id="sepMsg" class="hint"></p>
+  </div>
+  <h3>Días elegibles</h3>
+  <p class="hint">Toca un día para activarlo, desactivarlo o escribir el motivo por el que está inactivo (por ejemplo, personal en capacitación). Fines de semana, festivos y vacaciones vienen inactivos por defecto con un calendario de ejemplo.</p>
+  <div class="legend"><span><i class="s-activa"></i>Activa</span><span><i class="s-inactiva"></i>Inactiva</span><span><i class="s-por_atender"></i>Con visita</span></div>
+  <div id="calF" class="big"></div>
+</div>
+</section>
+<!-- ===== SOLICITUDES ===== -->
+<section class="view" id="v-solicitudes" hidden>
+<div class="wrap adm">
+  <div class="bar"><h1 style="margin:0">Solicitudes</h1><button class="btn sun sm" type="button" data-xl="sol">Descargar en Excel</button></div>
+  <div class="g2" style="margin-bottom:14px">
+    <label>Buscar<input id="q" placeholder="Folio, escuela, CCT o director"></label>
+    <label>Estado<select id="fe"><option value="">Todos</option><option value="por_atender">Por atender</option><option value="atendida">Atendida</option><option value="reagendada">Reagendada</option><option value="cancelada">Cancelada</option><option value="exhibicion">Exhibición</option></select></label>
+  </div>
+  <div class="scroll"><table class="stack" id="tSol"></table></div>
+  <div class="bar" style="margin-top:32px"><h2 style="margin:0">Lista de espera</h2><button class="btn sun sm" type="button" data-xl="esp">Descargar en Excel</button></div>
+  <div class="scroll"><table class="stack" id="tEsp"></table></div>
+</div>
+</section>
+<!-- ===== HISTORIAL ===== -->
+<section class="view" id="v-historial" hidden>
+<div class="wrap adm">
+  <div class="bar"><h1 style="margin:0">Historial 2025–2026</h1><button class="btn sun sm" type="button" data-xl="his">Descargar en Excel</button></div>
+  <p class="hint">Escuelas atendidas en años anteriores. Se usa para revisar el criterio de dos años, taller por taller.</p>
+  <div class="box">
+    <label>Cargar archivo Excel (columnas CCT, ESCUELA, NIVEL, TURNO, TALLER, FECHA)<input type="file" id="hfile" accept=".xlsx,.xls,.csv"></label>
+    <p><button class="btn sm" type="button" data-xl="plantilla">Descargar plantilla</button></p>
+    <p id="hmsg" class="hint"></p>
+  </div>
+  <div class="scroll" style="margin-top:16px"><table class="stack" id="tHis"></table></div>
+</div>
+</section>
+<!-- ===== CATÁLOGO ===== -->
+<section class="view" id="v-catalogo" hidden>
+<div class="wrap adm">
+  <h1>Talleres y actividades</h1>
+  <p class="hint" id="catHint"></p>
+  <div id="catEd"></div>
+</div>
+</section>
+<!-- ===== ADMINISTRADORES (SUPER) ===== -->
+<section class="view" id="v-administradores" hidden>
+<div class="wrap adm">
+  <h1>Administradores</h1>
+  <form class="box" id="admF" novalidate>
+    <h3 style="margin-top:0">Dar de alta</h3>
+    <div class="g2"><label>Nombre<input id="anom" class="up"></label><label>Correo electrónico<input id="amail" type="email" placeholder="nombre1@ejemplo.mx"></label></div>
+    <p class="hint">El correo solo puede llevar letras minúsculas, números, punto y arroba.</p>
+    <div class="err" id="ae" role="alert"></div>
+    <button class="btn pri sm" type="submit">Autorizar alta</button>
+  </form>
+  <div class="scroll" style="margin-top:16px"><table class="stack" id="tAdm"></table></div>
+</div>
+</section>
+</main>
+<div id="ov" hidden><div id="pan" role="dialog" aria-modal="true" aria-label="Detalle del día" tabindex="-1"></div></div>
+<div id="toast" role="status"></div>
+<footer><div class="wrap">Prevención Estudiantil · Dirección de Vinculación Ciudadana, Prevención Social y Atención a Víctimas · <a href="#aviso" style="color:#fff">Aviso de privacidad</a></div></footer>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
