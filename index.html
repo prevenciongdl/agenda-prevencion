@@ -12,7 +12,7 @@
 </head>
 <body>
 <div id="proto"><div class="wrap">
-  <span><b>Sitio en desarrollo</b> · las solicitudes no se guardan y los folios no son válidos<span id="protoReal" hidden> · tu sesión es real, pero la agenda todavía muestra datos de ejemplo</span></span>
+  <span><b>Sitio en desarrollo</b> · las solicitudes no se guardan y los folios no son válidos<span id="protoReal" hidden> · tu sesión, los administradores y Fechas y horarios son reales; lo demás todavía muestra datos de ejemplo</span></span>
   <span class="roles" role="group" aria-label="Ver como">
     <button type="button" data-role="docente">Docente</button>
     <button type="button" data-role="admin">Administrador</button>
@@ -218,34 +218,7 @@
 </div>
 </section>
 <!-- ===== FECHAS Y HORARIOS ===== -->
-<section class="view" id="v-fechas" hidden>
-<div class="wrap adm">
-  <h1>Fechas y horarios</h1>
-  <div class="box">
-    <h3 style="margin-top:0">Horario de atención</h3>
-    <p class="hint">Las escuelas eligen la hora de inicio cada 30 minutos entre el primer y el último horario.</p>
-    <div class="g2">
-      <label>Matutino, primer inicio<input type="time" id="hmi" step="1800"></label><label>Matutino, último inicio<input type="time" id="hmf" step="1800"></label>
-      <label>Vespertino, primer inicio<input type="time" id="hvi" step="1800"></label><label>Vespertino, último inicio<input type="time" id="hvf" step="1800"></label>
-      <label>Duración de cada visita, en minutos<input type="number" id="hdur" min="15" step="5"></label>
-    </div>
-    <p><button class="btn pri sm" type="button" id="saveH">Guardar horario</button></p>
-  </div>
-  <div class="box">
-    <h3 style="margin-top:0">Calendario escolar SEP</h3>
-    <p class="hint">Sube el PDF que publica la SEP: el sistema reconoce los días sin alumnos y te los muestra para que los revises antes de aplicarlos. Cada fecha se marca como inactiva y su motivo queda visible solo para el personal.</p>
-    <p class="hint">Si el PDF no se reconoce, usa un Excel con las columnas FECHA y MOTIVO, o DESDE, HASTA y MOTIVO para un rango.</p>
-    <div class="g2"><label>Archivo del calendario SEP<input type="file" id="sepFile" accept=".pdf,.xlsx,.xls,.csv"></label></div>
-    <p><button class="btn sm" type="button" data-xl="plantillaSep">Descargar plantilla de Excel</button></p>
-    <p id="sepMsg" class="hint" role="status"></p>
-    <div id="sepRev" tabindex="-1" hidden></div>
-  </div>
-  <h3>Días elegibles</h3>
-  <p class="hint">Toca un día para activarlo, desactivarlo o escribir el motivo por el que está inactivo (por ejemplo, personal en capacitación). Fines de semana, festivos y vacaciones vienen inactivos por defecto con un calendario de ejemplo.</p>
-  <div class="legend"><span><i class="s-activa"></i>Activa</span><span><i class="s-inactiva"></i>Inactiva</span><span><i class="s-por_atender"></i>Con visita</span></div>
-  <div id="calF" class="big"></div>
-</div>
-</section>
+<section class="view" id="v-fechas" hidden></section>
 <!-- ===== SOLICITUDES ===== -->
 <section class="view" id="v-solicitudes" hidden>
 <div class="wrap adm">

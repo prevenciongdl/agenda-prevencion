@@ -10,6 +10,7 @@ import { sesion } from './compartido/sesion'
 const SECCIONES: Record<string, ComponentType> = {
   acceso: lazy(() => import('./modulos/acceso/Acceso')),
   contrasena: lazy(() => import('./modulos/acceso/CambiarContrasena')),
+  fechas: lazy(() => import('./modulos/fechas/Fechas')),
   administradores: lazy(() => import('./modulos/administradores/Administradores')),
 }
 

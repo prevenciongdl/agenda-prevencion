@@ -1,14 +1,12 @@
 // PROTOTIPO: se vacía por bloques conforme cada sección pasa a src/modulos. No agregar funciones nuevas aquí.
 import { avisar as toast } from '../compartido/avisar'
+import { descargarExcel } from '../compartido/excel'
 import { fechaCorta as fC } from '../compartido/fechas'
 import { navegar as go, seccion } from '../compartido/navegacion'
 import { restaurarSesion, salir, sesion } from '../compartido/sesion'
 import { normalizar as norm } from '../compartido/texto'
-import { leerPdf, periodos } from '../modulos/fechas/lector-sep.js'
 
-// El acceso y los administradores ya usan Supabase (personal.js).
-// Lo demás: datos de ejemplo en memoria, sin base de datos.
-// Se reemplazará por Supabase en la etapa 3 y por componentes de React en la etapa 4.
+// Todo lo de este archivo usa datos de ejemplo en memoria, sin base de datos.
 
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})
 
@@ -150,7 +148,7 @@ const pad4=n=>String(n).padStart(4,'0');
 const nextFolio=p=>p+pad4(Math.max(0,...[...state.citas,...state.espera].map(c=>c.folio).filter(f=>f.startsWith(p)).map(f=>+f.slice(-4)))+1);
 
 /* Calendario */
-const calM={reg:0,ag:0,f:0};
+const calM={reg:0,ag:0};
 function calHTML(key,mode,o={}){
   const m=calM[key],first=new Date(2027,m,1),n=new Date(2027,m+1,0).getDate(),off=(first.getDay()+6)%7;
   let h=`<div class="calnav"><button type="button" data-nav="-1" aria-label="Mes anterior" ${m===0?'disabled':''}>‹</button><b>${MES[m]} 2027</b><button type="button" data-nav="1" aria-label="Mes siguiente" ${m===11?'disabled':''}>›</button></div><div class="cal"><div class="wk">${['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].map(x=>`<span>${x}</span>`).join('')}</div><div class="grid">`;
@@ -161,11 +159,11 @@ function calHTML(key,mode,o={}){
       const sel=o.sel.includes(k);
       h+=avail(k,o.turno,o.flex)||sel?`<button type="button" class="day ok${sel?' sel':''}" data-k="${k}" aria-pressed="${sel}" aria-label="${fL(k)}">${d}</button>`:`<span class="day off" aria-hidden="true">${d}</span>`;
     }else{
-      const s=adminState(k),c=shownCita(k),lock=mode==='fechas'&&!['activa','inactiva'].includes(s);
+      const s=adminState(k),c=shownCita(k);
       let lab='';
-      if(c&&mode==='admin')lab=`${esc(c.hora)} · ${esc(tal(c.tallerId)?.corto||'')} · ${esc(c.esc.nombre)}`;
+      if(c)lab=`${esc(c.hora)} · ${esc(tal(c.tallerId)?.corto||'')} · ${esc(c.esc.nombre)}`;
       else if(s==='inactiva'&&![0,6].includes(pd(k).getDay()))lab=esc(motivo(k));
-      h+=`<button type="button" class="day s-${s}${lock?' lock':''}" data-k="${k}" aria-label="${fL(k)}: ${ST[s]}"><span>${d}</span>${lab?`<i>${lab}</i>`:''}</button>`;
+      h+=`<button type="button" class="day s-${s}" data-k="${k}" aria-label="${fL(k)}: ${ST[s]}"><span>${d}</span>${lab?`<i>${lab}</i>`:''}</button>`;
     }
   }
   return h+'</div></div>';
@@ -180,7 +178,7 @@ const PUB=['inicio','registro','aviso','folio','acceso'],ADM=['agenda','estadist
 let curView='inicio';
 function renderNav(v){
   const L=state.role==='docente'?[['inicio','Talleres'],['registro','Solicitar visita'],['aviso','Aviso de privacidad'],['acceso','Acceso del personal']]
-   :[['agenda','Agenda'],['estadisticas','Estadísticas'],['fechas','Fechas y horarios'],['solicitudes','Solicitudes'],['historial','Historial'],['catalogo','Talleres'],...(state.real?.rol==='super'?[['administradores','Administradores']]:[]),['inicio','Sitio público']];
+   :[['agenda','Agenda'],['estadisticas','Estadísticas'],...(state.real?[['fechas','Fechas y horarios']]:[]),['solicitudes','Solicitudes'],['historial','Historial'],['catalogo','Talleres'],...(state.real?.rol==='super'?[['administradores','Administradores']]:[]),['inicio','Sitio público']];
   $('#nav').innerHTML=L.map(([h,t])=>`<a href="#${h}"${h===v?' aria-current="page"':''}>${t}</a>`).join('')+(state.real?`<a href="#contrasena"${v==='contrasena'?' aria-current="page"':''}>Contraseña</a>`:'')+(isAdm()?'<button type="button" class="xl" data-xl="todo">Descargar todo en Excel</button><button type="button" id="salir">Salir</button>':'');
   $('#proto .roles').hidden=!!state.real;$('#protoReal').hidden=!state.real;
   $$('#proto [data-role]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===state.role));
@@ -193,6 +191,7 @@ function route(){
   if(v==='acceso'&&state.real)v='agenda';
   if(state.real?.debeCambiar&&(v==='registro'||!PUB.includes(v)))v='contrasena';
   if(ADM.includes(v)&&!isAdm())v='acceso';
+  if(v==='fechas'&&!state.real)v='agenda';
   if(SUP.includes(v)&&state.real?.rol!=='super')v=isAdm()?'agenda':'acceso';
   if(v==='folio'&&!$('#folioBox').innerHTML)v='inicio';
   curView=v;seccion.poner(v);
@@ -454,7 +453,7 @@ $('#pan').addEventListener('click',e=>{
   if(a==='motivo'){const v=$('#motivo').value.trim();if(v)state.motivos[k]={texto:v,por:quien(),cuando:stamp()};else delete state.motivos[k];done('Motivo guardado')}
   if(a==='ex'){closeDay();startPersonal(k)}
 });
-function done(t){save();toast(t);renderDay();if(curView==='agenda')R.agenda();if(curView==='fechas')renderF()}
+function done(t){save();toast(t);renderDay();if(curView==='agenda')R.agenda();}
 
 /* ===== Estadísticas ===== */
 const SEL={desde:0,hasta:1,inc:false};
@@ -548,63 +547,11 @@ async function png(name,{kpis,charts}){
   descargar(name,blob);toast('Imagen lista');
 }
 
-/* ===== Fechas ===== */
-R.fechas=()=>{const h=state.horario;F('hmi').value=h.mi;F('hmf').value=h.mf;F('hvi').value=h.vi;F('hvf').value=h.vf;F('hdur').value=h.dur;const d=pd(state.hoy);if(!R.fechas.init){calM.f=d.getFullYear()<2027?0:d.getMonth();R.fechas.init=1}renderF()};
-const renderF=()=>{$('#calF').innerHTML=calHTML('f','fechas')};
-wireCal($('#calF'),'f',renderF,openDay);
-$('#saveH').addEventListener('click',()=>{const v=['hmi','hmf','hvi','hvf'].map(i=>F(i).value),du=parseInt(F('hdur').value,10);if(v.some(x=>!x)||v[0]>v[1]||v[2]>v[3]||v.some(x=>toMin(x)%30)||!(du>0)){toast('Revisa los horarios: en múltiplos de 30 minutos y cada primer inicio antes del último.');return}[state.horario.mi,state.horario.mf,state.horario.vi,state.horario.vf]=v;state.horario.dur=du;save();toast('Horario guardado')});
+/* ===== Lectura de Excel (historial) ===== */
 const parseFecha=fe=>{if(typeof fe==='number'){const p=XLSX.SSF.parse_date_code(fe);return ymd(new Date(p.y,p.m-1,p.d))}const s=String(fe).trim();let m;if(m=s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/))return `${m[3]}-${pad(m[2])}-${pad(m[1])}`;if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;return ''};
 const getter=r=>key=>{const kk=Object.keys(r).find(x=>norm(x).replace(/\s+/g,'')===key);return kk?r[kk]:''};
 /* raw: en un CSV deja las fechas como texto; si no, 04/10 se leería como 10 de abril */
 async function readXl(f){const wb=XLSX.read(await f.arrayBuffer(),{raw:true});return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''})}
-const desactivar=(k,t)=>{state.over[k]='inactiva';state.motivos[k]={texto:norm(t||'CALENDARIO SEP'),por:quien(),cuando:stamp()}};
-/* PDF de la SEP: primero se revisa y después se aplica */
-let sep=null;
-const cerrarSep=()=>{sep=null;$('#sepRev').hidden=true;$('#sepRev').innerHTML=''};
-const contarSep=()=>{const n=$$('#sepRev [data-p]:checked').reduce((s,c)=>s+sep.lista[+c.dataset.p].dias.length,0),b=$('#sepOk');b.disabled=!n;b.textContent=`Marcar ${n} ${n===1?'día como inactivo':'días como inactivos'}`};
-async function revisarPdf(f){
-  cerrarSep();$('#sepMsg').textContent='Leyendo el calendario…';
-  const r=await leerPdf(f);
-  if(!r.ok){$('#sepMsg').textContent=r.error+' Puedes cargar las fechas con la plantilla de Excel.';return}
-  const lista=periodos(r.dias.filter(d=>d.fecha.startsWith('2027-')));
-  $('#sepMsg').textContent='';
-  if(!lista.length){$('#sepMsg').textContent=`El archivo es del ciclo ${r.ciclo} y no tiene fechas de 2027, que es el año de esta agenda.`;return}
-  sep={...r,lista};
-  const conVisita=lista.flatMap(p=>p.dias).filter(activeCita);
-  $('#sepRev').innerHTML=`<h4 style="margin:0 0 6px">Revisa las fechas del ciclo ${esc(r.ciclo)}</h4>
-    <p>Se contaron <b>${r.clases} días de clases</b> en todo el ciclo. Compáralos con el número que aparece en el título del PDF: si no coincide, revisa las fechas una por una.</p>
-    ${r.dudosos.length?`<p class="err">No se reconoció el color de estos días; revísalos en el PDF y márcalos a mano si hace falta: ${r.dudosos.map(fC).join(', ')}.</p>`:''}
-    ${conVisita.length?`<p class="err">Ya hay visitas agendadas en: ${conVisita.map(fC).join(', ')}. Si los marcas como inactivos, la visita no se cancela; tendrás que reagendarla.</p>`:''}
-    <p class="hint">Solo se muestran las fechas de 2027, sin sábados ni domingos. Quita la marca de las que no quieras aplicar.</p>
-    <div class="sepL">${lista.map((p,i)=>`<label><input type="checkbox" data-p="${i}" checked><span><b>${p.desde===p.hasta?fC(p.desde):`${fC(p.desde)} al ${fC(p.hasta)}`}</b><br>${esc(p.motivo)}${p.dias.length>1?` · ${p.dias.length} días`:''}</span></label>`).join('')}</div>
-    <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri sm" type="button" id="sepOk"></button><button class="btn sm" type="button" id="sepNo">Cancelar</button></p>`;
-  $('#sepRev').hidden=false;contarSep();$('#sepRev').focus();
-}
-$('#sepRev').addEventListener('change',contarSep);
-$('#sepRev').addEventListener('click',e=>{
-  if(e.target.id==='sepNo'){cerrarSep();$('#sepMsg').textContent='No se aplicó ningún cambio.'}
-  if(e.target.id!=='sepOk')return;
-  /* El calendario real sustituye a los días de ejemplo de ese periodo */
-  for(const k in INH)if(k>=sep.desde&&k<=sep.hasta&&INH[k].includes('(EJEMPLO)'))delete INH[k];
-  let n=0;$$('#sepRev [data-p]:checked').forEach(c=>{const p=sep.lista[+c.dataset.p];p.dias.forEach(k=>{desactivar(k,p.motivo);n++})});
-  cerrarSep();save();renderF();$('#sepMsg').textContent=`Se marcaron ${n} ${n===1?'día como inactivo':'días como inactivos'}.`;
-});
-$('#sepFile').addEventListener('change',async e=>{
-  const f=e.target.files[0];if(!f)return;
-  if(/\.pdf$/i.test(f.name)||f.type==='application/pdf'){await revisarPdf(f);e.target.value='';return}
-  cerrarSep();
-  if(!await cargarXlsx()){$('#sepMsg').textContent='No se pudo cargar la herramienta de Excel. Revisa tu conexión e intenta de nuevo.';return}
-  try{
-    const rows=await readXl(f);let n=0,bad=0;
-    const mark=(k,t)=>{if(!k.startsWith('2027-'))return;desactivar(k,t);n++};
-    rows.forEach(r=>{const g=getter(r),mo=String(g('MOTIVO'));const a=parseFecha(g('FECHA'))||parseFecha(g('DESDE')),b=parseFecha(g('HASTA'))||a;if(!a){bad++;return}for(let d=pd(a);d<=pd(b);d.setDate(d.getDate()+1))mark(ymd(d),mo)});
-    const ocup=Object.keys(state.motivos).filter(k=>activeCita(k)&&state.over[k]==='inactiva').length;
-    $('#sepMsg').textContent=`Se desactivaron ${n} días${bad?` y se omitieron ${bad} filas sin fecha`:''}.${ocup?` Atención: ${ocup} días desactivados ya tenían una visita agendada; revísalos en la agenda.`:''}`;
-    save();renderF();
-  }catch(err){$('#sepMsg').textContent='No se pudo leer el archivo. Revisa que tenga las columnas FECHA y MOTIVO.'}
-  e.target.value='';
-});
-
 /* ===== Solicitudes ===== */
 R.solicitudes=()=>{renderSol();renderEsp()};
 function renderSol(){
@@ -655,24 +602,19 @@ const rowsHis=()=>state.historial.map(h=>({CCT:h.cct,ESCUELA:h.escuela,NIVEL:h.n
 const rowsFechas=()=>{const r=[];for(let d=new Date(2027,0,1);d.getFullYear()===2027;d.setDate(d.getDate()+1)){const k=ymd(d),c=shownCita(k);r.push({FECHA:fC(k),DIA:DIA[d.getDay()].toUpperCase(),ESTADO:ST[adminState(k)].toUpperCase(),'MOTIVO INACTIVA':motivo(k),'MOTIVO EDITADO POR':state.motivos[k]?.por||'',FOLIO:c?.folio||'',HORA:c?.hora||'',ESCUELA:c?.esc.nombre||''})}return r};
 const rowsEst=()=>{const D=estData(),o={};const T=D.T;o.Resumen=[{PERIODO:`${MES[SEL.desde]} - ${MES[SEL.hasta]} 2027`,'VISITAS ATENDIDAS':T.visitas,ESCUELAS:T.escuelas,'NIÑAS':T.ninas,'NIÑOS':T.ninos,'DOCENTES MUJERES (18-59)':T.dm,'DOCENTES HOMBRES (18-59)':T.dh,'DOCENTES MUJERES (60-100)':T.am,'DOCENTES HOMBRES (60-100)':T.ah,'MADRES (18-59)':T.pm,'PADRES (18-59)':T.ph,'MADRES (60-100)':T.pam,'PADRES (60-100)':T.pah}];const t=(rows,a,b)=>rows.map(([x,y])=>({[a]:x,[b]:y}));o.Colonias=t(D.colV,'COLONIA','VISITAS ATENDIDAS');o['Solicitudes por colonia']=t(D.solCol,'COLONIA','SOLICITUDES');o.Talleres=t(D.talV,'TALLER','VISITAS ATENDIDAS');o['Asistentes por mes']=t(D.meses,'MES','NIÑAS, NIÑOS Y ADOLESCENTES');return o};
 async function xl(kind){
-  if(!await cargarXlsx()){toast('No se pudo cargar la herramienta de Excel. Revisa tu conexión e intenta de nuevo.');return}
-  let admins=null;
+  let admins=null,fechas=null;
   const H2={
     sol:()=>['solicitudes_talleres.xlsx',{Solicitudes:rowsSol(),'Bitacora de cambios':rowsLog()}],
     esp:()=>['lista_de_espera.xlsx',{'Lista de espera':rowsEsp()}],
     his:()=>['historial_2025_2026.xlsx',{Historial:rowsHis()}],
     est:()=>['estadisticas_talleres.xlsx',rowsEst()],
     plantilla:()=>['plantilla_historial.xlsx',{Historial:[{CCT:'14EPR0000X',ESCUELA:'NOMBRE DE LA ESCUELA',NIVEL:'PRIMARIA',TURNO:'MATUTINO',TALLER:'TEATRINO',FECHA:'15/03/2026'}]}],
-    plantillaSep:()=>['plantilla_calendario_sep.xlsx',{Calendario:[{FECHA:'16/09/2027',DESDE:'',HASTA:'',MOTIVO:'DIA FESTIVO: INDEPENDENCIA'},{FECHA:'',DESDE:'12/07/2027',HASTA:'27/08/2027',MOTIVO:'VACACIONES DE VERANO'}]}],
-    todo:()=>['agenda_talleres_completa.xlsx',{Solicitudes:rowsSol(),'Bitacora de cambios':rowsLog(),'Lista de espera':rowsEsp(),Historial:rowsHis(),'Fechas 2027':rowsFechas(),...Object.fromEntries(Object.entries(rowsEst()).map(([k,v])=>['Est. '+k,v])),Talleres:state.talleres.map(t=>({NOMBRE:t.nombre,CORTO:t.corto,DURACION:t.dur,DESCRIPCION:t.desc,ESTADO:t.activo?'HABILITADO':'DESHABILITADO',VISIBLE_PARA:t.admin?'SOLO PERSONAL':'ESCUELAS Y PERSONAL'})),Horarios:[{TURNO:'MATUTINO',DIAS:'MARTES A JUEVES',INICIOS:slots('MATUTINO').join(', '),'DURACION (MIN)':state.horario.dur},{TURNO:'VESPERTINO',DIAS:'LUNES Y VIERNES',INICIOS:slots('VESPERTINO').join(', '),'DURACION (MIN)':state.horario.dur}],...(admins&&{Administradores:admins.map(a=>({NOMBRE:a.nombre,CORREO:a.correo,ROL:a.esSuper?'SUPER ADMINISTRADOR':'ADMINISTRADOR',ESTADO:a.activo?'ACTIVO':'BAJA',ALTA:fC(a.alta)}))})}]
+    todo:()=>['agenda_talleres_completa.xlsx',{Solicitudes:rowsSol(),'Bitacora de cambios':rowsLog(),'Lista de espera':rowsEsp(),Historial:rowsHis(),'Fechas 2027':fechas?.dias||rowsFechas(),...Object.fromEntries(Object.entries(rowsEst()).map(([k,v])=>['Est. '+k,v])),Talleres:state.talleres.map(t=>({NOMBRE:t.nombre,CORTO:t.corto,DURACION:t.dur,DESCRIPCION:t.desc,ESTADO:t.activo?'HABILITADO':'DESHABILITADO',VISIBLE_PARA:t.admin?'SOLO PERSONAL':'ESCUELAS Y PERSONAL'})),Horarios:fechas?.horario||[{TURNO:'MATUTINO',DIAS:'MARTES A JUEVES',INICIOS:slots('MATUTINO').join(', '),'DURACION (MIN)':state.horario.dur},{TURNO:'VESPERTINO',DIAS:'LUNES Y VIERNES',INICIOS:slots('VESPERTINO').join(', '),'DURACION (MIN)':state.horario.dur}],...(admins&&{Administradores:admins.map(a=>({NOMBRE:a.nombre,CORREO:a.correo,ROL:a.esSuper?'SUPER ADMINISTRADOR':'ADMINISTRADOR',ESTADO:a.activo?'ACTIVO':'BAJA',ALTA:fC(a.alta)}))})}]
   }[kind];
   if(!H2)return;
-  if(kind==='todo'&&state.real){try{admins=await (await import('../modulos/administradores/datos')).listarAdministradores()}catch{toast('No se pudo leer la lista de administradores. Intenta de nuevo.');return}}
-  const [name,sheets]=H2();
-  const wb=XLSX.utils.book_new();
-  for(const[n,rows]of Object.entries(sheets))XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows.length?rows:[{SIN_DATOS:''}]),n.slice(0,31));
-  const buf=XLSX.write(wb,{type:'array',bookType:'xlsx'});
-  descargar(name,new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));toast('Archivo de Excel listo');
+  if(kind==='todo'&&state.real){try{const [A,D,G]=await Promise.all([import('../modulos/administradores/datos'),import('../modulos/fechas/datos'),import('../modulos/fechas/reglas')]),[l,c]=await Promise.all([A.listarAdministradores(),D.leerCalendario()]);admins=l;fechas={dias:G.filasDeFechas(c),horario:G.filasDeHorario(c)}}catch{toast('No se pudo leer la información. Revisa tu conexión e intenta de nuevo.');return}}
+  const [name,sheets]=H2(),r=await descargarExcel(name,sheets);
+  toast(r.ok?'Archivo de Excel listo':r.errores.join(' '));
 }
 
 /* Fecha simulada */
