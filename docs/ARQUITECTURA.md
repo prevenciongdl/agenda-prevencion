@@ -2,15 +2,7 @@
 
 [Volver al plan](PLAN_DE_DESARROLLO.md) · [Reglas del sistema](REGLAS_DEL_SISTEMA.md) · [Base de datos](BASE_DE_DATOS.md)
 
-**Estado: aprobada el 21/12/2026.** Las decisiones **A1** a **A5** están [al final](#decisiones-aprobadas). La base ya está construida; el avance de cada bloque está en la [etapa 3](etapas/ETAPA_3_CONEXION.md).
-
-## Punto de partida
-
-| Parte | Cómo está | Qué se hace |
-|---|---|---|
-| Base de datos (`supabase/`) | Ordenada, con permisos y pruebas | Se conserva |
-| Código nuevo (`src/modulos`, `src/compartido`) | Sigue las reglas de este documento | Crece con cada bloque |
-| Prototipo (`src/prototipo/prototipo.js`) | Pantallas, reglas y datos de ejemplo mezclados | Se vacía por bloques hasta borrarlo |
+**Estado: aprobada el 21/12/2026.** Las decisiones **A1** a **A5** están [al final](#decisiones-aprobadas). Los cinco bloques están terminados; su detalle está en la [etapa 3](etapas/ETAPA_3_CONEXION.md).
 
 ## Principios
 
@@ -54,9 +46,10 @@ Se organiza **por función**, no por tipo de archivo: todo lo de la agenda está
 ```
 src/
 ├── main.tsx               Arranque
-├── App.tsx                Secciones de React. Al final, también el menú y los permisos por rol
+├── App.tsx                Encabezado, secciones y pie de página
+├── Menu.tsx               Menú según quién entró, y salir
+├── secciones.ts           Quién puede abrir cada sección
 ├── descargas.ts           "Descargar todo en Excel": junta los datos de varios módulos
-├── prototipo/             Lo que falta por mudar; no se le agrega nada
 ├── modulos/
 │   ├── acceso/            Entrar, salir y cambiar contraseña
 │   ├── administradores/
@@ -66,10 +59,12 @@ src/
 │   ├── informacion/       Estadísticas, con sus gráficas en imagen, e historial
 │   ├── inicio/            Página pública
 │   ├── registro/          Formulario de docentes y del personal, y folio
-│   └── talleres/
+│   └── talleres/          Textos, imagen, duración y habilitar o deshabilitar
 ├── compartido/
 │   ├── componentes/       Calendario, panel lateral, errores
 │   ├── supabase.ts        Conexión única
+│   ├── navegacion.ts      Abrir una sección desde el código
+│   ├── almacen.ts         Datos pequeños que comparten varias pantallas
 │   ├── consultas.ts       Llamar funciones de la base y leer listas completas
 │   ├── calendario.ts      Días, horarios y visitas; lo usan la agenda y las fechas
 │   ├── catalogo.ts        Todos los talleres, para el personal
@@ -110,7 +105,7 @@ No se crean archivos `index.ts` que solo reexportan: se importa directo del arch
 | Para | Herramienta | Estado |
 |---|---|---|
 | Construir la página | Vite | En uso |
-| Pantallas | React, con `HashRouter` | Acordado |
+| Pantallas | React, con `HashRouter` de React Router | En uso |
 | Revisar errores al escribir | TypeScript | **A2** |
 | Datos y acceso | `supabase-js` | En uso |
 | Cargar y actualizar datos en pantalla | TanStack Query | **A5** |
@@ -136,7 +131,7 @@ No se crean archivos `index.ts` que solo reexportan: se importa directo del arch
 | Tipo de dato | Dónde |
 |---|---|
 | Lo que viene de Supabase | TanStack Query. No se copia a otro lugar |
-| Sesión y rol | `compartido/sesion.ts`. Mientras exista el prototipo, los dos leen de ahí |
+| Sesión y rol | `compartido/sesion.ts` |
 | Sección abierta | La dirección (`#/agenda`) |
 | Filtros y ventanas abiertas | El componente que los usa, o el más cercano que los comparte |
 | Formulario de registro por pasos | Un solo `useReducer`, para que avanzar y regresar no pierda datos |
@@ -216,9 +211,9 @@ Cada falla corregida deja una prueba que evita que regrese.
 
 **Un bloque está terminado cuando** guarda y lee de Supabase, se ve como en `mocks/`, sus reglas tienen prueba, sus tablas se pueden descargar en Excel, y se borró su código anterior y sus datos de ejemplo.
 
-## Cómo pasar de lo actual a esto
+## Cómo se pasó del prototipo a esto
 
-Mientras dure el cambio conviven las dos partes: cada componente se monta en su contenedor (`#v-fechas`, `#v-agenda`) y el resto sigue en `prototipo.js`. React admite esta forma gradual. Con la decisión A1, cada bloque se pasa a React y se conecta al mismo tiempo:
+Con la decisión A1, cada bloque pasó a React y se conectó al mismo tiempo. El prototipo se fue vaciando hasta borrarlo; `mocks/` se conserva como referencia:
 
 | Bloque | Incluye |
 |---|---|
@@ -228,8 +223,6 @@ Mientras dure el cambio conviven las dos partes: cada componente se monta en su 
 | 3. Agenda | Panel del día, registro del personal, solicitudes y lista de espera |
 | 4. Información | Estadísticas, historial y descargas |
 | 5. Cierre | Edición de talleres, aviso, `HashRouter` y borrar `src/prototipo`, la franja de prueba y los datos de ejemplo |
-
-**Riesgo principal:** entre los bloques 1 y 3, unas secciones mostrarán datos reales y otras de ejemplo. Cada sección de ejemplo llevará un aviso visible, y el enlace no se difunde hasta la etapa 6.
 
 ## Decisiones aprobadas
 

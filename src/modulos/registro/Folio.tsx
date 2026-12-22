@@ -32,12 +32,12 @@ export function Folio({ envio, borrador: b, taller }: Datos) {
       <p style={{ marginTop: 20, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
         {b.personal ? (
           <>
-            <a className="btn pri" href="#agenda" onClick={() => iniciar(true)}>Volver a la agenda</a>
+            <a className="btn pri" href="#/agenda" onClick={() => iniciar(true)}>Volver a la agenda</a>
             <button className="btn" type="button" onClick={() => { iniciar(true); registrarActividad() }}>Registrar otra actividad</button>
           </>
         ) : (
           <>
-            <a className="btn pri" href="#inicio" onClick={() => iniciar()}>Volver al inicio</a>
+            <a className="btn pri" href="#/inicio" onClick={() => iniciar()}>Volver al inicio</a>
             <button className="btn" type="button" onClick={() => iniciar()}>Hacer otra solicitud</button>
           </>
         )}

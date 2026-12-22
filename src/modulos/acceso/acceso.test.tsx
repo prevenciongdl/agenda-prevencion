@@ -26,7 +26,7 @@ test('entra con el correo en minúsculas y abre la agenda', async () => {
   render(<Acceso />)
   await llenar(' Ana1@Prueba.mx', 'x')
   expect(datos.entrar).toHaveBeenCalledWith('ana1@prueba.mx', 'x')
-  expect(location.hash).toBe('#agenda')
+  expect(location.hash).toBe('#/agenda')
 })
 test('muestra el rechazo y permite intentar de nuevo', async () => {
   vi.mocked(datos.entrar).mockResolvedValue({ ok: false, errores: ['El correo o la contraseña no son correctos.'] })
@@ -55,5 +55,5 @@ test('cambiar contraseña: revisa las reglas, avisa de la temporal y guarda', as
   expect(datos.cambiarContrasena).not.toHaveBeenCalled()
   await userEvent.clear(b); await userEvent.type(b, 'abcd1234'); await userEvent.click(guardar)
   expect(datos.cambiarContrasena).toHaveBeenCalledWith('abcd1234')
-  expect(location.hash).toBe('#agenda')
+  expect(location.hash).toBe('#/agenda')
 })

@@ -12,7 +12,7 @@ export function PasoConfirmar({ b, taller, situacion, verificar, intento, alVeri
   return (
     <>
       <div className="box"><dl className="rev">{resumen(b, taller, situacion, quien).map(([titulo, valor]) => <div key={titulo}><dt>{titulo}</dt><dd>{valor}</dd></div>)}</dl></div>
-      {!b.personal && <p><label className="chk"><input type="checkbox" checked={b.aviso} onChange={(e) => cambiar({ aviso: e.target.checked })} /> <span>He leído y acepto el <a href="#aviso">aviso de privacidad</a></span></label></p>}
+      {!b.personal && <p><label className="chk"><input type="checkbox" checked={b.aviso} onChange={(e) => cambiar({ aviso: e.target.checked })} /> <span>He leído y acepto el <a href="#/aviso">aviso de privacidad</a></span></label></p>}
       {verificar && <Verificacion key={intento} alObtener={alVerificar} />}
     </>
   )

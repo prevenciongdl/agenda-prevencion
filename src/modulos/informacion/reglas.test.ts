@@ -2,7 +2,7 @@ import { expect, test } from 'vitest'
 import type { Visita } from '../../compartido/calendario'
 import { avisosDeCarga, calcular, filasDeHistorial, filasParaCargar, graficas, hojasDeEstadisticas, indicadores, mesesEntre, nombrePeriodo, repiteDesde, resumenDeCarga, tituloDe } from './reglas'
 
-const taller = (id: string, corto: string) => ({ id, nombre: 'Nombre', corto, descripcion: '', duracion: 60, imagen: '', soloPersonal: false, activo: true })
+const taller = (id: string, corto: string) => ({ id, nombre: 'Nombre', corto, descripcion: '', duracion: 60, imagen: '', soloPersonal: false, activo: true, archivo: null })
 const talleres = [taller('teatrino', 'Teatrino'), taller('pasi', 'PASI'), taller('marcha', 'Marcha')]
 const visita = (o: Partial<Visita>) => ({
   fecha: '2027-01-12', estado: 'atendida', ya_paso: true, taller_id: 'teatrino', cct: 'A', colonia: 'ANALCO', nivel: 'PRIMARIA', tipo_escuela: 'FEDERAL', turno: 'MATUTINO', ninas: 10, ninos: 5,

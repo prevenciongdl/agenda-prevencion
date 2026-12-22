@@ -12,7 +12,7 @@ export function PanelDia({ fecha, calendario, alCerrar }: Props) {
     <Panel titulo={fechaLarga(fecha)} alCerrar={alCerrar}>
       <p><span className={`pill s-${estado}`}>{ESTADOS[estado]}</span></p>
       {tieneVisita(calendario, fecha)
-        ? <p>Este día tiene una visita. Para cambiarlo, primero reagéndala o cancélala en la <a href="#agenda">agenda</a>.</p>
+        ? <p>Este día tiene una visita. Para cambiarlo, primero reagéndala o cancélala en la <a href="#/agenda">agenda</a>.</p>
         : <DiaSinVisita fecha={fecha} calendario={calendario} />}
     </Panel>
   )

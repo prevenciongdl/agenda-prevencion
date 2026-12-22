@@ -11,13 +11,16 @@ Anterior: [Etapa 2](ETAPA_2_BASE_DE_DATOS.md) · [Volver al plan](../PLAN_DE_DES
 - [x] **2. Parte pública:** talleres, horarios y fechas reales en la página, formulario, folio y `enviar_solicitud` con protección anti-robots. Las solicitudes siguen cerradas; lo que falta está en "Abrir las solicitudes en línea"
 - [x] **3. Agenda:** panel del día con el botón "Registrar actividad este día" (también en Fechas), notas, reagendar, cancelar, registro del personal, solicitudes y lista de espera
 - [x] **4. Información:** estadísticas con descarga a Excel e imagen, carga y consulta del historial, y "Descargar todo" con las estadísticas
-- [ ] **5. Cierre:** edición de talleres (incluye la duración de cada uno), aviso, `HashRouter`, y borrar `src/prototipo`, el selector de rol y los datos de ejemplo de los talleres
+- [x] **5. Cierre:** edición de talleres con textos, imagen y duración; aviso, menú y permisos en React con `HashRouter`. Se borraron `src/prototipo`, el selector de rol y los datos de ejemplo
+
+Las descripciones de los talleres guardadas en la base de datos todavía son de ejemplo. La responsable las sustituye en **Talleres** con las cartas descriptivas oficiales.
 
 ## Necesita de la responsable
 
 - [x] Un segundo proyecto de Supabase para pruebas, `agenda-prevencion-pruebas` (22/12/2026). Cada migración se aplica primero ahí y después en el real
 - [x] Proyecto de pruebas listo: registro público cerrado, dos funciones publicadas y cuenta de prueba
 - [ ] Una cuenta de Cloudflare para la protección anti-robots, antes de abrir las solicitudes
+- [ ] Cartas descriptivas, imágenes y duración oficial de los talleres
 
 ## Abrir las solicitudes en línea
 
@@ -29,7 +32,7 @@ La página ya tiene el formulario, pero la base de datos rechaza los envíos mie
 - [ ] Guardar la clave secreta en Supabase, en **Edge Functions › Secrets**, como `TURNSTILE_SECRET_KEY`. No se comparte por chat ni se escribe en el código
 - [x] Terminar el bloque 3, para que el personal vea y atienda las solicitudes
 - [ ] Completar el aviso de privacidad
-- [ ] Encender el interruptor en Supabase: `update public.configuracion set recibir_solicitudes = true;`
+- [ ] Encender el interruptor en Supabase: `update public.configuracion set recibir_solicitudes = true;`. Con esto desaparecen solas la franja "Sitio en desarrollo" y la nota "Descripciones de ejemplo"
 
 ## Terminada cuando
 
