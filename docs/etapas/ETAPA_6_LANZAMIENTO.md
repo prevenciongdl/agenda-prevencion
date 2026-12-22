@@ -9,7 +9,7 @@ Anterior: [Etapa 5](ETAPA_5_PRUEBAS.md) · [Volver al plan](../PLAN_DE_DESARROLL
 - [ ] Difusión del enlace a las escuelas
 - [ ] Respaldo periódico (descarga completa en Excel y respaldo de Supabase)
 - [ ] Guía breve de uso para el personal
-- [ ] Quitar la etiqueta `noindex` (la franja "Sitio en desarrollo" desaparece sola al abrir las solicitudes)
+- [ ] Quitar la etiqueta `noindex`
 
 ## Necesita de la responsable
 

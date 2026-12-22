@@ -68,11 +68,10 @@ test('el menú del personal cambia con el rol y al salir vuelve al inicio', asyn
   expect(location.hash).toBe('#/inicio')
   expect(sesion.leer()).toBeNull()
 })
-test('la franja de desarrollo desaparece al abrir las solicitudes', async () => {
+test('la nota de descripciones de ejemplo desaparece al abrir las solicitudes', async () => {
   const { unmount } = render(<App />)
-  expect(await screen.findByText('Sitio en desarrollo')).toBeTruthy()
+  expect(await screen.findByText(/Descripciones de ejemplo/)).toBeTruthy()
   unmount(); recibe = true
   render(<App />)
-  await waitFor(() => expect(screen.queryByText('Sitio en desarrollo')).toBeNull())
-  expect(screen.queryByText(/Descripciones de ejemplo/)).toBeNull()
+  await waitFor(() => expect(screen.queryByText(/Descripciones de ejemplo/)).toBeNull())
 })

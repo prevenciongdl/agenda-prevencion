@@ -2,7 +2,6 @@ import { lazy, Suspense, useEffect, useState, type ComponentType } from 'react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { HashRouter, Navigate, useLocation } from 'react-router'
 import { BarreraDeError } from './compartido/componentes/BarreraDeError'
-import { useHorarioPublico } from './compartido/publico'
 import { restaurarSesion, sesion, useSesion } from './compartido/sesion'
 import { Menu } from './Menu'
 import Inicio from './modulos/inicio/Inicio'
@@ -43,7 +42,6 @@ function Sitio() {
   const actual = seccionPara(pathname, perfil)
   return (
     <>
-      <Franja />
       <header><div className="wrap">
         <a className="logo" href="#/inicio">
           <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3 39 9v12c0 10-7 17-17 20C12 38 5 31 5 21V9z" fill="#ffd23f" /><path d="M15 22l5 5 9-11" stroke="#2346d8" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -71,11 +69,4 @@ function Contenido({ seccion }: { seccion: Seccion }) {
       <Suspense fallback={<Cargando />}><Pantalla /></Suspense>
     </BarreraDeError>
   )
-}
-
-// Desaparece sola cuando se abren las solicitudes en línea
-function Franja() {
-  const horario = useHorarioPublico()
-  if (horario.data?.recibe !== false) return null
-  return <div className="franja"><div className="wrap"><b>Sitio en desarrollo</b> · las solicitudes en línea todavía no están abiertas</div></div>
 }
