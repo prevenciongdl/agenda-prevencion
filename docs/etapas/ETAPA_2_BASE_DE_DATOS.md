@@ -19,14 +19,16 @@ Anterior: [Etapa 1](ETAPA_1_PUBLICACION.md) · [Volver al plan](../PLAN_DE_DESAR
 - [ ] Cuentas de los administradores (se dan de alta desde la página)
 - [ ] Cargar el catálogo de talleres con sus cartas descriptivas oficiales
 - [ ] Importar el historial 2025 y 2026
-- [ ] Cargar el calendario SEP 2027
+- [x] Lector del PDF del calendario SEP, con revisión antes de aplicar
+- [ ] Guardar en Supabase el calendario SEP 2027 (al conectar Fechas y horarios)
 
 ## Necesita de la responsable
 
 - [x] Acceso al proyecto de Supabase: solo la URL y la clave pública (publicable)
 - [ ] Cartas descriptivas, imágenes y duración oficial de cada taller
 - [ ] Archivo del historial de escuelas atendidas en 2025 y 2026
-- [ ] Calendario SEP 2027
+- [x] Calendario SEP 2026-2027 (enero a julio de 2027)
+- [ ] Calendario SEP 2027-2028 (agosto a diciembre de 2027), cuando la SEP lo publique
 - [ ] Variables públicas de Supabase en GitHub (ver el README)
 
 ## Terminada cuando
