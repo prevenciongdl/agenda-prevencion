@@ -15,8 +15,8 @@ Sitio web donde los docentes de preescolares, primarias y CDC del municipio de G
 | Prototipo navegable, revisado y corregido en tres rondas | Terminada |
 | [1. Repositorio y publicación](etapas/ETAPA_1_PUBLICACION.md) | En curso: publicado, falta verificar en Android y iOS |
 | [2. Base de datos en Supabase](etapas/ETAPA_2_BASE_DE_DATOS.md) | En curso: creada en Supabase; acceso del personal listo; faltan `enviar_solicitud` y la carga de información |
-| [3. Conectar el prototipo a Supabase](etapas/ETAPA_3_CONEXION.md) | Pendiente |
-| [4. Migración a React por bloques](etapas/ETAPA_4_REACT.md) | Pendiente |
+| [3. React y conexión a Supabase, por bloques](etapas/ETAPA_3_CONEXION.md) | En curso: base, acceso y administradores listos |
+| 4. Migración a React | Unida a la etapa 3 |
 | [5. Pruebas](etapas/ETAPA_5_PRUEBAS.md) | Pendiente |
 | [6. Lanzamiento y operación](etapas/ETAPA_6_LANZAMIENTO.md) | Pendiente |
 
@@ -26,13 +26,14 @@ Cada etapa tiene sus tareas, la información que necesita y cuándo se considera
 
 - [Reglas del sistema](REGLAS_DEL_SISTEMA.md): roles, registro, calendario, estadísticas y archivos
 - [Base de datos](BASE_DE_DATOS.md): tablas, permisos, funciones, decisiones y pruebas
+- [Arquitectura](ARQUITECTURA.md): capas, carpetas y buenas prácticas
 
 ## Tecnología
 
 | Pieza | Herramienta | Lenguaje |
 |---|---|---|
 | Código fuente | GitHub: `prevenciongdl/agenda-prevencion` | — |
-| Página web | Vite: primero el prototipo en JavaScript; después React, por bloques | HTML, CSS, JavaScript y React |
+| Página web | Vite y React, con TanStack Query. El prototipo se reemplaza por bloques | TypeScript, HTML y CSS |
 | Publicación | GitHub Pages, con publicación automática mediante GitHub Actions | YAML (configuración) |
 | Base de datos | Supabase (PostgreSQL) | SQL |
 | Inicio de sesión del personal | Supabase Auth (correo y contraseña) | — |
@@ -66,3 +67,7 @@ Notas:
 | 21/12/2026 | Anticipación mínima: 5 días hábiles para docentes; sin mínimo para el personal |
 | 21/12/2026 | Cada taller tiene su propia duración |
 | 21/12/2026 | Tecnología: Supabase, GitHub Pages y migración gradual de JavaScript a React |
+| 21/12/2026 | Cada bloque pasa a React y se conecta a Supabase al mismo tiempo |
+| 21/12/2026 | TypeScript en el código nuevo y TanStack Query para los datos |
+| 21/12/2026 | Cada PR se comprueba automáticamente antes de integrarlo |
+| 21/12/2026 | Un segundo proyecto de Supabase para pruebas |

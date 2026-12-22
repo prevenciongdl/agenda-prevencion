@@ -8,11 +8,12 @@ Unidad de Prevención Estudiantil · Dirección de Vinculación Ciudadana, Preve
 
 ## Estado
 
-En desarrollo. La página está publicada con datos de ejemplo y todavía no guarda información; la base de datos ya existe en Supabase y falta conectarla (etapa 2 del plan).
+En desarrollo. La página está publicada con datos de ejemplo y todavía no guarda solicitudes. El acceso del personal y los administradores ya usan Supabase; las demás secciones se conectan por bloques (etapa 3 del plan).
 
 - [Plan de desarrollo por etapas](docs/PLAN_DE_DESARROLLO.md)
 - [Reglas del sistema](docs/REGLAS_DEL_SISTEMA.md)
 - [Diseño de la base de datos](docs/BASE_DE_DATOS.md)
+- [Arquitectura del código](docs/ARQUITECTURA.md)
 
 ## Talleres
 
@@ -32,12 +33,12 @@ Actividades que solo registra el personal: marcha exploratoria, exhibición de a
 
 ## Tecnología
 
-- **Página:** HTML, CSS y JavaScript con Vite; se migrará a React por bloques.
+- **Página:** React y TypeScript con Vite. Lo que falta del prototipo se migra por bloques.
 - **Base de datos e inicio de sesión:** Supabase (PostgreSQL y Supabase Auth).
 - **Publicación:** GitHub Pages, de forma automática con GitHub Actions. Dirección prevista: `https://prevenciongdl.github.io/agenda-prevencion/`
 - **Excel:** SheetJS.
 
-## Estructura prevista
+## Estructura
 
 ```
 agenda-prevencion/
@@ -45,12 +46,18 @@ agenda-prevencion/
 │   ├── PLAN_DE_DESARROLLO.md   Índice del plan
 │   ├── REGLAS_DEL_SISTEMA.md
 │   ├── BASE_DE_DATOS.md
+│   ├── ARQUITECTURA.md
 │   └── etapas/                 Un archivo por etapa
-├── public/              Imágenes y archivos estáticos
-├── src/                 Código de la página (JavaScript y, después, React)
+├── mocks/               Prototipo aprobado, como referencia
+├── src/
+│   ├── modulos/         Una carpeta por función del sitio
+│   ├── compartido/      Lo que usan varios módulos
+│   └── prototipo/       Lo que falta por migrar
 ├── supabase/
-│   └── migrations/      Tablas, permisos y funciones en SQL
-├── .github/workflows/   Publicación automática en GitHub Pages
+│   ├── functions/       Funciones de servidor
+│   ├── migrations/      Tablas, permisos y funciones en SQL
+│   └── pruebas/
+├── .github/workflows/   Comprobación de cada PR y publicación
 ├── index.html
 ├── vite.config.js
 └── README.md
@@ -63,7 +70,7 @@ Requiere Node.js LTS.
 ```bash
 npm install
 npm run dev
-npm run probar:bd   # prueba las reglas de la base de datos
+npm run comprobar   # tipos, estilo, pruebas y construcción
 ```
 
 Las claves de Supabase van en un archivo `.env` (copia de `.env.example`), que no se sube al repositorio:

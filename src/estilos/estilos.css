@@ -159,3 +159,7 @@ footer{background:#141830;color:#c9cde0;padding:20px 0;font-size:14px}
 .sepL{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:8px}
 .sepL label{display:flex;gap:10px;align-items:flex-start;font-weight:400;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
 .sepL input{width:22px;height:22px;min-height:0;flex:none;margin:2px 0 0}
+h1:focus{outline:none}
+.h3{font-size:21px;margin-top:0}
+.btn:disabled{opacity:.6;cursor:default}
+.solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
