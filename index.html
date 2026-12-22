@@ -12,7 +12,7 @@
 </head>
 <body>
 <div id="proto"><div class="wrap">
-  <span><b>Sitio en desarrollo</b> · las solicitudes no se guardan y los folios no son válidos<span id="protoReal" hidden> · tu sesión, los administradores y Fechas y horarios son reales; lo demás todavía muestra datos de ejemplo</span></span>
+  <span><b>Sitio en desarrollo</b> · las solicitudes en línea todavía no están abiertas<span id="protoReal" hidden> · tu sesión, los administradores y Fechas y horarios son reales; lo demás todavía muestra datos de ejemplo</span></span>
   <span class="roles" role="group" aria-label="Ver como">
     <button type="button" data-role="docente">Docente</button>
     <button type="button" data-role="admin">Administrador</button>
@@ -29,43 +29,14 @@
 </div></header>
 <main>
 <!-- ===== INICIO / CATÁLOGO ===== -->
-<section class="view" id="v-inicio">
-<div class="hero"><div class="wrap">
-  <div>
-    <h1>Pide un taller de prevención para tu escuela</h1>
-    <p>Elige uno de nuestros talleres, aparta el día y la hora que mejor le acomoden a tu plantel y recibe tu folio al momento. Visitamos escuelas del municipio de Guadalajara.</p>
-    <div class="ctas"><a class="btn sun" href="#registro">Solicitar visita</a><a class="btn" href="#talleres">Ver talleres</a></div>
-  </div>
-  <div class="art" id="heroArt"></div>
-</div></div>
-<div class="wrap" id="talleres"><div class="cards" id="catalogo"></div></div>
-<div class="how"><div class="wrap">
-  <h2>Cómo funciona</h2>
-  <ol>
-    <li><b>1. Datos del plantel</b>CCT, nivel, turno, dirección y contacto del director o directora.</li>
-    <li><b>2. Asistentes</b>Grupos, niñas, niños y adolescentes, docentes y, si asistirán, madres y padres de familia.</li>
-    <li><b>3. Taller, fecha y hora</b>Eliges el taller, un día disponible y la hora de inicio.</li>
-    <li><b>4. Folio</b>Revisas tus datos, aceptas el aviso de privacidad y recibes tu folio.</li>
-  </ol>
-</div></div>
-<div class="wrap rules">
-  <h2>Antes de solicitar</h2>
-  <ul>
-    <li>Atendemos solo planteles ubicados en el municipio de Guadalajara.</li>
-    <li>Turno matutino: martes, miércoles o jueves, con inicio cada 30 minutos <span class="hm"></span>. Turno vespertino: lunes o viernes, con inicio cada 30 minutos <span class="hv"></span>. Cada visita dura <span class="hd"></span>.</li>
-    <li>Atendemos una escuela por día y un taller por visita.</li>
-    <li>Cada sesión es para un máximo de 100 niñas, niños y adolescentes. Si son más, el sistema te pedirá elegir más de una fecha.</li>
-    <li>Si tu plantel recibió el mismo taller en los últimos dos años, tu solicitud de ese taller pasa a lista de espera. Puedes pedir cualquier otro taller.</li>
-    <li>Los colegios registran cada nivel (preescolar y primaria) por separado.</li>
-  </ul>
-</div>
-</section>
+<section class="view" id="v-inicio"></section>
 <!-- ===== REGISTRO ===== -->
-<section class="view" id="v-registro" hidden>
+<section class="view" id="v-registro" hidden></section>
+<section class="view" id="v-actividad" hidden>
 <div class="wrap regw">
   <h1 id="regTitle">Solicitar visita</h1>
   <p class="hint">Escribe en mayúsculas y sin acentos: el sistema lo convierte por ti mientras escribes.</p>
-  <ol id="steps"><li>Plantel</li><li>Asistentes</li><li>Taller, fecha y hora</li><li>Confirmar</li></ol>
+  <ol id="steps" class="pasos"><li>Plantel</li><li>Asistentes</li><li>Taller, fecha y hora</li><li>Confirmar</li></ol>
   <form id="form" novalidate>
     <fieldset id="f1">
       <legend>1. Datos del plantel</legend>
@@ -194,7 +165,7 @@
 <!-- ===== AGENDA ===== -->
 <section class="view" id="v-agenda" hidden>
 <div class="wrap adm">
-  <div class="bar"><h1 style="margin:0">Agenda 2027</h1><a class="btn sm" href="#registro" id="btnEx">Registrar actividad</a></div>
+  <div class="bar"><h1 style="margin:0">Agenda 2027</h1><a class="btn sm" href="#actividad" id="btnEx">Registrar actividad</a></div>
   <div class="counts" id="counts"></div>
   <div class="legend" id="legend"></div>
   <div class="cols">

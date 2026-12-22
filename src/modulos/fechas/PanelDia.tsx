@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { CampoTexto } from '../../compartido/componentes/CampoTexto'
 import { Errores } from '../../compartido/componentes/Errores'
 import { Panel } from '../../compartido/componentes/Panel'
 import { ESTADOS } from '../../compartido/estados'
@@ -35,7 +36,7 @@ export function PanelDia({ fecha, calendario, alCerrar }: Props) {
           </div>
           {!activo && (
             <form className="box adm-only" onSubmit={(e) => { e.preventDefault(); if (!marcar.isPending) guardar({ activo: false, motivo: motivo.trim() }, 'Motivo guardado') }}>
-              <label>Motivo de inactividad (solo personal)<input className="up" maxLength={500} placeholder="PERSONAL EN CAPACITACION, DIA FESTIVO..." value={motivo} onChange={(e) => setMotivo(e.target.value)} /></label>
+              <CampoTexto etiqueta="Motivo de inactividad (solo personal)" maxLength={500} placeholder="PERSONAL EN CAPACITACION, DIA FESTIVO..." valor={motivo} alCambiar={setMotivo} />
               <p className="hint">{dia?.editadoPor ? `Última edición: ${dia.editadoPor} · ${dia.editadoEn}` : 'Motivo predeterminado del calendario.'}</p>
               <div className="acts"><button className="btn sm" type="submit" disabled={marcar.isPending}>Guardar motivo</button></div>
             </form>

@@ -14,7 +14,7 @@ Anterior: [Etapa 1](ETAPA_1_PUBLICACION.md) · [Volver al plan](../PLAN_DE_DESAR
 - [ ] Comprobar los permisos del personal con una cuenta real
 - [x] Cerrar el registro público de cuentas en Supabase Auth
 - [x] Función de servidor `administrar_personal`, acceso del personal y pantalla de administradores
-- [ ] Función de servidor `enviar_solicitud` (anti-robots)
+- [x] Función de servidor `enviar_solicitud` (anti-robots); falta su clave secreta de Turnstile
 - [x] Cuenta del super administrador
 - [ ] Cuentas de los administradores (se dan de alta desde la página)
 - [ ] Cargar el catálogo de talleres con sus cartas descriptivas oficiales

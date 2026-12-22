@@ -55,7 +55,7 @@ test('desactivar un día y escribir el motivo', async () => {
   expect(panel.getByText('Última edición: ANA · 21/12/2026 21:05')).toBeTruthy()
   expect(rpc.mock.calls).toEqual([
     ['marcar_dia', { p_fecha: '2027-01-05', p_activo: false, p_motivo: undefined }],
-    ['marcar_dia', { p_fecha: '2027-01-05', p_activo: false, p_motivo: 'Capacitacion' }],
+    ['marcar_dia', { p_fecha: '2027-01-05', p_activo: false, p_motivo: 'CAPACITACION' }],
   ])
   await userEvent.click(panel.getByRole('button', { name: 'Cerrar' }))
   expect(screen.queryByRole('dialog')).toBeNull()

@@ -8,7 +8,7 @@ Anterior: [Etapa 2](ETAPA_2_BASE_DE_DATOS.md) · [Volver al plan](../PLAN_DE_DES
 
 - [x] **0. Base:** React, TypeScript, carpetas, comprobaciones automáticas, acceso, contraseña y administradores
 - [x] **1. Fechas y horarios:** calendario compartido, días y motivos, horarios y calendario SEP
-- [ ] **2. Parte pública:** talleres, horarios y fechas reales en la página, formulario, folio y `enviar_solicitud` con protección anti-robots
+- [x] **2. Parte pública:** talleres, horarios y fechas reales en la página, formulario, folio y `enviar_solicitud` con protección anti-robots. Las solicitudes quedan cerradas hasta terminar el bloque 3
 - [ ] **3. Agenda:** panel del día con el botón "Registrar actividad este día" (también en Fechas), notas, reagendar, cancelar, registro del personal, solicitudes y lista de espera
 - [ ] **4. Información:** estadísticas, historial y descargas a Excel e imagen
 - [ ] **5. Cierre:** edición de talleres (incluye la duración de cada uno), aviso, `HashRouter`, y borrar `src/prototipo`, el selector de rol, la fecha simulada y los datos de ejemplo
@@ -16,7 +16,19 @@ Anterior: [Etapa 2](ETAPA_2_BASE_DE_DATOS.md) · [Volver al plan](../PLAN_DE_DES
 ## Necesita de la responsable
 
 - [ ] Un segundo proyecto de Supabase para pruebas, antes de guardar la primera escuela real
-- [ ] Una cuenta de Cloudflare para la protección anti-robots, antes del bloque 2
+- [ ] Una cuenta de Cloudflare para la protección anti-robots, antes de abrir las solicitudes
+
+## Abrir las solicitudes en línea
+
+La página ya tiene el formulario, pero la base de datos rechaza los envíos mientras `recibir_solicitudes` esté apagado. Para abrirlas:
+
+- [x] Publicar en Supabase la migración `20261223000001` y la función `enviar_solicitud` (21/12/2026)
+- [ ] En Cloudflare Turnstile, crear un widget para `prevenciongdl.github.io`
+- [ ] Guardar la clave del sitio (pública) en GitHub, en **Settings › Secrets and variables › Actions › Variables**, como `VITE_TURNSTILE_SITE_KEY`, y volver a publicar la página
+- [ ] Guardar la clave secreta en Supabase, en **Edge Functions › Secrets**, como `TURNSTILE_SECRET_KEY`. No se comparte por chat ni se escribe en el código
+- [ ] Terminar el bloque 3, para que el personal vea y atienda las solicitudes
+- [ ] Completar el aviso de privacidad
+- [ ] Encender el interruptor en Supabase: `update public.configuracion set recibir_solicitudes = true;`
 
 ## Terminada cuando
 

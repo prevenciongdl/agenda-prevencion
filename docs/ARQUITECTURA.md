@@ -33,7 +33,7 @@ flowchart LR
 
 - **Página:** muestra y captura. No guarda secretos, porque cualquiera puede ver su código.
 - **Base de datos:** guarda la información, aplica las reglas y decide quién ve qué.
-- **Funciones de servidor:** solo para lo que necesita la clave secreta. Hoy es `administrar_personal`; falta `enviar_solicitud`.
+- **Funciones de servidor:** solo para lo que necesita la clave secreta. Son `administrar_personal` y `enviar_solicitud`.
 
 ## Capas de la página
 

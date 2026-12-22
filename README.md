@@ -8,7 +8,7 @@ Unidad de Prevención Estudiantil · Dirección de Vinculación Ciudadana, Preve
 
 ## Estado
 
-En desarrollo. La página está publicada con datos de ejemplo y todavía no guarda solicitudes. El acceso del personal, los administradores y las fechas y horarios ya usan Supabase; las demás secciones se conectan por bloques (etapa 3 del plan).
+En desarrollo. La parte pública, el acceso del personal, los administradores y las fechas y horarios ya usan Supabase; las demás secciones muestran datos de ejemplo y se conectan por bloques (etapa 3 del plan). Las solicitudes en línea todavía no están abiertas.
 
 - [Plan de desarrollo por etapas](docs/PLAN_DE_DESARROLLO.md)
 - [Reglas del sistema](docs/REGLAS_DEL_SISTEMA.md)
@@ -78,13 +78,14 @@ Las claves de Supabase van en un archivo `.env` (copia de `.env.example`), que n
 ```
 VITE_SUPABASE_URL=https://xxxx.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_xxxx
+VITE_TURNSTILE_SITE_KEY=0x4AAAxxxx
 ```
 
-Para el sitio publicado, las mismas dos variables van en GitHub: **Settings › Secrets and variables › Actions › Variables**.
+Para el sitio publicado, las mismas tres variables van en GitHub: **Settings › Secrets and variables › Actions › Variables**.
 
 ## Seguridad
 
-- Nunca subir al repositorio la clave `service_role` de Supabase ni contraseñas.
+- Nunca subir al repositorio la clave `service_role` de Supabase, la clave secreta de Turnstile ni contraseñas.
 - La clave pública (publicable) puede estar en la página, porque los permisos (RLS) de Supabase controlan qué puede ver o modificar cada rol.
 - Las reglas importantes (un día por escuela, turnos, límite de 100 y regla de dos años) se validan en la base de datos, no solo en la página.
 - El repositorio es público por GitHub Pages; ningún dato de escuelas o personas se guarda en el código.

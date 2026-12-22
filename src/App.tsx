@@ -5,9 +5,12 @@ import { useAlmacen } from './compartido/almacen'
 import { BarreraDeError } from './compartido/componentes/BarreraDeError'
 import { seccion } from './compartido/navegacion'
 import { sesion } from './compartido/sesion'
+import Inicio from './modulos/inicio/Inicio'
 
-// Secciones que ya son de React. Cada una se descarga al abrirla; las demás siguen en src/prototipo.
+// Secciones que ya son de React. Salvo la de inicio, cada una se descarga al abrirla; las demás siguen en src/prototipo.
 const SECCIONES: Record<string, ComponentType> = {
+  inicio: Inicio,
+  registro: lazy(() => import('./modulos/registro/Registro')),
   acceso: lazy(() => import('./modulos/acceso/Acceso')),
   contrasena: lazy(() => import('./modulos/acceso/CambiarContrasena')),
   fechas: lazy(() => import('./modulos/fechas/Fechas')),

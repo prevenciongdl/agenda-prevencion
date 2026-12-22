@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Errores } from '../../compartido/componentes/Errores'
+import { CampoTexto } from '../../compartido/componentes/CampoTexto'
 import { normalizar } from '../../compartido/texto'
 import { useAlta, type Administrador } from './datos'
 import { revisarAlta } from './reglas'
@@ -31,7 +32,7 @@ export function FormularioAlta({ registrados, alEmpezar, alTerminar }: Props) {
     <form className="box" onSubmit={enviar} noValidate>
       <h2 className="h3">Dar de alta</h2>
       <div className="g2">
-        <label>Nombre<input className="up" value={nombre} onChange={(e) => setNombre(e.target.value)} /></label>
+        <CampoTexto etiqueta="Nombre" valor={nombre} alCambiar={setNombre} />
         <label>Correo electrónico<input type="email" autoCapitalize="none" placeholder="nombre1@ejemplo.mx" value={correo} onChange={(e) => setCorreo(e.target.value)} /></label>
       </div>
       <p className="hint">El correo solo puede llevar letras minúsculas, números, punto y arroba.</p>
