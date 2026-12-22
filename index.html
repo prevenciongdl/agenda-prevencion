@@ -12,7 +12,7 @@
 </head>
 <body>
 <div id="proto"><div class="wrap">
-  <span><b>Sitio en desarrollo</b> · las solicitudes en línea todavía no están abiertas<span id="protoReal" hidden> · tu sesión, los administradores y Fechas y horarios son reales; lo demás todavía muestra datos de ejemplo</span></span>
+  <span><b>Sitio en desarrollo</b> · las solicitudes en línea todavía no están abiertas<span id="protoReal" hidden> · Estadísticas, Historial y Talleres todavía muestran datos de ejemplo; lo demás es real</span></span>
   <span class="roles" role="group" aria-label="Ver como">
     <button type="button" data-role="docente">Docente</button>
     <button type="button" data-role="admin">Administrador</button>
@@ -32,102 +32,7 @@
 <section class="view" id="v-inicio"></section>
 <!-- ===== REGISTRO ===== -->
 <section class="view" id="v-registro" hidden></section>
-<section class="view" id="v-actividad" hidden>
-<div class="wrap regw">
-  <h1 id="regTitle">Solicitar visita</h1>
-  <p class="hint">Escribe en mayúsculas y sin acentos: el sistema lo convierte por ti mientras escribes.</p>
-  <ol id="steps" class="pasos"><li>Plantel</li><li>Asistentes</li><li>Taller, fecha y hora</li><li>Confirmar</li></ol>
-  <form id="form" novalidate>
-    <fieldset id="f1">
-      <legend>1. Datos del plantel</legend>
-      <div class="g2">
-        <label>CCT<input id="cct" class="up" maxlength="10" placeholder="14EPR0000X" autocomplete="off"></label>
-        <label>Nivel educativo<select id="nivel"><option value="">Selecciona</option><option>PREESCOLAR</option><option>PRIMARIA</option><option>CDC</option></select></label>
-        <label id="ltipo">Tipo de escuela<select id="tipo"><option value="">Primero elige el nivel</option></select></label>
-        <label id="lnum" hidden><span id="lnumT">Número de escuela urbana</span><input id="numurb" inputmode="numeric" maxlength="4"></label>
-        <label class="w">Nombre de la escuela<input id="nombre" class="up"></label>
-        <label>Turno<select id="turno"><option value="">Selecciona</option><option>MATUTINO</option><option>VESPERTINO</option></select></label>
-      </div>
-      <p class="hint" id="hcol" hidden>Los colegios registran cada nivel por separado: haz una solicitud para preescolar y otra para primaria.</p>
-      <h3>Dirección exacta del plantel</h3>
-      <div class="g2">
-        <label>Calle y número<input id="calle" class="up"></label>
-        <label>Cruces<input id="cruces" class="up" placeholder="ENTRE ... Y ..."></label>
-        <label>Colonia<input id="colonia" class="up"></label>
-        <label>Municipio<select id="mun"><option value="">Selecciona</option><option>GUADALAJARA</option><option>ZAPOPAN</option><option>SAN PEDRO TLAQUEPAQUE</option><option>TONALA</option><option>TLAJOMULCO DE ZUÑIGA</option><option>EL SALTO</option><option>OTRO</option></select></label>
-      </div>
-      <h3>Dirección escolar</h3>
-      <div class="g2">
-        <label>Nombre del director o directora<input id="director" class="up"></label>
-        <label>Teléfono a 10 dígitos<input id="tel" type="tel" inputmode="numeric" maxlength="10" placeholder="3300000000"></label>
-      </div>
-      <p><label class="chk"><input type="checkbox" id="wa"> Confirmo que este número tiene WhatsApp</label></p>
-      <div class="err" id="e1" role="alert"></div>
-      <div class="fnav"><span></span><button type="button" class="btn pri" data-go="2">Continuar</button></div>
-    </fieldset>
-    <fieldset id="f2" hidden>
-      <legend>2. Asistentes</legend>
-      <h3>Grupos por grado que recibirán el taller</h3>
-      <p class="hint" id="hgr"></p>
-      <div class="g3">
-        <label>1.º<input id="g1" type="number" min="0" inputmode="numeric" value="0"></label>
-        <label>2.º<input id="g2" type="number" min="0" inputmode="numeric" value="0"></label>
-        <label>3.º<input id="g3" type="number" min="0" inputmode="numeric" value="0"></label>
-        <label class="alta" hidden>4.º<input id="g4" type="number" min="0" inputmode="numeric" value="0"></label>
-        <label class="alta" hidden>5.º<input id="g5" type="number" min="0" inputmode="numeric" value="0"></label>
-        <label class="alta" hidden>6.º<input id="g6" type="number" min="0" inputmode="numeric" value="0"></label>
-      </div>
-      <h3>Niñas, niños y adolescentes</h3>
-      <div class="g2">
-        <label>Niñas<input id="ninas" type="number" min="0" inputmode="numeric" value="0"></label>
-        <label>Niños<input id="ninos" type="number" min="0" inputmode="numeric" value="0"></label>
-      </div>
-      <h3>Docentes presentes</h3>
-      <div class="g2">
-        <label>Mujeres de 18 a 59 años<input id="dm" type="number" min="0" inputmode="numeric" value="0"></label>
-        <label>Hombres de 18 a 59 años<input id="dh" type="number" min="0" inputmode="numeric" value="0"></label>
-        <label>Mujeres adultas mayores, 60 a 100 años<input id="am" type="number" min="0" inputmode="numeric" value="0"></label>
-        <label>Hombres adultos mayores, 60 a 100 años<input id="ah" type="number" min="0" inputmode="numeric" value="0"></label>
-      </div>
-      <h3>Madres y padres de familia</h3>
-      <p><label class="chk"><input type="checkbox" id="hayPadres"> Asistirán madres y padres de familia a la actividad</label></p>
-      <div class="g2" id="padresBox" hidden>
-        <label>Mujeres de 18 a 59 años<input id="pm" type="number" min="0" inputmode="numeric" value="0"></label>
-        <label>Hombres de 18 a 59 años<input id="ph" type="number" min="0" inputmode="numeric" value="0"></label>
-        <label>Mujeres adultas mayores, 60 a 100 años<input id="pam" type="number" min="0" inputmode="numeric" value="0"></label>
-        <label>Hombres adultos mayores, 60 a 100 años<input id="pah" type="number" min="0" inputmode="numeric" value="0"></label>
-      </div>
-      <div class="box info" id="sum2"></div>
-      <div class="err" id="e2" role="alert"></div>
-      <div class="fnav"><button type="button" class="btn" data-go="1">Regresar</button><button type="button" class="btn pri" data-go="3">Continuar</button></div>
-    </fieldset>
-    <fieldset id="f3" hidden>
-      <legend>3. Taller, fecha y hora</legend>
-      <div class="topts" id="topts"></div>
-      <div id="espera"></div>
-      <div id="calbox">
-        <h3 id="calTitle">Elige la fecha</h3>
-        <p class="hint" id="calHint"></p>
-        <div id="calReg"></div>
-        <div id="sel"></div>
-      </div>
-      <div class="err" id="e3" role="alert"></div>
-      <div class="fnav"><button type="button" class="btn" data-go="2">Regresar</button><button type="button" class="btn pri" data-go="4">Continuar</button></div>
-    </fieldset>
-    <fieldset id="f4" hidden>
-      <legend>4. Revisa y confirma</legend>
-      <div id="review"></div>
-      <p id="avisoP"><label class="chk"><input type="checkbox" id="acepto"> He leído y acepto el <a href="#aviso">aviso de privacidad</a></label></p>
-      <div class="err" id="e4" role="alert"></div>
-      <div class="fnav"><button type="button" class="btn" data-go="3">Regresar</button><button type="submit" class="btn pri" id="enviar">Enviar solicitud</button></div>
-    </fieldset>
-  </form>
-</div>
-</section>
-<!-- ===== FOLIO ===== -->
-<section class="view" id="v-folio" hidden>
-<div class="wrap folio" id="folioBox"></div>
-</section>
+<section class="view" id="v-actividad" hidden></section>
 <!-- ===== AVISO DE PRIVACIDAD ===== -->
 <section class="view" id="v-aviso" hidden>
 <article class="wrap aviso">
@@ -163,20 +68,11 @@
 <!-- ===== CAMBIAR CONTRASEÑA ===== -->
 <section class="view" id="v-contrasena" hidden></section>
 <!-- ===== AGENDA ===== -->
-<section class="view" id="v-agenda" hidden>
-<div class="wrap adm">
-  <div class="bar"><h1 style="margin:0">Agenda 2027</h1><a class="btn sm" href="#actividad" id="btnEx">Registrar actividad</a></div>
-  <div class="counts" id="counts"></div>
-  <div class="legend" id="legend"></div>
-  <div class="cols">
-    <div><div id="calAg" class="big"></div></div>
-    <aside class="side"><h3 style="margin-top:0">Visitas del mes</h3><ul id="mesList"></ul></aside>
-  </div>
-</div>
-</section>
+<section class="view" id="v-agenda" hidden></section>
 <!-- ===== ESTADÍSTICAS ===== -->
 <section class="view" id="v-estadisticas" hidden>
 <div class="wrap adm">
+  <div class="box warn"><b>Datos de ejemplo.</b> Esta sección todavía no usa la información real.</div>
   <div class="bar"><h1 style="margin:0" id="estTitle">Estadísticas</h1><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri sm" type="button" id="pngAll">Descargar gráficas (imagen)</button><button class="btn sun sm" type="button" data-xl="est">Descargar en Excel</button></span></div>
   <div class="filters">
     <label>Desde<select id="desde"></select></label>
@@ -191,21 +87,11 @@
 <!-- ===== FECHAS Y HORARIOS ===== -->
 <section class="view" id="v-fechas" hidden></section>
 <!-- ===== SOLICITUDES ===== -->
-<section class="view" id="v-solicitudes" hidden>
-<div class="wrap adm">
-  <div class="bar"><h1 style="margin:0">Solicitudes</h1><button class="btn sun sm" type="button" data-xl="sol">Descargar en Excel</button></div>
-  <div class="g2" style="margin-bottom:14px">
-    <label>Buscar<input id="q" placeholder="Folio, escuela, CCT o director"></label>
-    <label>Estado<select id="fe"><option value="">Todos</option><option value="por_atender">Por atender</option><option value="atendida">Atendida</option><option value="reagendada">Reagendada</option><option value="cancelada">Cancelada</option><option value="exhibicion">Exhibición</option></select></label>
-  </div>
-  <div class="scroll"><table class="stack" id="tSol"></table></div>
-  <div class="bar" style="margin-top:32px"><h2 style="margin:0">Lista de espera</h2><button class="btn sun sm" type="button" data-xl="esp">Descargar en Excel</button></div>
-  <div class="scroll"><table class="stack" id="tEsp"></table></div>
-</div>
-</section>
+<section class="view" id="v-solicitudes" hidden></section>
 <!-- ===== HISTORIAL ===== -->
 <section class="view" id="v-historial" hidden>
 <div class="wrap adm">
+  <div class="box warn"><b>Datos de ejemplo.</b> Esta sección todavía no usa la información real.</div>
   <div class="bar"><h1 style="margin:0">Historial 2025–2026</h1><button class="btn sun sm" type="button" data-xl="his">Descargar en Excel</button></div>
   <p class="hint">Escuelas atendidas en años anteriores. Se usa para revisar el criterio de dos años, taller por taller.</p>
   <div class="box">
@@ -219,6 +105,7 @@
 <!-- ===== CATÁLOGO ===== -->
 <section class="view" id="v-catalogo" hidden>
 <div class="wrap adm">
+  <div class="box warn"><b>Datos de ejemplo.</b> Esta sección todavía no usa la información real.</div>
   <h1>Talleres y actividades</h1>
   <p class="hint" id="catHint"></p>
   <div id="catEd"></div>
@@ -227,7 +114,6 @@
 <!-- ===== ADMINISTRADORES (SUPER) ===== -->
 <section class="view" id="v-administradores" hidden></section>
 </main>
-<div id="ov" hidden><div id="pan" role="dialog" aria-modal="true" aria-label="Detalle del día" tabindex="-1"></div></div>
 <div id="toast" role="status"></div>
 <footer><div class="wrap">Prevención Estudiantil · Dirección de Vinculación Ciudadana, Prevención Social y Atención a Víctimas · <a href="#aviso" style="color:#fff">Aviso de privacidad</a></div></footer>
 <div id="react" hidden></div>

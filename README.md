@@ -8,7 +8,7 @@ Unidad de Prevención Estudiantil · Dirección de Vinculación Ciudadana, Preve
 
 ## Estado
 
-En desarrollo. La parte pública, el acceso del personal, los administradores y las fechas y horarios ya usan Supabase; las demás secciones muestran datos de ejemplo y se conectan por bloques (etapa 3 del plan). Las solicitudes en línea todavía no están abiertas.
+En desarrollo. La parte pública, el acceso del personal, los administradores, las fechas y horarios, la agenda y las solicitudes ya usan Supabase. Estadísticas, historial y talleres muestran datos de ejemplo y se conectan por bloques (etapa 3 del plan). Las solicitudes en línea todavía no están abiertas.
 
 - [Plan de desarrollo por etapas](docs/PLAN_DE_DESARROLLO.md)
 - [Reglas del sistema](docs/REGLAS_DEL_SISTEMA.md)
@@ -70,6 +70,7 @@ Requiere Node.js LTS.
 ```bash
 npm install
 npm run dev
+npm run dev:pruebas  # usa el proyecto de Supabase de pruebas
 npm run comprobar   # tipos, estilo, pruebas y construcción
 ```
 
@@ -80,6 +81,8 @@ VITE_SUPABASE_URL=https://xxxx.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_xxxx
 VITE_TURNSTILE_SITE_KEY=0x4AAAxxxx
 ```
+
+`npm run dev:pruebas` toma las claves de `.env.pruebas`, que tampoco se sube. Así se puede registrar y cancelar sin tocar la información real.
 
 Para el sitio publicado, las mismas tres variables van en GitHub: **Settings › Secrets and variables › Actions › Variables**.
 

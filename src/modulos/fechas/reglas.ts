@@ -1,25 +1,8 @@
-import { ESTADOS, type Estado } from '../../compartido/estados'
-import { esFinDeSemana, fechaCorta, nombreDelDia, sumarDias } from '../../compartido/fechas'
+import { estadoDelDia, motivoDelDia, type CalendarioEscolar, type Horario } from '../../compartido/calendario'
+import { ESTADOS } from '../../compartido/estados'
+import { fechaCorta, nombreDelDia, sumarDias } from '../../compartido/fechas'
 import type { Celdas, Fila } from '../../compartido/excel'
 import { normalizar } from '../../compartido/texto'
-
-export type Horario = { matutinoInicio: string; matutinoUltimo: string; vespertinoInicio: string; vespertinoUltimo: string }
-export type Dia = { activo: boolean; motivo: string; editadoPor: string; editadoEn: string }
-export type Visita = { estado: Estado; folio: string; hora: string; escuela: string }
-export type CalendarioEscolar = {
-  desde: string
-  hasta: string
-  horario: Horario
-  dias: Record<string, Dia> // solo los que alguien cambió o son festivos
-  visitas: Record<string, Visita>
-}
-
-// Mismas reglas que la base de datos: sin registro, el día es activo de lunes a viernes
-export const estaActivo = (c: CalendarioEscolar, fecha: string) => c.dias[fecha]?.activo ?? !esFinDeSemana(fecha)
-export const estadoDelDia = (c: CalendarioEscolar, fecha: string): Estado => c.visitas[fecha]?.estado ?? (estaActivo(c, fecha) ? 'activa' : 'inactiva')
-export const motivoDelDia = (c: CalendarioEscolar, fecha: string) =>
-  estaActivo(c, fecha) ? '' : c.dias[fecha]?.motivo || (esFinDeSemana(fecha) ? 'FIN DE SEMANA' : '')
-export const tieneVisita = (c: CalendarioEscolar, fecha: string) => (c.visitas[fecha]?.estado ?? 'cancelada') !== 'cancelada'
 
 export const HORARIO_NO_VALIDO = 'Revisa los horarios: en múltiplos de 30 minutos y cada primer inicio antes del último.'
 export function horarioValido(h: Horario) {
@@ -57,7 +40,7 @@ export function filasDeFechas(c: CalendarioEscolar): Celdas[] {
     filas.push({
       FECHA: fechaCorta(f), DIA: normalizar(nombreDelDia(f)), ESTADO: ESTADOS[estadoDelDia(c, f)].toUpperCase(),
       'MOTIVO INACTIVA': motivoDelDia(c, f), 'EDITADO POR': d?.editadoPor ?? '', 'ULTIMA EDICION': d?.editadoPor ? d.editadoEn : '',
-      FOLIO: v?.folio ?? '', HORA: v?.hora ?? '', ESCUELA: v?.escuela ?? '',
+      FOLIO: v?.folio ?? '', HORA: v?.hora_inicio ?? '', ESCUELA: v?.escuela ?? '',
     })
   }
   return filas

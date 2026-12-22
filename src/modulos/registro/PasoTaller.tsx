@@ -1,31 +1,33 @@
-import { useState } from 'react'
-import { Calendario } from '../../compartido/componentes/Calendario'
+import { EleccionDeFechas } from '../../compartido/componentes/EleccionDeFechas'
 import { Ilustracion } from '../../compartido/componentes/Ilustracion'
 import { fechaLarga } from '../../compartido/fechas'
-import { horasDeInicio, nombreCompleto, rangoDeHoras, ventana, type HorarioPublico, type Taller } from '../../compartido/publico'
-import { cambiar } from './borrador'
-import { asistentes, repartir, sesionesNecesarias, type Borrador, type Situacion } from './reglas'
+import { horasDeInicio, nombreCompleto, ventana, type HorarioPublico, type Taller } from '../../compartido/publico'
+import { asistentes, sesionesNecesarias, type Borrador, type Situacion } from './reglas'
 
-type Props = { b: Borrador; talleres: Taller[]; horario?: HorarioPublico; situacion: Situacion; cargando: boolean }
+type Props = { b: Borrador; talleres: Taller[]; horario?: HorarioPublico; situacion: Situacion; alCambiar: (datos: Partial<Borrador>) => void }
 
-export function PasoTaller({ b, talleres, horario, situacion: s, cargando }: Props) {
+export function PasoTaller({ b, talleres, horario, situacion: s, alCambiar }: Props) {
   const taller = talleres.find((t) => t.id === b.taller_id)
+  const turno = b.turno === 'VESPERTINO' ? 'VESPERTINO' : 'MATUTINO'
+  const dias = b.personal ? 'Puedes elegir cualquier día activo sin visita agendada.' : turno === 'MATUTINO' ? 'Turno matutino: martes a jueves.' : 'Turno vespertino: lunes y viernes.'
   return (
     <>
       <div className="topts" role="radiogroup" aria-label="Taller">
         {talleres.map((t) => (
-          <label className="topt" key={t.id}>
-            <input type="radio" name="taller" value={t.id} checked={b.taller_id === t.id} onChange={() => cambiar({ tipo: 'cambiar', datos: { taller_id: t.id } })} />
+          <label className={t.soloPersonal ? 'topt adm' : 'topt'} key={t.id}>
+            <input type="radio" name="taller" value={t.id} checked={b.taller_id === t.id} onChange={() => alCambiar({ taller_id: t.id, exhibicion: t.soloPersonal, omitir: false })} />
             <Ilustracion className="th" id={t.id} imagen={t.imagen} texto={t.corto} />
-            <span>{nombreCompleto(t)}<br /><small className="hint">{t.duracion} minutos</small></span>
+            <span>{nombreCompleto(t)}<br /><small className="hint">{t.duracion ? `${t.duracion} minutos` : 'Tiempo indefinido'}{t.soloPersonal && ' · solo personal'}</small></span>
           </label>
         ))}
       </div>
-      {cargando && <p role="status">Consultando fechas disponibles…</p>}
       {taller && s.lista && horario && (
         <>
-          {s.regla && <AvisoRegla taller={taller} situacion={s} />}
-          {!s.espera && <Fechas b={b} taller={taller} horario={horario} libres={s.libres} />}
+          {s.regla && (b.personal ? <ReglaDelPersonal b={b} taller={taller} situacion={s} alCambiar={alCambiar} /> : <AvisoRegla taller={taller} situacion={s} />)}
+          {!s.espera && (
+            <EleccionDeFechas sesiones={b.sesiones} necesarias={sesionesNecesarias(b)} asistentes={asistentes(b)} libres={s.libres} horas={horasDeInicio(horario.turnos[turno])} duracion={taller.duracion}
+              nota={`${dias} Hora de inicio cada 30 minutos ${ventana(horario.turnos[turno])}. Solo se muestran los días disponibles.`} alCambiar={(sesiones) => alCambiar({ sesiones })} />
+          )}
         </>
       )}
     </>
@@ -44,38 +46,13 @@ function AvisoRegla({ taller, situacion: s }: { taller: Taller; situacion: Situa
   )
 }
 
-function Fechas({ b, taller, horario, libres }: { b: Borrador; taller: Taller; horario: HorarioPublico; libres: string[] }) {
-  const [elegido, setMes] = useState('')
-  const [aviso, setAviso] = useState('')
-  const n = sesionesNecesarias(b), partes = repartir(asistentes(b), n)
-  const turno = horario.turnos[b.turno === 'VESPERTINO' ? 'VESPERTINO' : 'MATUTINO']
-  const primera = libres[0], ultima = libres.at(-1)
-  if (!primera || !ultima) return <div className="box warn" role="status"><p>Por ahora no hay fechas disponibles para tu turno. Vuelve a consultar más adelante.</p></div>
-
-  function tocar(fecha: string) {
-    const quitar = b.sesiones.some((x) => x.fecha === fecha)
-    if (!quitar && b.sesiones.length >= n) return setAviso(`Ya elegiste ${n} ${n > 1 ? 'fechas' : 'fecha'}. Toca una seleccionada para quitarla y elegir otra.`)
-    setAviso('')
-    cambiar({ tipo: 'fecha', fecha })
-  }
-
-  // Si las fechas cambian, el mes mostrado se mantiene dentro de las disponibles
-  const mes = [elegido || (b.sesiones[0]?.fecha ?? primera).slice(0, 7), primera.slice(0, 7)].sort().at(-1) ?? ''
+function ReglaDelPersonal({ b, taller, situacion: s, alCambiar }: { b: Borrador; taller: Taller; situacion: Situacion; alCambiar: Props['alCambiar'] }) {
+  if (!s.regla) return null
   return (
-    <div>
-      <h2 className="h3 sub">{n > 1 ? `Elige ${n} fechas y la hora de cada sesión` : 'Elige la fecha y la hora'}</h2>
-      <p className="hint">{b.turno === 'MATUTINO' ? 'Turno matutino: martes a jueves. ' : 'Turno vespertino: lunes y viernes. '}Hora de inicio cada 30 minutos {ventana(turno)}. Solo se muestran los días disponibles.</p>
-      <Calendario mes={mes} desde={primera} hasta={ultima} alCambiarMes={setMes} alElegir={tocar} dia={(fecha) => {
-        const marcada = b.sesiones.some((x) => x.fecha === fecha)
-        return libres.includes(fecha) || marcada ? { clase: `ok${marcada ? ' sel' : ''}`, marcada } : null
-      }} />
-      <p className="err" role="status">{aviso}</p>
-      {b.sesiones.map((x, i) => (
-        <div className="ses" key={x.fecha}>
-          <span>Sesión {i + 1}{n > 1 && ` · ${partes[i]} asistentes`}<br />{fechaLarga(x.fecha)}{!libres.includes(x.fecha) && <><br /><span className="err">Ya no está disponible; tócala en el calendario para quitarla.</span></>}</span>
-          <label>Hora de inicio<select value={x.hora} onChange={(e) => cambiar({ tipo: 'hora', fecha: x.fecha, hora: e.target.value })}><option value="">Elige</option>{horasDeInicio(turno).map((h) => <option key={h} value={h}>{rangoDeHoras(h, taller.duracion)}</option>)}</select></label>
-        </div>
-      ))}
+    <div className="box warn">
+      <p>Este plantel recibió <b>{nombreCompleto(taller)}</b> el {fechaLarga(s.regla.ultima)}; la regla de dos años vence el {fechaLarga(s.regla.desde)}.</p>
+      <p role="status">{b.omitir ? 'Se muestran todas las fechas libres.' : s.espera ? 'No hay fechas suficientes después de ese día: si continúas, el registro pasará a lista de espera.' : 'Solo se muestran las fechas a partir de ese día.'}</p>
+      <label className="chk"><input type="checkbox" checked={b.omitir} onChange={(e) => alCambiar({ omitir: e.target.checked })} /> Omitir la regla de dos años y agendar de todos modos</label>
     </div>
   )
 }

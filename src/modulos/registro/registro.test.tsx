@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { beforeEach, expect, test, vi } from 'vitest'
 import { tallerElegido } from '../../compartido/publico'
 import { supabase } from '../../compartido/supabase'
-import { empezarDeNuevo } from './borrador'
+import { iniciar } from './borrador'
 import Registro from './Registro'
 
 vi.mock('../../compartido/supabase', async (original) => ({ ...(await original<object>()), supabase: vi.fn() }))
@@ -15,7 +15,7 @@ let recibe: boolean, fechas: string[], regla: object
 const invoke = vi.fn()
 beforeEach(() => {
   recibe = true; fechas = ['2027-03-09', '2027-03-10', '2027-04-06']; regla = { aplica: false, ultima_visita: null, disponible_desde: null }
-  act(empezarDeNuevo)
+  act(() => iniciar())
   invoke.mockReset().mockResolvedValue({ data: { ok: true, folio: 'PE-27-0001', situacion: 'agendada' }, error: null })
   vi.mocked(supabase).mockResolvedValue({
     from: () => ({ select: () => ({ order: async () => ({ data: TALLERES, error: null }) }) }), auth: { getSession: async () => ({ data: { session: null } }) }, functions: { invoke },
