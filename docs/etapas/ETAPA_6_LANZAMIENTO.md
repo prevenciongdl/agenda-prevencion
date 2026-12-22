@@ -5,6 +5,7 @@ Anterior: [Etapa 5](ETAPA_5_PRUEBAS.md) · [Volver al plan](../PLAN_DE_DESARROLL
 ## Tareas
 
 - [ ] Aviso de privacidad aprobado por el área jurídica y la Unidad de Transparencia
+- [ ] Forma de suprimir los datos personales al cumplirse los tres años de conservación que indica el aviso; hoy no se borran solos
 - [ ] Difusión del enlace a las escuelas
 - [ ] Respaldo periódico (descarga completa en Excel y respaldo de Supabase)
 - [ ] Guía breve de uso para el personal
@@ -12,7 +13,8 @@ Anterior: [Etapa 5](ETAPA_5_PRUEBAS.md) · [Volver al plan](../PLAN_DE_DESARROLL
 
 ## Necesita de la responsable
 
-- [ ] Datos faltantes del aviso de privacidad: domicilio oficial, Unidad de Transparencia, reglamento aplicable y plazo de conservación
+- [x] Datos del aviso de privacidad: domicilio oficial, plazo de conservación y fecha (22/12/2026)
+- [ ] Confirmar con Jurídico que el aviso puede publicarse sin el apartado de derechos ARCO y sin reglamento municipal, que se quitaron el 22/12/2026
 - [ ] Preguntar a Jurídico y Transparencia si los datos pueden guardarse en Supabase, que es un proveedor externo
 - [ ] Fecha de lanzamiento
 
