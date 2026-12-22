@@ -21,7 +21,7 @@ beforeEach(() => {
   ponerDia('2027-01-01', false, 'DIA FESTIVO: AÑO NUEVO', null)
   rpc.mockReset().mockResolvedValue({ data: { ok: true }, error: null })
   vi.mocked(leerPdf).mockReset()
-  const lista = (datos: () => object[]) => ({ gte: () => ({ lte: async () => ({ data: datos(), error: null }) }) })
+  const lista = (datos: () => object[]) => { const q = { gte: () => q, lte: () => q, order: () => q, range: async () => ({ data: datos(), error: null }) }; return q }
   vi.mocked(supabase).mockResolvedValue({
     rpc,
     from: (t: string) => ({ select: () => t === 'configuracion' ? { single: async () => sinRed ? { data: null, error: new Error('x') } : { data: config, error: null } } : lista(() => t === 'dias' ? dias : visitas) }),

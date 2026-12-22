@@ -1,11 +1,12 @@
 import { useState } from 'react'
+import { tieneVisita, type CalendarioEscolar } from '../../compartido/calendario'
 import { avisar } from '../../compartido/avisar'
 import { Errores } from '../../compartido/componentes/Errores'
 import { descargarExcel, leerExcel } from '../../compartido/excel'
 import { fechaCorta } from '../../compartido/fechas'
 import { useCargarSep } from './datos'
 import { leerPdf, periodos, type Lectura, type Periodo } from './lector-sep'
-import { cuantosDias, filasSep, tieneVisita, type CalendarioEscolar } from './reglas'
+import { cuantosDias, filasSep } from './reglas'
 import { RevisionSep } from './RevisionSep'
 
 const PLANTILLA = [

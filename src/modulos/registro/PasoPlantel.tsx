@@ -1,9 +1,8 @@
 import { CampoTexto, soloDigitos } from '../../compartido/componentes/CampoTexto'
 import type { Turno } from '../../compartido/publico'
-import { cambiar } from './borrador'
+import { cambiar as poner } from './borrador'
 import { pideNumero, TIPOS, type Borrador } from './reglas'
 
-const poner = (datos: Partial<Borrador>) => cambiar({ tipo: 'cambiar', datos })
 const opciones = (lista: string[]) => lista.map((x) => <option key={x} value={x}>{x === 'OFICIAL' ? 'OFICIAL (NO COLEGIO)' : x}</option>)
 const MUNICIPIOS = ['GUADALAJARA', 'ZAPOPAN', 'SAN PEDRO TLAQUEPAQUE', 'TONALA', 'TLAJOMULCO DE ZUÑIGA', 'EL SALTO', 'OTRO']
 
@@ -32,7 +31,7 @@ export function PasoPlantel({ b }: { b: Borrador }) {
         <CampoTexto etiqueta="Nombre del director o directora" maxLength={200} valor={b.director} alCambiar={(director) => poner({ director })} />
         <CampoTexto etiqueta="Teléfono a 10 dígitos" type="tel" inputMode="numeric" maxLength={10} placeholder="3300000000" convertir={soloDigitos} valor={b.telefono} alCambiar={(telefono) => poner({ telefono })} />
       </div>
-      <p><label className="chk"><input type="checkbox" checked={b.whatsapp} onChange={(e) => poner({ whatsapp: e.target.checked })} /> Confirmo que este número tiene WhatsApp</label></p>
+      {!b.personal && <p><label className="chk"><input type="checkbox" checked={b.whatsapp} onChange={(e) => poner({ whatsapp: e.target.checked })} /> Confirmo que este número tiene WhatsApp</label></p>}
     </>
   )
 }

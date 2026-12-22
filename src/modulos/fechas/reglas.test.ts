@@ -1,12 +1,13 @@
 import { expect, test } from 'vitest'
 import { diasDelMes, fechaLarga, momentoCorto, sumarDias, sumarMeses } from '../../compartido/fechas'
-import { estadoDelDia, filasDeFechas, filasSep, horarioValido, leerFecha, motivoDelDia, tieneVisita, type CalendarioEscolar } from './reglas'
+import { diasLibres, estadoDelDia, motivoDelDia, tieneVisita, type CalendarioEscolar, type Visita } from '../../compartido/calendario'
+import { filasDeFechas, filasSep, horarioValido, leerFecha } from './reglas'
 
 const horario = { matutinoInicio: '09:00', matutinoUltimo: '11:00', vespertinoInicio: '15:00', vespertinoUltimo: '16:00' }
 const dia = (activo: boolean, motivo = '') => ({ activo, motivo, editadoPor: '', editadoEn: '' })
-const visita = (estado: 'por_atender' | 'cancelada') => ({ estado, folio: 'PE-27-0001', hora: '09:00', escuela: 'X' })
+const visita = (estado: 'por_atender' | 'cancelada') => ({ estado, folio: 'PE-27-0001', hora_inicio: '09:00', escuela: 'X' }) as Visita
 const c: CalendarioEscolar = {
-  desde: '2027-01-01', hasta: '2027-12-31', horario,
+  desde: '2027-01-01', hasta: '2027-12-31', horario, agenda: [],
   dias: { '2027-02-01': dia(false, 'DIA FESTIVO'), '2027-02-06': dia(true) },
   visitas: { '2027-02-03': visita('por_atender'), '2027-02-04': visita('cancelada') },
 }
@@ -23,6 +24,11 @@ test('estado y motivo de cada día', () => {
     .toEqual(['activa', 'inactiva', 'inactiva', 'activa', 'por_atender', 'cancelada'])
   expect([motivoDelDia(c, '2027-02-01'), motivoDelDia(c, '2027-02-07'), motivoDelDia(c, '2027-02-06')]).toEqual(['DIA FESTIVO', 'FIN DE SEMANA', ''])
   expect([tieneVisita(c, '2027-02-03'), tieneVisita(c, '2027-02-04'), tieneVisita(c, '2027-02-02')]).toEqual([true, false, false])
+})
+test('días libres para el personal: activos, sin visita y después de hoy', () => {
+  const libres = diasLibres(c, '2027-01-29')
+  expect(libres.slice(0, 4)).toEqual(['2027-02-02', '2027-02-04', '2027-02-05', '2027-02-06'])
+  expect(diasLibres(c, '2027-12-31')).toEqual([])
 })
 test('horario: cada 30 minutos y en orden', () => {
   expect(horarioValido(horario)).toBe(true)

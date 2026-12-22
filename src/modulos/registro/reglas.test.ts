@@ -1,8 +1,9 @@
 import { expect, test } from 'vitest'
 import { horasDeInicio, rangoDeHoras } from '../../compartido/publico'
-import { paraEnviar, reducir, repartir, revisarAsistentes, revisarPlantel, revisarTaller, sesionesNecesarias, situacion, VACIO, type Borrador } from './reglas'
+import { repartir } from '../../compartido/sesiones'
+import { ajustar, paraEnviar, revisarAsistentes, revisarPlantel, revisarTaller, sesionesNecesarias, situacion, VACIO, type Borrador } from './reglas'
 
-const taller = { id: 'teatrino', nombre: 'A', corto: 'Teatrino', descripcion: '', duracion: 60, imagen: '' }
+const taller = { id: 'teatrino', nombre: 'A', corto: 'Teatrino', descripcion: '', duracion: 60, imagen: '', soloPersonal: false }
 const b: Borrador = {
   ...VACIO, cct: '14EPR0001A', nivel: 'PRIMARIA', tipo_escuela: 'FEDERAL', escuela: 'X', turno: 'MATUTINO', calle_numero: 'X', cruces: 'X', colonia: 'X',
   municipio: 'GUADALAJARA', director: 'X', telefono: '3312345678', whatsapp: true, taller_id: 'teatrino', grupos_1: '1', ninas: '60', ninos: '60', docentes_m: '1',
@@ -31,13 +32,12 @@ test('asistentes', () => {
   expect(revisarAsistentes({ ...b, ninas: '10000' })[0]).toMatch(/9999/)
 })
 test('cambiar nivel, turno o asistentes ajusta lo que depende de ellos', () => {
-  const con = ['2027-03-10', '2027-03-09'].reduce((x, fecha) => reducir(x, { tipo: 'fecha', fecha }), b)
-  expect(con.sesiones.map((s) => s.fecha)).toEqual(['2027-03-09', '2027-03-10'])
-  expect(reducir(con, { tipo: 'cambiar', datos: { ninas: '10' } }).sesiones).toHaveLength(1)
-  expect(reducir(con, { tipo: 'cambiar', datos: { turno: 'VESPERTINO' } }).sesiones).toEqual([])
-  expect(reducir(con, { tipo: 'cambiar', datos: { nivel: 'CDC' } }).tipo_escuela).toBe('CDC')
-  expect(reducir(con, { tipo: 'cambiar', datos: { nivel: 'PREESCOLAR' } }).tipo_escuela).toBe('')
-  expect(reducir(con, { tipo: 'fecha', fecha: '2027-03-09' }).sesiones).toEqual([{ fecha: '2027-03-10', hora: '' }])
+  const con = { ...b, sesiones: ['2027-03-09', '2027-03-10'].map((fecha) => ({ fecha, hora: '09:00' })) }
+  expect(ajustar(con, { ninas: '10' }).sesiones).toHaveLength(1)
+  expect(ajustar(con, { turno: 'VESPERTINO' }).sesiones).toEqual([])
+  expect(ajustar(con, { nivel: 'CDC' }).tipo_escuela).toBe('CDC')
+  expect(ajustar(con, { nivel: 'PREESCOLAR' }).tipo_escuela).toBe('')
+  expect(ajustar({ ...con, personal: true }, { turno: 'VESPERTINO' }).sesiones).toEqual([{ fecha: '2027-03-09', hora: '' }, { fecha: '2027-03-10', hora: '' }])
 })
 test('regla de dos años: se cuenta hasta el día de la visita', () => {
   const fechas = ['2027-03-09', '2027-04-06', '2027-04-07']

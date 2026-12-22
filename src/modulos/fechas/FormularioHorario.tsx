@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from 'react'
 import { avisar } from '../../compartido/avisar'
+import type { Horario } from '../../compartido/calendario'
 import { Errores } from '../../compartido/componentes/Errores'
 import { useGuardarHorario } from './datos'
-import { HORARIO_NO_VALIDO, horarioValido, type Horario } from './reglas'
+import { HORARIO_NO_VALIDO, horarioValido } from './reglas'
 
 const CAMPOS: [keyof Horario, string][] = [
   ['matutinoInicio', 'Matutino, primer inicio'], ['matutinoUltimo', 'Matutino, último inicio'],

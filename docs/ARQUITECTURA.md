@@ -55,22 +55,26 @@ Se organiza **por función**, no por tipo de archivo: todo lo de la agenda está
 src/
 ├── main.tsx               Arranque
 ├── App.tsx                Secciones de React. Al final, también el menú y los permisos por rol
+├── descargas.ts           "Descargar todo en Excel": junta los datos de varios módulos
 ├── prototipo/             Lo que falta por mudar; no se le agrega nada
 ├── modulos/
 │   ├── acceso/            Entrar, salir y cambiar contraseña
 │   ├── administradores/
-│   ├── agenda/            Calendario, panel del día, notas y reagendar
+│   ├── agenda/            Calendario, panel del día, solicitudes y lista de espera
 │   ├── aviso/
-│   ├── estadisticas/      Incluye las gráficas en imagen
 │   ├── fechas/            Días, horarios y lector del calendario SEP
-│   ├── historial/
+│   ├── informacion/       Estadísticas, con sus gráficas en imagen, e historial
 │   ├── inicio/            Página pública
-│   ├── registro/          Formulario y folio
-│   ├── solicitudes/       Incluye la lista de espera
+│   ├── registro/          Formulario de docentes y del personal, y folio
 │   └── talleres/
 ├── compartido/
 │   ├── componentes/       Calendario, panel lateral, errores
 │   ├── supabase.ts        Conexión única
+│   ├── consultas.ts       Llamar funciones de la base y leer listas completas
+│   ├── calendario.ts      Días, horarios y visitas; lo usan la agenda y las fechas
+│   ├── catalogo.ts        Todos los talleres, para el personal
+│   ├── publico.ts         Lo que puede leer el público
+│   ├── sesiones.ts        Repartir asistentes y elegir fechas
 │   ├── sesion.ts          Quién entró y con qué rol
 │   ├── tipos-bd.ts        Generado desde la base de datos; no se edita a mano
 │   ├── fechas.ts

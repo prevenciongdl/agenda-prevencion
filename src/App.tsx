@@ -11,6 +11,9 @@ import Inicio from './modulos/inicio/Inicio'
 const SECCIONES: Record<string, ComponentType> = {
   inicio: Inicio,
   registro: lazy(() => import('./modulos/registro/Registro')),
+  agenda: lazy(() => import('./modulos/agenda/Agenda')),
+  actividad: lazy(() => import('./modulos/registro/Actividad')),
+  solicitudes: lazy(() => import('./modulos/agenda/Solicitudes')),
   acceso: lazy(() => import('./modulos/acceso/Acceso')),
   contrasena: lazy(() => import('./modulos/acceso/CambiarContrasena')),
   fechas: lazy(() => import('./modulos/fechas/Fechas')),

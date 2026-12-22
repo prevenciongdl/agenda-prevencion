@@ -1,26 +1,20 @@
 import { useState } from 'react'
+import { estadoDelDia, mesInicial, motivoDelDia, tieneVisita, useCalendario, type CalendarioEscolar } from '../../compartido/calendario'
 import { Calendario } from '../../compartido/componentes/Calendario'
+import { Consulta } from '../../compartido/componentes/Consulta'
 import { Titulo } from '../../compartido/componentes/Titulo'
 import { ESTADOS } from '../../compartido/estados'
 import { hoy } from '../../compartido/fechas'
 import { CargaSep } from './CargaSep'
-import { useCalendario } from './datos'
 import { FormularioHorario } from './FormularioHorario'
 import { PanelDia } from './PanelDia'
-import { estadoDelDia, motivoDelDia, tieneVisita, type CalendarioEscolar } from './reglas'
 
 export default function Fechas() {
   const consulta = useCalendario()
   return (
     <div className="wrap adm">
       <Titulo>Fechas y horarios</Titulo>
-      {consulta.isPending && <p role="status">Cargando fechas y horarios…</p>}
-      {consulta.isError && (
-        <div role="alert">
-          <p className="err">{consulta.data ? 'No se pudo actualizar la información; lo que ves puede no ser lo más reciente.' : 'No se pudieron leer las fechas y los horarios.'} Revisa tu conexión.</p>
-          <button className="btn sm" type="button" onClick={() => consulta.refetch()}>Reintentar</button>
-        </div>
-      )}
+      <Consulta que="las fechas y los horarios" consultas={[consulta]} />
       {consulta.data && (
         <>
           <FormularioHorario guardado={consulta.data.horario} />
@@ -34,7 +28,7 @@ export default function Fechas() {
 
 function DiasElegibles({ calendario }: { calendario: CalendarioEscolar }) {
   const { desde, hasta } = calendario
-  const [mes, setMes] = useState(() => { const h = hoy(); return (h < desde ? desde : h > hasta ? hasta : h).slice(0, 7) })
+  const [mes, setMes] = useState(() => mesInicial(calendario, hoy()))
   const [elegido, setElegido] = useState('')
   return (
     <>
