@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { Link, useLocation } from 'react-router'
 import { Ilustracion } from '../../compartido/componentes/Ilustracion'
 import { tallerElegido, useHorarioPublico, useTalleres, ventana } from '../../compartido/publico'
 
@@ -7,13 +8,9 @@ export default function Inicio() {
   const horario = useHorarioPublico()
   const catalogo = useRef<HTMLDivElement>(null)
 
-  // #talleres es un lugar dentro de esta página
-  useEffect(() => {
-    const ir = () => { if (location.hash === '#talleres') catalogo.current?.scrollIntoView() }
-    ir()
-    addEventListener('hashchange', ir)
-    return () => removeEventListener('hashchange', ir)
-  }, [])
+  // #/talleres es un lugar dentro de esta página. key cambia con cada clic, aunque la dirección sea la misma
+  const { pathname, key } = useLocation()
+  useEffect(() => { if (pathname === '/talleres') catalogo.current?.scrollIntoView() }, [pathname, key])
 
   const turnos = horario.data?.turnos
   return (
@@ -22,7 +19,7 @@ export default function Inicio() {
         <div>
           <h1>Pide un taller de prevención para tu escuela</h1>
           <p>Elige uno de nuestros talleres, aparta el día y la hora que mejor le acomoden a tu plantel y recibe tu folio al momento. Visitamos escuelas del municipio de Guadalajara.</p>
-          <div className="ctas"><a className="btn sun" href="#registro">Solicitar visita</a><a className="btn" href="#talleres">Ver talleres</a></div>
+          <div className="ctas"><a className="btn sun" href="#/registro">Solicitar visita</a><Link className="btn" to="/talleres">Ver talleres</Link></div>
         </div>
         <Ilustracion className="art" id="teatrino" />
       </div></div>
@@ -43,11 +40,11 @@ export default function Inicio() {
                 <h2 className="h3">{t.nombre}</h2>
                 <p>{t.descripcion}</p>
                 {t.duracion && <p className="dur">Duración: {t.duracion} minutos</p>}
-                <a className="btn pri" href="#registro" onClick={() => tallerElegido.poner(t.id)}>Solicitar este taller</a>
+                <a className="btn pri" href="#/registro" onClick={() => tallerElegido.poner(t.id)}>Solicitar este taller</a>
               </div>
             </article>
           ))}
-          <p className="hint" style={{ gridColumn: '1/-1' }}>Descripciones de ejemplo: se sustituyen por las cartas descriptivas oficiales desde la sección de talleres.</p>
+          {horario.data?.recibe === false && <p className="hint" style={{ gridColumn: '1/-1' }}>Descripciones de ejemplo: se sustituyen por las cartas descriptivas oficiales desde la sección de talleres.</p>}
         </div>
       </div>
       <div className="how"><div className="wrap">

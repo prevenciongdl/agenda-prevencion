@@ -8,7 +8,7 @@ Unidad de Prevención Estudiantil · Dirección de Vinculación Ciudadana, Preve
 
 ## Estado
 
-En desarrollo. La parte pública, el acceso del personal, los administradores, las fechas y horarios, la agenda, las solicitudes, las estadísticas y el historial ya usan Supabase. Solo la edición de talleres muestra datos de ejemplo y se conecta en el último bloque de la etapa 3. Las solicitudes en línea todavía no están abiertas.
+En desarrollo. La parte pública, el acceso del personal, los administradores, las fechas y horarios, la agenda, las solicitudes, las estadísticas, el historial y los talleres usan Supabase. Las solicitudes en línea todavía no están abiertas y las descripciones de los talleres son de ejemplo.
 
 - [Plan de desarrollo por etapas](docs/PLAN_DE_DESARROLLO.md)
 - [Reglas del sistema](docs/REGLAS_DEL_SISTEMA.md)
@@ -33,7 +33,7 @@ Actividades que solo registra el personal: marcha exploratoria, exhibición de a
 
 ## Tecnología
 
-- **Página:** React y TypeScript con Vite. Lo que falta del prototipo se migra por bloques.
+- **Página:** React y TypeScript con Vite, y React Router para la navegación.
 - **Base de datos e inicio de sesión:** Supabase (PostgreSQL y Supabase Auth).
 - **Publicación:** GitHub Pages, de forma automática con GitHub Actions. Dirección prevista: `https://prevenciongdl.github.io/agenda-prevencion/`
 - **Excel:** SheetJS.
@@ -51,8 +51,7 @@ agenda-prevencion/
 ├── mocks/               Prototipo aprobado, como referencia
 ├── src/
 │   ├── modulos/         Una carpeta por función del sitio
-│   ├── compartido/      Lo que usan varios módulos
-│   └── prototipo/       Lo que falta por migrar
+│   └── compartido/      Lo que usan varios módulos
 ├── supabase/
 │   ├── functions/       Funciones de servidor
 │   ├── migrations/      Tablas, permisos y funciones en SQL

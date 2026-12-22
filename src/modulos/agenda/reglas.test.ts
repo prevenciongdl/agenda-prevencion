@@ -4,7 +4,7 @@ import { porDia } from '../../compartido/calendario'
 import type { Cambio, Espera } from './datos'
 import { cambiosVisibles, contar, duracionDe, filasDeBitacora, filasDeEspera, filasDeSolicitudes, filtrar, textoDelCambio } from './reglas'
 
-const taller = { id: 'teatrino', nombre: 'Aprendiendo', corto: 'Teatrino', descripcion: '', duracion: 60, imagen: '', soloPersonal: false, activo: true }
+const taller = { id: 'teatrino', nombre: 'Aprendiendo', corto: 'Teatrino', descripcion: '', duracion: 60, imagen: '', soloPersonal: false, activo: true, archivo: null }
 const visita = (o: Partial<Visita> = {}) => ({
   id: 'v1', solicitud_id: 's1', folio: 'PE-27-0001', numero: 1, total: 1, fecha: '2027-03-02', hora_inicio: '09:00', hora_fin: '10:00', estado: 'por_atender', taller_id: 'teatrino', cct: '14EPR0001A',
   escuela: 'NIÑOS HEROES', director: 'ANA', turno: 'MATUTINO', ninas: 10, ninos: 5, ninas_total: 10, ninos_total: 5, registrado_por: null, registrado_en: '2026-12-22T03:05:00Z', ...o,

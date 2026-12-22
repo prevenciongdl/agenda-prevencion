@@ -15,7 +15,7 @@ Sitio web donde los docentes de preescolares, primarias y CDC del municipio de G
 | Prototipo navegable, revisado y corregido en tres rondas | Terminada |
 | [1. Repositorio y publicación](etapas/ETAPA_1_PUBLICACION.md) | En curso: publicado, falta verificar en Android y iOS |
 | [2. Base de datos en Supabase](etapas/ETAPA_2_BASE_DE_DATOS.md) | En curso: creada en Supabase; acceso del personal listo; falta la carga de información |
-| [3. React y conexión a Supabase, por bloques](etapas/ETAPA_3_CONEXION.md) | En curso: listos el acceso, los administradores, las fechas, la parte pública, la agenda, las estadísticas y el historial (solicitudes en línea todavía cerradas) |
+| [3. React y conexión a Supabase, por bloques](etapas/ETAPA_3_CONEXION.md) | En curso: todas las secciones están en React y conectadas; falta abrir las solicitudes en línea |
 | 4. Migración a React | Unida a la etapa 3 |
 | [5. Pruebas](etapas/ETAPA_5_PRUEBAS.md) | Pendiente |
 | [6. Lanzamiento y operación](etapas/ETAPA_6_LANZAMIENTO.md) | Pendiente |
@@ -33,7 +33,7 @@ Cada etapa tiene sus tareas, la información que necesita y cuándo se considera
 | Pieza | Herramienta | Lenguaje |
 |---|---|---|
 | Código fuente | GitHub: `prevenciongdl/agenda-prevencion` | — |
-| Página web | Vite y React, con TanStack Query. El prototipo se reemplaza por bloques | TypeScript, HTML y CSS |
+| Página web | Vite y React, con TanStack Query y React Router | TypeScript, HTML y CSS |
 | Publicación | GitHub Pages, con publicación automática mediante GitHub Actions | YAML (configuración) |
 | Base de datos | Supabase (PostgreSQL) | SQL |
 | Inicio de sesión del personal | Supabase Auth (correo y contraseña) | — |
@@ -43,7 +43,7 @@ Cada etapa tiene sus tareas, la información que necesita y cuándo se considera
 Notas:
 
 - **Repositorio público.** GitHub Pages gratuito solo publica repositorios públicos. El código queda visible, pero los datos viven en Supabase, protegidos por permisos (RLS).
-- **Navegación con `#`.** GitHub Pages no redirige rutas, así que se usan direcciones con `#` (`#agenda`, `#registro`). En React se usa `HashRouter`.
+- **Navegación con `#`.** GitHub Pages no redirige rutas, así que se usan direcciones con `#` (`#/agenda`, `#/registro`), con `HashRouter`. Las anteriores, como `#agenda`, siguen funcionando.
 - **Ruta base.** El sitio vivirá en `https://prevenciongdl.github.io/agenda-prevencion/`; Vite debe configurarse con `base: '/agenda-prevencion/'`.
 - **Claves de Supabase.** La clave pública puede ir en la página. Supabase retira la clave `anon` a inicios de 2027, así que se usará su reemplazo, la clave publicable (`sb_publishable_...`). La clave secreta (`sb_secret_...`, antes `service_role`) **nunca** se sube al repositorio ni se comparte.
 

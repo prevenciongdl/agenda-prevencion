@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 
-// Un dato que comparten React y el prototipo mientras conviven.
+// Un dato pequeño que comparten varias pantallas, como quién entró. Lo que viene de la base de datos va en TanStack Query.
 export function crearAlmacen<T>(inicial: T) {
   let valor = inicial
   const oyentes = new Set<() => void>()
