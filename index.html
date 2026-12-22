@@ -188,33 +188,9 @@
 </article>
 </section>
 <!-- ===== ACCESO ===== -->
-<section class="view" id="v-acceso" hidden>
-<div class="wrap login">
-  <h1>Acceso del personal</h1>
-  <form id="loginF" novalidate>
-    <label>Correo electrónico<input id="lmail" type="email" autocomplete="username" autocapitalize="none" placeholder="nombre1@ejemplo.mx"></label>
-    <label>Contraseña<input id="lpass" type="password" autocomplete="current-password"></label>
-    <p class="hint">Si olvidaste tu contraseña, pide al super administrador que la restablezca.</p>
-    <div class="err" id="le" role="alert"></div>
-    <button class="btn pri" type="submit">Entrar</button>
-  </form>
-</div>
-</section>
+<section class="view" id="v-acceso" hidden></section>
 <!-- ===== CAMBIAR CONTRASEÑA ===== -->
-<section class="view" id="v-contrasena" hidden>
-<div class="wrap login">
-  <h1>Cambiar contraseña</h1>
-  <form id="passF" novalidate>
-    <p id="passObl" style="margin:0" hidden><b>Entraste con una contraseña temporal.</b> Elige una nueva para continuar.</p>
-    <input id="passU" type="email" autocomplete="username" hidden>
-    <label>Contraseña nueva<input id="p1" type="password" autocomplete="new-password"></label>
-    <label>Repite la contraseña nueva<input id="p2" type="password" autocomplete="new-password"></label>
-    <p class="hint">Solo letras minúsculas y números, mínimo 8 caracteres. Recomendamos 12 o más.</p>
-    <div class="err" id="pe" role="alert"></div>
-    <button class="btn pri" type="submit">Guardar contraseña</button>
-  </form>
-</div>
-</section>
+<section class="view" id="v-contrasena" hidden></section>
 <!-- ===== AGENDA ===== -->
 <section class="view" id="v-agenda" hidden>
 <div class="wrap adm">
@@ -305,25 +281,12 @@
 </div>
 </section>
 <!-- ===== ADMINISTRADORES (SUPER) ===== -->
-<section class="view" id="v-administradores" hidden>
-<div class="wrap adm">
-  <h1>Administradores</h1>
-  <form class="box" id="admF" novalidate>
-    <h3 style="margin-top:0">Dar de alta</h3>
-    <div class="g2"><label>Nombre<input id="anom" class="up"></label><label>Correo electrónico<input id="amail" type="email" placeholder="nombre1@ejemplo.mx"></label></div>
-    <p class="hint">El correo solo puede llevar letras minúsculas, números, punto y arroba.</p>
-    <div class="err" id="ae" role="alert"></div>
-    <button class="btn pri sm" type="submit">Autorizar alta</button>
-  </form>
-  <div class="box warn" id="admClave" role="status" style="margin-top:16px" hidden></div>
-  <div class="err" id="admErr" role="alert" style="margin-top:16px"></div>
-  <div class="scroll" style="margin-top:16px"><table class="stack" id="tAdm"></table></div>
-</div>
-</section>
+<section class="view" id="v-administradores" hidden></section>
 </main>
 <div id="ov" hidden><div id="pan" role="dialog" aria-modal="true" aria-label="Detalle del día" tabindex="-1"></div></div>
 <div id="toast" role="status"></div>
 <footer><div class="wrap">Prevención Estudiantil · Dirección de Vinculación Ciudadana, Prevención Social y Atención a Víctimas · <a href="#aviso" style="color:#fff">Aviso de privacidad</a></div></footer>
-<script type="module" src="/src/main.js"></script>
+<div id="react" hidden></div>
+<script type="module" src="/src/main.tsx"></script>
 </body>
 </html>

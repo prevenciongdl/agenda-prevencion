@@ -1,6 +1,6 @@
 # Etapa 5. Pruebas
 
-Anterior: [Etapa 4](ETAPA_4_REACT.md) · [Volver al plan](../PLAN_DE_DESARROLLO.md) · Siguiente: [Etapa 6](ETAPA_6_LANZAMIENTO.md)
+Anterior: [Etapa 3](ETAPA_3_CONEXION.md) · [Volver al plan](../PLAN_DE_DESARROLLO.md) · Siguiente: [Etapa 6](ETAPA_6_LANZAMIENTO.md)
 
 ## Tareas
 
