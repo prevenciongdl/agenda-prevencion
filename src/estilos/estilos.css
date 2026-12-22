@@ -24,10 +24,6 @@ table{border-collapse:collapse;width:100%;background:var(--card)}th,td{text-alig
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 
-.franja{background:#141830;color:#eef0fa;font-size:14px}
-.franja .wrap{padding-block:8px}
-.franja b{color:var(--sun)}
-
 header{background:var(--brand);color:#fff}
 header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-block:14px}
 .logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
