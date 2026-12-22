@@ -15,7 +15,8 @@ Anterior: [Etapa 2](ETAPA_2_BASE_DE_DATOS.md) · [Volver al plan](../PLAN_DE_DES
 
 ## Necesita de la responsable
 
-- [ ] Un segundo proyecto de Supabase para pruebas, antes de guardar la primera escuela real
+- [x] Un segundo proyecto de Supabase para pruebas, `agenda-prevencion-pruebas` (22/12/2026). Cada migración se aplica primero ahí y después en el real
+- [x] Proyecto de pruebas listo: registro público cerrado, dos funciones publicadas y cuenta de prueba
 - [ ] Una cuenta de Cloudflare para la protección anti-robots, antes de abrir las solicitudes
 
 ## Abrir las solicitudes en línea

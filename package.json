@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:pruebas": "vite --mode pruebas --port 5180 --strictPort",
     "build": "vite build",
     "preview": "vite preview",
     "probar": "vitest run && npm run probar:bd",

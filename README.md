@@ -70,6 +70,7 @@ Requiere Node.js LTS.
 ```bash
 npm install
 npm run dev
+npm run dev:pruebas  # usa el proyecto de Supabase de pruebas
 npm run comprobar   # tipos, estilo, pruebas y construcción
 ```
 
@@ -80,6 +81,8 @@ VITE_SUPABASE_URL=https://xxxx.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_xxxx
 VITE_TURNSTILE_SITE_KEY=0x4AAAxxxx
 ```
+
+`npm run dev:pruebas` toma las claves de `.env.pruebas`, que tampoco se sube. Así se puede registrar y cancelar sin tocar la información real.
 
 Para el sitio publicado, las mismas tres variables van en GitHub: **Settings › Secrets and variables › Actions › Variables**.
 
