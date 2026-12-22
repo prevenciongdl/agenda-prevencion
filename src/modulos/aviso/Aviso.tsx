@@ -3,7 +3,6 @@ import { Titulo } from '../../compartido/componentes/Titulo'
 export default function Aviso() {
   return (
     <article className="wrap aviso">
-      <p className="draft">Borrador para revisión del área jurídica y de la Unidad de Transparencia antes de publicarse.</p>
       <Titulo>Aviso de privacidad integral</Titulo>
       <p>Registro de solicitudes de talleres de prevención en planteles de educación preescolar, primaria y CDC.</p>
       <h2>Responsable del tratamiento</h2>

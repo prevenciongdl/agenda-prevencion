@@ -4,7 +4,7 @@ Anterior: [Etapa 5](ETAPA_5_PRUEBAS.md) · [Volver al plan](../PLAN_DE_DESARROLL
 
 ## Tareas
 
-- [ ] Aviso de privacidad aprobado por el área jurídica y la Unidad de Transparencia; al aprobarse, quitar la nota "Borrador para revisión"
+- [ ] Aviso de privacidad aprobado por el área jurídica y la Unidad de Transparencia
 - [ ] Forma de suprimir los datos personales al cumplirse los tres años de conservación que indica el aviso; hoy no se borran solos
 - [ ] Difusión del enlace a las escuelas
 - [ ] Respaldo periódico (descarga completa en Excel y respaldo de Supabase)
