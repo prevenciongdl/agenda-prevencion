@@ -8,7 +8,7 @@ Unidad de Prevención Estudiantil · Dirección de Vinculación Ciudadana, Preve
 
 ## Estado
 
-En desarrollo, etapa 1 del plan: repositorio y publicación. La página ya funciona con Vite y datos de ejemplo; todavía no guarda información.
+En desarrollo. La página está publicada con datos de ejemplo y todavía no guarda información; la base de datos ya existe en Supabase y falta conectarla (etapa 2 del plan).
 
 - [Plan de desarrollo por etapas](docs/PLAN_DE_DESARROLLO.md)
 - [Reglas del sistema](docs/REGLAS_DEL_SISTEMA.md)
@@ -70,13 +70,15 @@ Las claves de Supabase van en un archivo `.env` (copia de `.env.example`), que n
 
 ```
 VITE_SUPABASE_URL=https://xxxx.supabase.co
-VITE_SUPABASE_ANON_KEY=sb_publishable_xxxx
+VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_xxxx
 ```
+
+Para el sitio publicado, las mismas dos variables van en GitHub: **Settings › Secrets and variables › Actions › Variables**.
 
 ## Seguridad
 
 - Nunca subir al repositorio la clave `service_role` de Supabase ni contraseñas.
-- La clave pública (`anon`) puede estar en la página, porque los permisos (RLS) de Supabase controlan qué puede ver o modificar cada rol.
+- La clave pública (publicable) puede estar en la página, porque los permisos (RLS) de Supabase controlan qué puede ver o modificar cada rol.
 - Las reglas importantes (un día por escuela, turnos, límite de 100 y regla de dos años) se validan en la base de datos, no solo en la página.
 - El repositorio es público por GitHub Pages; ningún dato de escuelas o personas se guarda en el código.
 

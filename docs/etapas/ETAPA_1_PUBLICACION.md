@@ -8,13 +8,13 @@
 
 - [x] Crear el proyecto Vite en el repositorio con el prototipo dentro (`index.html`, CSS y JavaScript separados en archivos)
 - [x] Configurar `base: '/agenda-prevencion/'` en Vite
-- [ ] GitHub Action que construye y publica en GitHub Pages en cada cambio a `main` (archivo listo; falta activar Pages y subir los cambios)
+- [x] GitHub Action que construye y publica en GitHub Pages en cada cambio a `main`
 - [ ] Verificar el sitio publicado en PC, Android y iOS
 
 ## Necesita de la responsable
 
-- [ ] Activar GitHub Pages: *Settings › Pages › Source › GitHub Actions*
-- [ ] Autorizar el commit y la subida de los cambios
+- [x] Activar GitHub Pages: *Settings › Pages › Source › GitHub Actions*
+- [x] Autorizar el commit y la subida de los cambios
 
 ## Terminada cuando
 

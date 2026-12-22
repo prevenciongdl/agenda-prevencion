@@ -1,6 +1,8 @@
 import './styles.css'
+import * as cuentas from './personal.js'
 
-// Lógica de la página: datos de ejemplo en memoria, sin base de datos.
+// El acceso y los administradores ya usan Supabase (personal.js).
+// Lo demás: datos de ejemplo en memoria, sin base de datos.
 // Se reemplazará por Supabase en la etapa 3 y por componentes de React en la etapa 4.
 
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})
@@ -59,7 +61,7 @@ const mk=(folio,sesion,fecha,hora,i,tallerId,estado,o={})=>{const e={...SC[i],..
 const SA='superadmin@ejemplo.mx',A1='admin1@ejemplo.mx',A2='admin2@ejemplo.mx';
 
 const state={
-  role:'docente',user:'',hoy:'2027-03-01',
+  role:'docente',user:'',real:null,hoy:'2027-03-01',
   horario:{mi:'09:00',mf:'11:00',vi:'15:00',vf:'16:00',dur:60},
   over:{'2027-02-19':'inactiva','2027-03-12':'inactiva'},
   motivos:{'2027-02-19':{texto:'PERSONAL EN CAPACITACION',por:SA,cuando:'05/02/2027 09:40'},'2027-03-12':{texto:'APOYO A EVENTO INSTITUCIONAL',por:A1,cuando:'20/02/2027 13:05'}},
@@ -178,18 +180,22 @@ function wireCal(box,key,render,onDay){
 let tt;const toast=t=>{$('#toast').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',3800)};
 
 /* Navegación */
-const PUB=['inicio','registro','aviso','folio','acceso'],ADM=['agenda','estadisticas','fechas','solicitudes','historial','catalogo'],SUP=['administradores'];
+const PUB=['inicio','registro','aviso','folio','acceso'],ADM=['agenda','estadisticas','fechas','solicitudes','historial','catalogo'],SUP=['administradores'],REAL=['contrasena'];
 let curView='inicio';
 function renderNav(v){
   const L=state.role==='docente'?[['inicio','Talleres'],['registro','Solicitar visita'],['aviso','Aviso de privacidad'],['acceso','Acceso del personal']]
    :[['agenda','Agenda'],['estadisticas','Estadísticas'],['fechas','Fechas y horarios'],['solicitudes','Solicitudes'],['historial','Historial'],['catalogo','Talleres'],...(state.role==='super'?[['administradores','Administradores']]:[]),['inicio','Sitio público']];
-  $('#nav').innerHTML=L.map(([h,t])=>`<a href="#${h}"${h===v?' aria-current="page"':''}>${t}</a>`).join('')+(isAdm()?'<button type="button" class="xl" data-xl="todo">Descargar todo en Excel</button><button type="button" id="salir">Salir</button>':'');
+  $('#nav').innerHTML=L.map(([h,t])=>`<a href="#${h}"${h===v?' aria-current="page"':''}>${t}</a>`).join('')+(state.real?`<a href="#contrasena"${v==='contrasena'?' aria-current="page"':''}>Contraseña</a>`:'')+(isAdm()?'<button type="button" class="xl" data-xl="todo">Descargar todo en Excel</button><button type="button" id="salir">Salir</button>':'');
+  $('#proto .roles').hidden=!!state.real;$('#protoReal').hidden=!state.real;
   $$('#proto [data-role]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===state.role));
 }
 function route(){
   let v=location.hash.slice(1)||'inicio';
   const aTalleres=v==='talleres';
-  if(![...PUB,...ADM,...SUP].includes(v))v='inicio';
+  if(![...PUB,...ADM,...SUP,...REAL].includes(v))v='inicio';
+  if(REAL.includes(v)&&!state.real)v='acceso';
+  if(v==='acceso'&&state.real)v='agenda';
+  if(state.real?.debeCambiar&&(v==='registro'||!PUB.includes(v)))v='contrasena';
   if(ADM.includes(v)&&!isAdm())v='acceso';
   if(SUP.includes(v)&&state.role!=='super')v=isAdm()?'agenda':'acceso';
   if(v==='folio'&&!$('#folioBox').innerHTML)v='inicio';
@@ -370,21 +376,43 @@ R.registro=()=>{if(!isAdm()&&personal())resetReg();regUI();step(reg.step)};
 
 /* ===== Acceso ===== */
 const mailOk=m=>/^[a-z0-9]+([.][a-z0-9]+)*@[a-z0-9]+([.][a-z0-9]+)+$/.test(m);
+const errs=(id,l)=>{$(id).innerHTML=l.map(x=>`<div>${esc(x)}</div>`).join('')};
+/* Evita envíos dobles mientras responde el servidor */
+const ocupado=async(b,f)=>{if(b.disabled)return;b.disabled=true;try{return await f()}finally{b.disabled=false}};
+const usarPerfil=p=>{state.real=p;state.role=p.rol;state.user=p.correo;resetReg()};
 $('#loginF').addEventListener('submit',e=>{
   e.preventDefault();
-  const m=$('#lmail').value.trim(),p=$('#lpass').value,er=[];
+  const m=$('#lmail').value.trim().toLowerCase(),p=$('#lpass').value,er=[];
   if(!mailOk(m))er.push('El correo solo admite letras minúsculas, números, punto y arroba.');
-  if(!/^[a-z0-9]{8,}$/.test(p))er.push('La contraseña debe tener al menos 8 caracteres, solo letras minúsculas y números.');
-  const a=state.admins.find(x=>x.correo===m);
-  if(!er.length&&(!a||!a.activo))er.push('Esta cuenta no existe o fue dada de baja.');
-  $('#le').innerHTML=er.map(x=>`<div>${esc(x)}</div>`).join('');
-  if(er.length)return;
-  state.role=a.rol==='SUPER ADMINISTRADOR'?'super':'admin';state.user=m;$('#lpass').value='';save();go('agenda');
+  if(!p)er.push('Escribe tu contraseña.');
+  errs('#le',er);if(er.length)return;
+  ocupado(e.submitter||$('#loginF button'),async()=>{
+    const r=await cuentas.entrar(m,p);
+    if(!r.ok){errs('#le',r.errores);return}
+    $('#lpass').value='';usarPerfil(r.perfil);go('agenda');
+  });
 });
-function setRole(r){state.role=r;state.user=r==='super'?SA:r==='admin'?A1:'';resetReg();save();go(r==='docente'?'inicio':'agenda')}
+async function cerrarSesion(){
+  if(state.real){await cuentas.salir();state.real=null;admins=[];ocultarClave();$('#passF').reset()}
+  setRole('docente');
+}
+R.contrasena=()=>{$('#passObl').hidden=!state.real.debeCambiar;$('#passU').value=state.real.correo;errs('#pe',[])};
+$('#passF').addEventListener('submit',e=>{
+  e.preventDefault();
+  const a=$('#p1').value,er=[];
+  if(!/^[a-z0-9]{8,}$/.test(a))er.push('La contraseña debe tener al menos 8 caracteres, solo letras minúsculas y números.');
+  else if(a!==$('#p2').value)er.push('Las contraseñas no coinciden.');
+  errs('#pe',er);if(er.length)return;
+  ocupado(e.submitter||$('#passF button'),async()=>{
+    const r=await cuentas.cambiarContrasena(a);
+    if(!r.ok){errs('#pe',r.errores);return}
+    $('#passF').reset();if(state.real)state.real.debeCambiar=false;toast('Contraseña actualizada');go('agenda');
+  });
+});
+function setRole(r){if(state.real)return;state.role=r;state.user=r==='super'?SA:r==='admin'?A1:'';resetReg();save();go(r==='docente'?'inicio':'agenda')}
 document.addEventListener('click',e=>{
   const r=e.target.closest('[data-role]');if(r)setRole(r.dataset.role);
-  if(e.target.id==='salir')setRole('docente');
+  if(e.target.id==='salir')cerrarSesion();
   const x=e.target.closest('[data-xl]');if(x)xl(x.dataset.xl);
 });
 
@@ -617,18 +645,55 @@ $('#catEd').addEventListener('click',e=>{
 $('#catEd').addEventListener('change',e=>{const id=e.target.dataset.img;if(!id)return;const f=e.target.files[0];if(!f)return;if(f.size>1.5e6){toast('La imagen debe pesar menos de 1.5 MB');return}const r=new FileReader();r.onload=()=>{tal(id).img=r.result;save();R.catalogo();toast('Imagen actualizada')};r.readAsDataURL(f)});
 
 /* ===== Administradores ===== */
-R.administradores=()=>{
-  $('#tAdm').innerHTML='<thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Alta</th><th>Estado</th><th></th></tr></thead><tbody>'+state.admins.map((a,i)=>`<tr><td>${esc(a.nombre)}</td><td>${esc(a.correo)}</td><td>${esc(a.rol)}</td><td>${fC(a.alta)}</td><td>${a.activo?'ACTIVO':'BAJA'}</td><td>${a.rol==='SUPER ADMINISTRADOR'?'':`<button class="btn sm" type="button" data-ad="${i}">${a.activo?'Dar de baja':'Reactivar'}</button>`}</td></tr>`).join('')+'</tbody>';
+/* Con sesión real se usan las cuentas de Supabase; en la vista previa, las de ejemplo */
+let admins=[];
+const listaAdmins=()=>state.real?admins:state.admins;
+const leerAdmins=async()=>(await cuentas.listarPersonal()).map(p=>({...p,rol:p.rol==='super'?'SUPER ADMINISTRADOR':'ADMINISTRADOR',alta:ymd(new Date(p.creado_en))}));
+const ocultarClave=()=>{$('#admClave').hidden=true;$('#admClave').textContent=''};
+addEventListener('hashchange',ocultarClave);
+const mostrarClave=(correo,clave)=>{
+  $('#admClave').innerHTML=`<b>Contraseña temporal de ${esc(correo)}:</b> <code style="font-size:20px;overflow-wrap:anywhere">${esc(clave)}</code><p style="margin-bottom:0">Entrégasela en persona. Solo se muestra esta vez; al entrar, tendrá que elegir una nueva.</p>`;
+  $('#admClave').hidden=false;
 };
-$('#tAdm').addEventListener('click',e=>{const b=e.target.closest('[data-ad]');if(!b)return;const a=state.admins[+b.dataset.ad];a.activo=!a.activo;save();toast(a.activo?'Administrador reactivado':'Administrador dado de baja');R.administradores()});
+const pintarAdmins=()=>{
+  $('#tAdm').innerHTML='<thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Alta</th><th>Estado</th><th></th></tr></thead><tbody>'+listaAdmins().map((a,i)=>`<tr><td>${esc(a.nombre)}</td><td>${esc(a.correo)}</td><td>${esc(a.rol)}</td><td>${fC(a.alta)}</td><td>${a.activo?'ACTIVO':'BAJA'}</td><td>${a.rol==='SUPER ADMINISTRADOR'?'':`<button class="btn sm" type="button" data-ad="${i}">${a.activo?'Dar de baja':'Reactivar'}</button>${state.real&&a.activo?` <button class="btn sm" type="button" data-clave="${i}">Restablecer contraseña</button>`:''}`}</td></tr>`).join('')+'</tbody>';
+};
+R.administradores=async()=>{
+  errs('#admErr',[]);pintarAdmins();
+  if(!state.real)return;
+  try{admins=await leerAdmins();if(state.real)pintarAdmins()}catch{errs('#admErr',['No se pudo leer la lista de administradores. Revisa tu conexión y recarga la página.'])}
+};
+$('#tAdm').addEventListener('click',e=>{
+  const b=e.target.closest('[data-ad],[data-clave]');if(!b)return;
+  const a=listaAdmins()[+(b.dataset.ad??b.dataset.clave)];
+  if(!state.real){a.activo=!a.activo;save();toast(a.activo?'Administrador reactivado':'Administrador dado de baja');R.administradores();return}
+  const clave='clave' in b.dataset;
+  if(clave&&!confirm(`¿Restablecer la contraseña de ${a.nombre}? La actual dejará de funcionar.`))return;
+  ocupado(b,async()=>{
+    ocultarClave();
+    const r=clave?await cuentas.restablecer(a.id):await cuentas.cambiarAcceso(a.id,!a.activo);
+    if(!r.ok){errs('#admErr',r.errores);return}
+    if(clave)mostrarClave(a.correo,r.contrasena);else toast(a.activo?'Administrador dado de baja':'Administrador reactivado');
+    await R.administradores();
+  });
+});
 $('#anom').addEventListener('input',e=>{e.target.value=norm(e.target.value)});
 $('#admF').addEventListener('submit',e=>{
   e.preventDefault();
   const n=$('#anom').value.trim(),m=$('#amail').value.trim(),er=[];
   if(!n)er.push('Escribe el nombre.');
   if(!mailOk(m))er.push('El correo solo admite letras minúsculas, números, punto y arroba.');
-  else if(state.admins.some(a=>a.correo===m))er.push('Ese correo ya está registrado.');
-  $('#ae').innerHTML=er.map(x=>`<div>${esc(x)}</div>`).join('');if(er.length)return;
+  else if(listaAdmins().some(a=>a.correo===m))er.push('Ese correo ya está registrado.');
+  errs('#ae',er);if(er.length)return;
+  if(state.real){
+    ocupado(e.submitter||$('#admF button'),async()=>{
+      ocultarClave();
+      const r=await cuentas.darDeAlta(n,m);
+      if(!r.ok){errs('#ae',r.errores);return}
+      $('#admF').reset();mostrarClave(m,r.contrasena);toast('Alta autorizada');await R.administradores();
+    });
+    return;
+  }
   state.admins.push({correo:m,nombre:n,rol:'ADMINISTRADOR',activo:true,alta:state.hoy});$('#admF').reset();save();toast('Alta autorizada');R.administradores();
 });
 
@@ -649,9 +714,10 @@ async function xl(kind){
     est:()=>['estadisticas_talleres.xlsx',rowsEst()],
     plantilla:()=>['plantilla_historial.xlsx',{Historial:[{CCT:'14EPR0000X',ESCUELA:'NOMBRE DE LA ESCUELA',NIVEL:'PRIMARIA',TURNO:'MATUTINO',TALLER:'TEATRINO',FECHA:'15/03/2026'}]}],
     plantillaSep:()=>['plantilla_calendario_sep.xlsx',{Calendario:[{FECHA:'16/09/2027',DESDE:'',HASTA:'',MOTIVO:'DIA FESTIVO: INDEPENDENCIA'},{FECHA:'',DESDE:'12/07/2027',HASTA:'27/08/2027',MOTIVO:'VACACIONES DE VERANO'}]}],
-    todo:()=>['agenda_talleres_completa.xlsx',{Solicitudes:rowsSol(),'Bitacora de cambios':rowsLog(),'Lista de espera':rowsEsp(),Historial:rowsHis(),'Fechas 2027':rowsFechas(),...Object.fromEntries(Object.entries(rowsEst()).map(([k,v])=>['Est. '+k,v])),Talleres:state.talleres.map(t=>({NOMBRE:t.nombre,CORTO:t.corto,DURACION:t.dur,DESCRIPCION:t.desc,ESTADO:t.activo?'HABILITADO':'DESHABILITADO',VISIBLE_PARA:t.admin?'SOLO PERSONAL':'ESCUELAS Y PERSONAL'})),Horarios:[{TURNO:'MATUTINO',DIAS:'MARTES A JUEVES',INICIOS:slots('MATUTINO').join(', '),'DURACION (MIN)':state.horario.dur},{TURNO:'VESPERTINO',DIAS:'LUNES Y VIERNES',INICIOS:slots('VESPERTINO').join(', '),'DURACION (MIN)':state.horario.dur}],Administradores:state.admins.map(a=>({NOMBRE:a.nombre,CORREO:a.correo,ROL:a.rol,ESTADO:a.activo?'ACTIVO':'BAJA',ALTA:fC(a.alta)}))}]
+    todo:()=>['agenda_talleres_completa.xlsx',{Solicitudes:rowsSol(),'Bitacora de cambios':rowsLog(),'Lista de espera':rowsEsp(),Historial:rowsHis(),'Fechas 2027':rowsFechas(),...Object.fromEntries(Object.entries(rowsEst()).map(([k,v])=>['Est. '+k,v])),Talleres:state.talleres.map(t=>({NOMBRE:t.nombre,CORTO:t.corto,DURACION:t.dur,DESCRIPCION:t.desc,ESTADO:t.activo?'HABILITADO':'DESHABILITADO',VISIBLE_PARA:t.admin?'SOLO PERSONAL':'ESCUELAS Y PERSONAL'})),Horarios:[{TURNO:'MATUTINO',DIAS:'MARTES A JUEVES',INICIOS:slots('MATUTINO').join(', '),'DURACION (MIN)':state.horario.dur},{TURNO:'VESPERTINO',DIAS:'LUNES Y VIERNES',INICIOS:slots('VESPERTINO').join(', '),'DURACION (MIN)':state.horario.dur}],Administradores:listaAdmins().map(a=>({NOMBRE:a.nombre,CORREO:a.correo,ROL:a.rol,ESTADO:a.activo?'ACTIVO':'BAJA',ALTA:fC(a.alta)}))}]
   }[kind];
   if(!H2)return;
+  if(kind==='todo'&&state.real){try{admins=await leerAdmins()}catch{toast('No se pudo leer la lista de administradores. Intenta de nuevo.');return}}
   const [name,sheets]=H2();
   const wb=XLSX.utils.book_new();
   for(const[n,rows]of Object.entries(sheets))XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows.length?rows:[{SIN_DATOS:''}]),n.slice(0,31));
@@ -663,5 +729,6 @@ async function xl(kind){
 $('#hoy').addEventListener('change',e=>{if(e.target.value){state.hoy=e.target.value;reg.fechas=reg.fechas.filter(f=>f.k>state.hoy);save();route()}});
 
 /* Arranque */
-$('#hoy').value=state.hoy;regUI();route();
+$('#hoy').value=state.hoy;regUI();
+if(cuentas.haySesionGuardada())cuentas.sesionActual().then(p=>{if(p)usarPerfil(p);route()});else route();
 }

@@ -7,9 +7,10 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "probar:bd": "node --test supabase/pruebas/base_de_datos.test.mjs"
+    "probar:bd": "node --test supabase/pruebas/*.test.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },
   "devDependencies": {
