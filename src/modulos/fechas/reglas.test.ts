@@ -1,7 +1,8 @@
 import { expect, test } from 'vitest'
 import { diasDelMes, fechaLarga, momentoCorto, sumarDias, sumarMeses } from '../../compartido/fechas'
 import { diasLibres, estadoDelDia, motivoDelDia, tieneVisita, type CalendarioEscolar, type Visita } from '../../compartido/calendario'
-import { filasDeFechas, filasSep, horarioValido, leerFecha } from './reglas'
+import { leerFecha } from '../../compartido/excel'
+import { filasDeFechas, filasSep, horarioValido } from './reglas'
 
 const horario = { matutinoInicio: '09:00', matutinoUltimo: '11:00', vespertinoInicio: '15:00', vespertinoUltimo: '16:00' }
 const dia = (activo: boolean, motivo = '') => ({ activo, motivo, editadoPor: '', editadoEn: '' })
